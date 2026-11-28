@@ -1,4 +1,4 @@
-GuildSim 0.2.0-beta.1 — Windows x64
+GuildSim 0.2.0-beta.7 — Windows x64
 
 INSTALL ONCE
 
@@ -51,9 +51,11 @@ retains its automatic character panel and weight imports.
 PRIEST
 
 Discipline raid healer, all six native Priest races, level 60 and 31+ Disc
-points. EXPERIMENTAL STATS PLANNER ONLY: healing power, mana, regen and crit.
-No effective-HPS ranking, healing simulation, or healing-proc valuation.
-GearMatic is not required for Priest stat planning.
+points. Choose Group healing, Tank healing or Burst recovery and a 3- or
+5-minute fight, then Update sims and /reload. The native beta assignment
+model compares useful healing, consumed shields, survival, mana and
+overhealing. It is a stationary workload, not a complete raid encounter.
+GearMatic is not required for Priests.
 
 DATA AND RECOVERY
 

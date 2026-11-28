@@ -25,9 +25,9 @@ import uuid
 
 from lua_data import loads, saved_characters
 
-VERSION = '0.2.0-beta.6'
-ENGINE_VERSION = 'v1.0.7'
-ENGINE_COMMIT = 'a342c253e642d98273b50ee14fff4b097e8e52bf'
+VERSION = '0.2.0-beta.7'
+ENGINE_VERSION = 'v1.0.14'
+ENGINE_COMMIT = 'dc09e002f0ef6e93fb3afc41bf53311e85c0a1fd'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
 STATE = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'GuildSimBeta'
 PROFILES = {'ret': 'Retribution â€” native DPS', 'disc-raid': 'Discipline â€” native healing assignments'}
