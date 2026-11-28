@@ -27,12 +27,12 @@ def run():
     shutil.copytree(HERE/'packaged/GuildSim Helper',RELEASE,dirs_exist_ok=True)
     # Source is shipped for guild maintenance, without build-environment paths.
     source=RELEASE/'source';(source/'engine').mkdir(parents=True,exist_ok=True)
-    for name in ('helper.py','lua_data.py','ret_runtime.py','updates.py'):
+    for name in ('helper.py','lua_data.py','ret_runtime.py','updates.py','guild_review.py'):
         shutil.copy2(HERE/name,source/name)
     for path in HERE.glob('test_*.py'):shutil.copy2(path,source/path.name)
     shutil.copytree(HERE/'.github',source/'.github',dirs_exist_ok=True)
     shutil.copy2(HERE/'engine/main.go',source/'engine/main.go')
-    for folder in ('ret','bulk','launcher','setup','trust','signrelease','healsim','patches'):
+    for folder in ('ret','bulk','launcher','setup','trust','signrelease','healsim','tanksim','patches'):
         shutil.copytree(HERE/'engine'/folder,source/'engine'/folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('payload.zip','update.json','update.json.sig'))
     shutil.copytree(HERE/'pipeline',source/'pipeline',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copy2(HERE/'README.md',RELEASE/'README.md')

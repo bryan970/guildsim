@@ -1,4 +1,4 @@
-GuildSim 0.2.0-beta.7 — Windows x64
+GuildSim 0.2.0-beta.8 — Windows x64
 
 INSTALL ONCE
 
@@ -81,3 +81,20 @@ under %LOCALAPPDATA%\GuildSimBeta\releases. Preserve SavedVariables and caches.
 
 Powered by WoWSims Forever and WowSimsExporter (MIT); see licenses/.
 Not affiliated with Blizzard, WoWSims or GearMatic.
+
+PROTECTION WARRIOR
+Level 60, 31+ Protection points, one-handed weapon and shield. /guildsim tank
+sets the melee boss and incoming healing. Sets must reach permanent crit
+immunity (440 total Defense vs level 63) before TPS is simulated or ranked.
+Below-cap sets show deficits. Single-slot/pair comparisons do not solve a
+multi-piece cap set. Equip combined changes yourself and recapture.
+
+GUILD REVIEW (OPT IN)
+Both players need beta8+ and must be online in the same guild. /guildsim guild
+opens sharing. Enable Sharing, then Share current or Request reports.
+Select a guildmate, edit encounter values, add a gear/talent suggestion in
+the note and Send proposal. The recipient must Accept & capture; nothing
+applies automatically. Reload to save and run, then reload for results.
+After receiving reports, /reload and Open guild review in the helper for
+detailed local analysis. This does not remotely control other computers.
+Live two-player acceptance testing is still required.

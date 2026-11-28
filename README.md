@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)** Ã‚Â· [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.7**. Ret and Discipline healing assignments are ready for guild beta acceptance testing. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.8**. Ret and Discipline healing assignments are ready for guild beta acceptance testing. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
@@ -52,7 +52,7 @@ The release archive includes GuildSim source and dependency notices. Native engi
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 7 includes WoWSims Forever v1.0.14. The helper checks the official upstream release metadata every six hours and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
+GuildSim beta 8 includes WoWSims Forever v1.0.14. The helper checks the official upstream release metadata every six hours and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -65,3 +65,18 @@ Full fight comparisons include melee hit, misses and the cap. The login audit wa
 The native Ret regression test fixes every other input and checks 0%, 4%, 8% and 12% melee hit against a level-63 boss from behind. Over 1,000 fights, miss totals fall to zero at 8%; DPS at 8% and 12% is identical with the fixed seed. Run `go test -tags with_db ./ret -run TestNativeRetMeleeHit -v` from `engine`.
 
 Staged updates now retain their signed metadata and can be recovered after restarting the helper without downloading again. Recovery rechecks the signature, release integrity and anti-rollback sequence; activation still waits for WoW to close and simulations to become idle. Old staged markers without signed proof are revalidated through the normal update feed.
+
+
+## Protection Warrior
+
+Level 60, 31+ Protection points, a one-handed weapon and shield. The profile uses native WoWSims tank mechanics, Defensive Stance and an explicit tank assignment in front of one melee boss. Configure boss level, fight length, pre-armor swing damage, swing speed and incoming healing through **Tank encounter** or `/guildsim tank`.
+
+Permanent Defense and crit immunity are mandatory before a set receives a TPS result. The standard level-63 target requires 440 total Defense. Shield Block does not substitute for this gate. Eligible sets rank by TPS; tooltips retain DTPS, survival and sampling margins. Below-cap sets show their deficit and are not simulated for threat. This is a single-slot and trinket-pair comparison tool, not a multi-piece solver: if no replacement reaches the cap, combine gear changes yourself, equip them and recapture. Crit immunity is separate from crush immunity and adequate survival. The stationary melee workload does not include boss-specific spells.
+
+## Share results and review proposals
+
+All participants need beta8 or later and must be online in the same guild. Open `/guildsim guild` (or `/gsimguild`) and enable **Sharing** on each participating character. It is off by default. **Share current** sends the character's build, equipped gear, encounter assumptions, engine identifier and result summary to opted-in guildmates. **Request reports** asks opted-in online clients to share. No account path, SavedVariables export, credentials or remote desktop access is included.
+
+Select a received report, edit the proposed encounter values and add an optional note, then **Send proposal**. The recipient sees the sender and all proposed values. Nothing changes until they click **Accept & capture**. They reload to save the request, let their own helper simulate, and reload for results. Decline leaves their settings unchanged. Proposals cannot change the engine, lower the tank immunity gate, equip items, spend talent points or execute code. Gear and talent suggestions belong in the note and are performed by the player.
+
+Received reports remain local. After `/reload`, use **Open guild review** in the desktop helper to inspect the shared gear, build, assumptions and metrics. Reports are marked partial/stale or as using another engine; compare like-for-like scenarios. This is in-game sharing while online, not always-on communication between desktop helpers. Two-client mocked transport tests cover chunking, replays, membership, consent and acceptance; live two-player guild acceptance testing is still required.

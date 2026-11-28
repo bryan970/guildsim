@@ -11,7 +11,7 @@ import helper as h
 SCRIPT=(Path(__file__).parent/'bundle/addons/GuildSimBeta/GuildSim.lua').read_text(encoding='utf-8')
 
 class AddonTests(unittest.TestCase):
-    def fixture(self, priest=True):
+    def fixture(self, priest=True, warrior=False):
         lua=LuaRuntime(unpack_returned_tuples=True)
         lua.execute('''
           nodes={};SlashCmdList={};UISpecialFrames={};links={};testClass="PALADIN"
@@ -43,6 +43,7 @@ class AddonTests(unittest.TestCase):
           WowSimsExporter={BuildExport=function()return "export"end}
         ''')
         if priest:lua.globals().testClass='PRIEST'
+        if warrior:lua.globals().testClass='WARRIOR'
         ns=lua.table();lua.execute(SCRIPT,'GuildSimBeta',ns)
         lua.execute('nodes[#nodes].scripts.OnEvent(nil,"PLAYER_LOGIN")')
         return lua,ns

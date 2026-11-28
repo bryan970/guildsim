@@ -190,6 +190,9 @@ def bridge_payload(result,record,character,scale,run_id):
     provenance=json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))
     payload['wowsims']={key:provenance.get(key) for key in ('release_tag','release_url','upstream_commit')}
     payload['profileName']=result.get('scaleName')
+    encounter=result.get('request',{}).get('encounter',{})
+    payload['guildSummary']={'profile':'ret','engine':provenance['upstream_commit'],'generated':payload['generated'],'metric':'DPS','score':result['baseline']['raidMetrics']['dps']['avg'],'duration':encounter.get('duration',180),'targetLevel':(encounter.get('targets')or[{}])[0].get('level',63),'gear':character.get('gear',{}).get('items',[]),'talents':character.get('talents',''),'assumptions':json.dumps({'raidBuffs':result.get('settings',{}).get('raidBuffs',{}),'partyBuffs':result.get('settings',{}).get('partyBuffs',{}),'debuffs':result.get('settings',{}).get('debuffs',{})},sort_keys=True)}
+
     config=json.loads((BASE/'config.json').read_text(encoding='utf-8'))
     payload['mountTrinketIds']=config.get('mount_trinket_ids',[])
     gear=character.get('gear',{}).get('items',[])
@@ -315,7 +318,7 @@ def run(config,force=False,publish=True,iterations=None):
     if not engine.exists(): raise ValueError('Local engine missing.')
     plan_path=BASE/'prebis-targets.json'
     plan_data=plan_path.read_bytes() if plan_path.exists() else b''
-    policy=json.dumps(config.get('mount_trinket_ids',[]),sort_keys=True).encode()
+    policy=json.dumps({'mountTrinkets':config.get('mount_trinket_ids',[]),'guildRelease':json.loads((BASE/'provenance.json').read_text(encoding='utf-8')).get('guildRelease')},sort_keys=True).encode()
     fingerprint=digest((record['data']+mode+str(iterations or config['iterations'])).encode()+scenario+engine.read_bytes()+plan_data+policy)
     state=BASE/'output'/'last-run.json'
     previous=json.loads(state.read_text(encoding='utf-8')) if state.exists() else {}

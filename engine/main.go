@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"guildsim/beta/healsim"
+	"guildsim/beta/tanksim"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -46,6 +47,7 @@ type Input struct {
 	Reference      json.RawMessage  `json:"reference"`
 	Scenario       json.RawMessage  `json:"scenario"`
 	Healing        healsim.Scenario `json:"healing"`
+	Tank           tanksim.Scenario `json:"tank"`
 	SkipBaseline   bool             `json:"skipBaseline"`
 }
 
@@ -86,7 +88,7 @@ func main() {
 	sim.RegisterAll()
 	if *capabilities {
 		caps := map[string][]string{}
-		for _, c := range []proto.Class{proto.Class_ClassPaladin, proto.Class_ClassPriest} {
+		for _, c := range []proto.Class{proto.Class_ClassPaladin, proto.Class_ClassPriest, proto.Class_ClassWarrior} {
 			for _, r := range core.ClassRaceCapabilities[c] {
 				caps[strings.TrimPrefix(c.String(), "Class")] = append(caps[strings.TrimPrefix(c.String(), "Class")], strings.TrimPrefix(r.String(), "Race"))
 			}
@@ -115,7 +117,10 @@ func main() {
 		must(e)
 		load(gear, priest.Equipment)
 		priest.Spec = &proto.Player_HealerPriest{HealerPriest: &proto.HealerPriest{Options: &proto.HealerPriest_Options{ClassOptions: &proto.PriestOptions{}, PrayerOfMendingJumps: 5, HolyNovaHealTargets: 5}}}
-		b, e := json.MarshalIndent(map[string]any{"ret": raw(s), "disc": raw(priest)}, "", "  ")
+		warrior := &proto.Player{Name: "Public tank preset", Class: proto.Class_ClassWarrior, Race: proto.Race_RaceOrc, TalentsString: "05-05050005-150531120300001351", Equipment: core.GetGearSet(filepath.Join(*prepare, "ui/specs/warrior/protection/gear_sets"), "prebis_balanced").GearSet, Rotation: core.GetAplRotation(filepath.Join(*prepare, "ui/specs/warrior/protection/apls"), "default").Rotation, InFrontOfTarget: true}
+		warrior.Spec = &proto.Player_ProtectionWarrior{ProtectionWarrior: &proto.ProtectionWarrior{Options: &proto.ProtectionWarrior_Options{ClassOptions: &proto.WarriorOptions{DefaultStance: proto.WarriorStance_WarriorStanceDefensive, UseBattleShout: true, QueueDelay: 250, StanceSnapshot: true}}}}
+		warrior.Consumables = &proto.ConsumesSpec{FoodId: 20452, ConjuredId: 9421}
+		b, e := json.MarshalIndent(map[string]any{"ret": raw(s), "disc": raw(priest), "prot-warrior": raw(warrior)}, "", "  ")
 		must(e)
 		must(os.WriteFile(*defaults, b, 0644))
 		return
@@ -124,7 +129,7 @@ func main() {
 	must(e)
 	var in Input
 	must(json.Unmarshal(b, &in))
-	if in.Profile != "ret" && in.Profile != "disc-raid" {
+	if in.Profile != "ret" && in.Profile != "disc-raid" && in.Profile != "prot-warrior" {
 		panic("unsupported profile")
 	}
 	if in.Character.Flavor != "forever" || in.Character.Level != 60 {
@@ -133,6 +138,9 @@ func main() {
 	class := proto.Class_ClassPaladin
 	if in.Profile == "disc-raid" {
 		class = proto.Class_ClassPriest
+	}
+	if in.Profile == "prot-warrior" {
+		class = proto.Class_ClassWarrior
 	}
 	if norm(in.Character.Class) != norm(strings.TrimPrefix(class.String(), "Class")) {
 		panic("profile does not match character class")
@@ -148,6 +156,22 @@ func main() {
 	}
 	if in.Character.Talents == "" || in.Character.Talents == "--" {
 		panic("export has no talents")
+	}
+	if in.Profile == "prot-warrior" {
+		trees := strings.Split(in.Character.Talents, "-")
+		points := 0
+		if len(trees) != 3 {
+			panic("Protection Warrior requires a three-tree talent export")
+		}
+		for _, c := range trees[2] {
+			if c < '0' || c > '5' {
+				panic("invalid talents")
+			}
+			points += int(c - '0')
+		}
+		if points < 31 {
+			panic("Protection Warrior requires at least 31 Protection talent points")
+		}
 	}
 	if in.Profile == "disc-raid" {
 		points := 0
@@ -188,6 +212,11 @@ func main() {
 		settings.Debuffs = &proto.Debuffs{}
 		p.Buffs = &proto.IndividualBuffs{GreaterBlessingOfKings: true, GreaterBlessingOfWisdom: 1}
 		p.Consumables = &proto.ConsumesSpec{FlaskId: 13511, FoodId: 13931, ResourcePotId: 13444}
+	}
+	if in.Profile == "prot-warrior" {
+		p = &proto.Player{}
+		load(presets["prot-warrior"], p)
+		p.InFrontOfTarget = true
 	}
 	p.Race = race
 	p.Class = class
@@ -263,6 +292,12 @@ func main() {
 				}
 			}
 		}
+		if in.Profile == "prot-warrior" {
+			eq := core.ProtoToEquipment(p.Equipment)
+			if eq.MainHand().ID == 0 || eq.MainHand().HandType == proto.HandType_HandTypeTwoHand || eq.OffHand().WeaponType != proto.WeaponType_WeaponTypeShield {
+				panic("Protection Warrior requires a one-handed weapon and shield")
+			}
+		}
 		if in.Profile == "ret" {
 			eq := core.ProtoToEquipment(p.Equipment)
 			if eq.MainHand().HandType != proto.HandType_HandTypeTwoHand {
@@ -277,7 +312,23 @@ func main() {
 	target.MobType = proto.MobType(in.MobType)
 	target.CreatureFamily = proto.CreatureFamily(in.CreatureFamily)
 	target.ParryHaste = false
+	var tankScenario tanksim.Scenario
+	if in.Profile == "prot-warrior" {
+		tankScenario, e = in.Tank.Normalized()
+		must(e)
+		target.Level = tankScenario.TargetLevel
+		target.SwingSpeed = tankScenario.SwingSpeed
+		target.MinBaseDamage = tankScenario.BossDamage
+		target.DamageSpread = .5
+		target.CanCrush = true
+		target.TankIndex = 0
+		target.SpellSchool = proto.SpellSchool_SpellSchoolPhysical
+		p.HealingModel = &proto.HealingModel{Hps: *tankScenario.IncomingHPS, CadenceSeconds: .3, CadenceVariation: .64, AbsorbFrac: .015, BurstWindow: 6}
+	}
 	raid := core.SinglePlayerRaidProto(p, settings.PartyBuffs, settings.RaidBuffs, settings.Debuffs)
+	if in.Profile == "prot-warrior" {
+		raid.Tanks = []*proto.UnitReference{{Type: proto.UnitReference_Player, Index: 0}}
+	}
 	req := &proto.RaidSimRequest{Raid: raid, Encounter: settings.Encounter, SimOptions: &proto.SimOptions{Iterations: in.Iterations, RandomSeed: 17012026}, Type: proto.SimType_SimTypeIndividual}
 	eval := func(key string, g json.RawMessage) (row map[string]any) {
 		row = map[string]any{"key": key}
@@ -292,7 +343,23 @@ func main() {
 			panic(stats.ErrorResult)
 		}
 		row["stats"] = statValues(stats.RaidStats.Parties[0].Players[0])
-		if in.Profile == "ret" {
+		if in.Profile == "prot-warrior" {
+			for k, v := range tanksim.Gate(stats.RaidStats.Parties[0].Players[0], tankScenario.TargetLevel) {
+				row[k] = v
+			}
+			row["tankScenario"] = tankScenario
+			if !row["capEligible"].(bool) {
+				row["status"] = "Below defense/crit-immunity requirement; threat not ranked"
+				return row
+			}
+			result := core.RunRaidSim(req)
+			if result.Error != nil {
+				panic(result.Error)
+			}
+			for k, v := range tanksim.Metrics(result.RaidMetrics.Parties[0].Players[0], in.Iterations) {
+				row[k] = v
+			}
+		} else if in.Profile == "ret" {
 			result := core.RunRaidSim(req)
 			if result.Error != nil {
 				panic(result.Error)
@@ -335,6 +402,10 @@ func main() {
 	response := map[string]any{"profile": in.Profile, "race": strings.TrimPrefix(race.String(), "Race"), "baseline": baseline, "reference": reference, "rows": rows, "request": raw(req), "iterations": in.Iterations, "objective": "native DPS"}
 	if in.Profile == "disc-raid" {
 		response["objective"] = "native effective healing plus consumed absorbs in the declared assignment"
+	}
+	if in.Profile == "prot-warrior" {
+		response["objective"] = "Permanent defense and crit immunity required, then native TPS"
+		response["tankScenario"] = tankScenario
 	}
 	b, e = json.MarshalIndent(response, "", "  ")
 	must(e)

@@ -30,6 +30,8 @@ def bootstrap(entry,settings,base,state):
             elif relative.parts[0]=='addon' and relative.name in DATA_FILES and dest.exists():continue
             dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,dest)
         h.save(work/'runtime-version.json',{'version':h.VERSION})
+    from guild_review import apply_ret_settings
+    apply_ret_settings(work,h.sv_request(entry))
     (work/'output').mkdir(exist_ok=True)
     char=entry['character'];config=h.read_json(work/'config.json',{})
     config.update(saved_variables=entry['path'],bridge_directory=str(Path(settings['root'])/'Interface/AddOns/GuildSimBeta'),character_guid=char['id'],character_name=char['name'],character_race=char['race'],iterations=settings.get('iterations',12500),max_export_age_hours=24,mode='auto',leveling_weights='equipped',mount_trinket_ids=[11122,12846],combat_trinket_cache=str(work/'output/combat-trinkets.json'),item_catalog_mode='all',comparison_backend='wowsims-bulk',smart_concurrency=True,refresh_scope='quick',auto_full_catalog=True,catalog_settle_seconds=120,enable_flb_integration=False,wowsims_updates={'enabled':False})

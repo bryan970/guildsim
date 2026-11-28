@@ -8,6 +8,8 @@ local function exporter()
     return lib and lib:GetAddon("WowSimsExporter", true)
 end
 local function check(p)
+    local state=GuildSimBetaDB and GuildSimBetaDB.characters and GuildSimBetaDB.characters[UnitGUID("player")]
+    if p and state and (state.reviewRequestedAt or 0)>(p.generated or 0)then return false,"Accepted guild settings need refreshed simulations."end
     if not p then return false, "No result yet. Run the local Ret Sim helper." end
     if ns.engineCommit and (not p.wowsims or p.wowsims.upstream_commit~=ns.engineCommit) then return false,"Simulation engine updated. Use Update sims in /guildsim to refresh results." end
     if UnitGUID("player") ~= p.guid then return false, "Result belongs to another character." end
@@ -69,7 +71,8 @@ local function apply(planning,explicit)
 end
 SLASH_GUILDSIMRETBRIDGE1 = "/guildsim"
 SlashCmdList.GUILDSIMRETBRIDGE = function(arg)
-    if arg == "" then ns.ShowGearBrowser("gear")
+    if arg == "guild" and ns.ShowGuildReview then ns.ShowGuildReview()
+    elseif arg == "" then ns.ShowGearBrowser("gear")
     elseif arg == "planning" then apply(true)
     elseif arg == "update" then ns.SmartSync()
     elseif arg == "targetweights" then

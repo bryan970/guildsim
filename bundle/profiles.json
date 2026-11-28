@@ -42,6 +42,21 @@
         "Native item-effect gaps remain labelled"
       ],
       "healingModel": "guildsim-disc-assignment-1"
+    },
+    "prot-warrior": {
+      "class": "warrior",
+      "role": "tank",
+      "backend": "wowsims-forever-native",
+      "objective": "Permanent Defense and crit immunity required, then TPS",
+      "status": "beta-tank",
+      "requirements": "Level 60, 31+ Protection points, one-handed main hand and shield; at least 12 equipped items.",
+      "defaults": "Single level-63 melee boss, 180 seconds, 2601 minimum pre-armor swing damage every 2 seconds, 760 incoming HPS. Defense 440 and permanent crit immunity required before threat is simulated.",
+      "limitations": [
+        "Single gear-slot replacements and trinket pairs, not a multi-piece cap solver",
+        "Below-cap sets show deficits and receive no TPS ranking",
+        "Crit immunity does not establish crush immunity or adequate survival",
+        "Declared stationary melee boss and healing cadence; no boss-specific spells"
+      ]
     }
   }
 }
