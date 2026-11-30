@@ -8,9 +8,10 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/wowsims/forever/sim"
+	"github.com/wowsims/forever/sim/common"
 	"github.com/wowsims/forever/sim/core/bulk"
 	"github.com/wowsims/forever/sim/core/proto"
+	"github.com/wowsims/forever/sim/paladin/retribution"
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
@@ -30,7 +31,8 @@ func run() error {
 		return fmt.Errorf("workers must be between 1 and 4")
 	}
 	runtime.GOMAXPROCS(*workers)
-	sim.RegisterAll()
+	retribution.RegisterRetributionPaladin()
+	common.RegisterAllEffects()
 	input, err := os.ReadFile(*requestPath)
 	if err != nil {
 		return err

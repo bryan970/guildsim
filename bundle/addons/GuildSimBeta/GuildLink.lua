@@ -1,6 +1,6 @@
 local _,ns=...
 local PREFIX="GSimReview1"
-local profiles={PALADIN="ret",PRIEST="disc-raid",WARRIOR="prot-warrior"}
+local profiles={PALADIN="ret"}
 local profile=profiles[select(2,UnitClass("player"))]
 if not profile then return end
 local fields={"profile","engine","generated","metric","score","defense","requiredDefense","critChance","dtps","survival","duration","targetLevel","incomingHps","bossDamage","swingSpeed","assignment","complete","talents","gear","rows","assumptions","note"}
@@ -152,7 +152,7 @@ local function receive(prefix,message,channel,sender)
   if time()-(lastReport[who]or 0)<30 then return end;lastReport[who]=time();share()
  elseif kind=="R"then
   if time()-(lastReport[who]or 0)<10 then return end;lastReport[who]=time()
-  if r.profile~="ret"and r.profile~="disc-raid"and r.profile~="prot-warrior"then return end
+  if r.profile~="ret"then return end
   if not r.engine or not r.engine:match("^%x+$")or #r.engine~=40 or not number(r.generated,0,time()+60,true)or not number(r.score,0,1e9)or not number(r.duration,30,900,true)or not number(r.targetLevel,60,63,true)then return end
   local previous=g.reports[sender]
   if previous and (tonumber(previous.generated)or 0)>tonumber(r.generated)then return end

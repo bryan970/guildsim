@@ -1,4 +1,4 @@
-GuildSim 0.2.0-beta.8 — Windows x64
+GuildSim 0.2.0-beta.9 — Windows x64
 
 INSTALL ONCE
 
@@ -48,21 +48,11 @@ addon is backed up; original helper files and SavedVariables remain available.
 An ongoing personal catalog is not interrupted. Until handoff the old addon
 retains its automatic character panel and weight imports.
 
-PRIEST
-
-Discipline raid healer, all six native Priest races, level 60 and 31+ Disc
-points. Choose Group healing, Tank healing or Burst recovery and a 3- or
-5-minute fight, then Update sims and /reload. The native beta assignment
-model compares useful healing, consumed shields, survival, mana and
-overhealing. It is a stationary workload, not a complete raid encounter.
-GearMatic is not required for Priests.
-
 DATA AND RECOVERY
 
 %LOCALAPPDATA%\GuildSimBeta\settings.json — helper preferences
 %LOCALAPPDATA%\GuildSimBeta\releases — versioned program files
 %LOCALAPPDATA%\GuildSimBeta\ret-characters — Ret settings, caches and fight library
-%LOCALAPPDATA%\GuildSimBeta\characters — Priest references and trinket pools
 WoW\WTF\Account\...\SavedVariables\GuildSimBeta.lua — in-game requests
 
 Ret scenario.json, prebis-targets.json and fight-library.sqlite remain in the
@@ -82,13 +72,6 @@ under %LOCALAPPDATA%\GuildSimBeta\releases. Preserve SavedVariables and caches.
 Powered by WoWSims Forever and WowSimsExporter (MIT); see licenses/.
 Not affiliated with Blizzard, WoWSims or GearMatic.
 
-PROTECTION WARRIOR
-Level 60, 31+ Protection points, one-handed weapon and shield. /guildsim tank
-sets the melee boss and incoming healing. Sets must reach permanent crit
-immunity (440 total Defense vs level 63) before TPS is simulated or ranked.
-Below-cap sets show deficits. Single-slot/pair comparisons do not solve a
-multi-piece cap set. Equip combined changes yourself and recapture.
-
 GUILD REVIEW (OPT IN)
 Both players need beta8+ and must be online in the same guild. /guildsim guild
 opens sharing. Enable Sharing, then Share current or Request reports.
@@ -98,3 +81,6 @@ applies automatically. Reload to save and run, then reload for results.
 After receiving reports, /reload and Open guild review in the helper for
 detailed local analysis. This does not remotely control other computers.
 Live two-player acceptance testing is still required.
+
+BETA9: RET ONLY
+Only Retribution Paladins are discovered and simulated. Focused comparisons run by default; full catalogs require an explicit request. WoWSims Forever v1.0.19.

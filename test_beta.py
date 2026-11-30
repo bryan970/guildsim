@@ -16,7 +16,7 @@ class BetaTests(unittest.TestCase):
         self.bundle=self.root/'bundle';(self.bundle/'addons/GuildSimBeta').mkdir(parents=True);(self.bundle/'addons/WowSimsExporter').mkdir()
         (self.bundle/'addons/GuildSimBeta/.guildsim-owned').write_text('owned')
         (self.bundle/'addons/GuildSimBeta/Results.lua').write_text('clean')
-        (self.bundle/'addons/GuildSimBeta/GuildSim.lua').write_text('beta v1')
+        (self.bundle/'addons/GuildSimBeta/Bridge.lua').write_text('beta v1')
         (self.bundle/'addons/WowSimsExporter/WowSimsExporter.toc').write_text('public exporter')
         manifest(self.bundle)
         self.db=h.read_json(h.BASE/'items.json')
@@ -50,7 +50,7 @@ class BetaTests(unittest.TestCase):
             return real(src,dest,*args,**kwargs)
         with patch('helper.shutil.copytree',side_effect=fail):
             with self.assertRaisesRegex(OSError,'disk fixture'):h.install(self.game,self.bundle,False)
-        self.assertEqual((self.game/'Interface/AddOns/GuildSimBeta/GuildSim.lua').read_text(),'beta v1')
+        self.assertEqual((self.game/'Interface/AddOns/GuildSimBeta/Bridge.lua').read_text(),'beta v1')
         self.assertFalse(list((self.game/'Interface/AddOns').glob('.*-stage-*')))
     def test_unowned_folder_refused(self):
         (self.game/'Interface/AddOns/GuildSimBeta').mkdir()
@@ -59,7 +59,7 @@ class BetaTests(unittest.TestCase):
         with patch('helper.game_running',return_value=True):
             with self.assertRaisesRegex(ValueError,'Close WoW'):h.install(self.game,self.bundle)
     def test_manifest_tampering_and_traversal_refused(self):
-        (self.bundle/'addons/GuildSimBeta/GuildSim.lua').write_text('modified')
+        (self.bundle/'addons/GuildSimBeta/Bridge.lua').write_text('modified')
         with self.assertRaisesRegex(ValueError,'verification'):h.install(self.game,self.bundle,False)
         manifest(self.bundle);data=h.read_json(self.bundle/'manifest.json');data['files']['../outside']='no';h.save(self.bundle/'manifest.json',data)
         with self.assertRaisesRegex(ValueError,'verification'):h.verify_bundle(self.bundle)
@@ -71,16 +71,13 @@ class BetaTests(unittest.TestCase):
         rows=h.discover(self.game);self.assertEqual(len(rows),2);self.assertEqual({r['character']['id'] for r in rows},{'Player-A','Player-B'})
     def test_saved_lua_never_executes(self):
         with self.assertRaises(ValueError):h.loads('WSEDB = os.execute("anything")')
-    def test_eligibility_for_all_ret_races_and_priest_weapons(self):
+    def test_eligibility_for_all_ret_races_and_other_classes_refused(self):
         ring={'id':10,'type':11};horde_ring={**ring,'factionRestriction':2};alliance_ring={**ring,'factionRestriction':1}
         for race in ('Human','Dwarf','Undead'):
             char={**self.char,'race':race}
             self.assertEqual(h.eligible(horde_ring,char,'ret'),race=='Undead');self.assertEqual(h.eligible(alliance_ring,char,'ret'),race!='Undead')
-        priest={**self.char,'class':'priest'}
-        self.assertTrue(h.eligible({'type':14,'rangedWeaponType':5},priest,'disc-raid'))
-        self.assertFalse(h.eligible({'type':14,'rangedWeaponType':4},priest,'disc-raid'))
-        self.assertTrue(h.eligible({'type':13,'weaponType':2,'handType':2},priest,'disc-raid'))
-        self.assertFalse(h.eligible({'type':13,'weaponType':7,'handType':3},priest,'disc-raid'))
+        self.assertFalse(h.eligible({'type':13,'weaponType':9,'handType':4},{**self.char,'class':'warrior'},'prot-warrior'))
+
     def test_slots_are_native_not_wow_inventory_slots(self):
         self.assertEqual(h.TYPES[4],[3]);self.assertEqual(h.TYPES[5],[4]);self.assertEqual(h.TYPES[11],[10,11]);self.assertEqual(h.TYPES[12],[12,13])
     def test_pool_rune_and_both_slot_orders(self):
@@ -100,28 +97,11 @@ class BetaTests(unittest.TestCase):
         self.assertEqual(h.item_spec('item:123:5:0:0:0:0:-17:0'),{'id':123,'enchant':5,'randomSuffix':-17})
         with self.assertRaises(ValueError):h.item_spec('item:123:0:0:0:0:0:0:0:0:0:0:0:1')
         self.assertEqual(h.item_spec('item:123:0:0:0:0:0:0'),{'id':123})
-    def test_catalog_reference_does_not_change_on_equipped_pair_swap(self):
-        entry={'character':copy.deepcopy(self.char),'account':'A','path':str(self.game/'WTF/Account/A/SavedVariables/WowSimsExporter.lua'),'timestamp':time.time()}
-        h.install(self.game,self.bundle,False);entry['character']['gear']['items'][12:14]=[{'id':13965},{'id':19812}]
-        runner=h.Runner(h.BASE,self.root/'state');seen=[]
-        def fake(req,base):
-            seen.append(copy.deepcopy(req))
-            return {'baseline':{'dps':100},'reference':{'dps':100},'rows':[{'key':c['key'],'dps':101} for c in req['candidates']],'request':req,'objective':'native DPS'}
-        with patch('helper.native',side_effect=fake),patch('helper.sv_request',return_value={}):
-            runner.run(entry,{'root':str(self.game)})
-            first=len(seen);entry['character']['gear']['items'][12:14]=[{'id':22321},{'id':13965}]
-            runner.run(entry,{'root':str(self.game)})
-        # Previously observed Rune stays in the pool. Only the equipped baseline
-        # and four newly possible pair orders rerun; old pairs and catalog hit cache.
-        self.assertEqual(len(seen)-first,5)
     def test_native_rejects_wrong_class_and_unsupported_race(self):
         req={'profile':'ret','character':{**self.char,'race':'Orc'},'duration':30,'iterations':20}
         with self.assertRaisesRegex(ValueError,'race/class'):h.native(req)
         req['character']={**self.char,'class':'priest'}
         with self.assertRaisesRegex(ValueError,'character class'):h.native(req)
-    def test_native_disc_requires_disc_build(self):
-        char={**self.char,'class':'priest','talents':'00520101133-33505003030121531'}
-        with self.assertRaisesRegex(ValueError,'31 Discipline'):h.native({'profile':'disc-raid','character':char,'duration':30,'iterations':20})
     def test_native_rune_changes_damage_only_against_matching_target(self):
         char=copy.deepcopy(self.char);char['gear']['items'][12:14]=[{'id':13965},{'id':19812}]
         req={'profile':'ret','character':char,'iterations':100,'duration':30,'candidates':[]}

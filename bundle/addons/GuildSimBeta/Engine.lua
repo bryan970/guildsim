@@ -1,3 +1,3 @@
 local _, ns = ...
-ns.engineCommit = "dc09e002f0ef6e93fb3afc41bf53311e85c0a1fd"
-ns.engineVersion = "v1.0.14"
+ns.engineCommit = "933a712647a31ac12184a430ad664a904ec385f6"
+ns.engineVersion = "v1.0.19"

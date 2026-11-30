@@ -25,12 +25,12 @@ import uuid
 
 from lua_data import loads, saved_characters
 
-VERSION = '0.2.0-beta.8'
-ENGINE_VERSION = 'v1.0.14'
-ENGINE_COMMIT = 'dc09e002f0ef6e93fb3afc41bf53311e85c0a1fd'
+VERSION = '0.2.0-beta.9'
+ENGINE_VERSION = 'v1.0.19'
+ENGINE_COMMIT = '933a712647a31ac12184a430ad664a904ec385f6'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
 STATE = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'GuildSimBeta'
-PROFILES = {'prot-warrior':'Protection Warrior - defense gate then native threat', 'ret': 'Retribution â€” native DPS', 'disc-raid': 'Discipline â€” native healing assignments'}
+PROFILES = {'ret': 'Retribution Paladin - native DPS'}
 SLOTS = ['Head','Neck','Shoulders','Back','Chest','Wrists','Hands','Waist','Legs','Feet','Ring 1','Ring 2','Trinket 1','Trinket 2','Main hand','Off hand','Relic / wand']
 TYPES = {1:[0],2:[1],3:[2],4:[3],5:[4],6:[5],7:[6],8:[7],9:[8],10:[9],11:[10,11],12:[12,13],13:[14],14:[16]}
 UTILITY = {11122,12846}
@@ -121,7 +121,7 @@ def discover(root):
             for row in rows:
                 char = json.loads(row['data']); key = char.get('id')
                 if not isinstance(key,str) or not key or char.get('flavor') != 'forever': continue
-                if str(char.get('class','')).lower() not in ('paladin','priest','warrior'): continue
+                if str(char.get('class','')).lower() != 'paladin': continue
                 entry = {'character':char, 'timestamp':row['timestamp'], 'account':path.parent.parent.name,'path':str(path)}
                 identity = (entry['account'], key)
                 if identity not in found or entry['timestamp'] > found[identity]['timestamp']: found[identity] = entry
@@ -129,7 +129,8 @@ def discover(root):
     return sorted(found.values(), key=lambda r:(r['character'].get('name',''),r['account']))
 
 def profile_for(char):
-    return {'paladin':'ret','priest':'disc-raid','warrior':'prot-warrior'}[char.get('class','').lower()]
+    if char.get('class','').lower()!='paladin':raise ValueError('This suite supports Retribution Paladins only')
+    return 'ret'
 
 def sv_request(entry):
     path = Path(entry['path']).with_name('GuildSimBeta.lua')
@@ -152,7 +153,8 @@ def item_spec(link):
     except (ValueError,IndexError): raise ValueError('Unsupported item link')
 
 def eligible(item, char, profile):
-    class_id = {'ret':2,'disc-raid':5,'prot-warrior':1}[profile]
+    if profile!='ret' or char.get('class','').lower()!='paladin':return False
+    class_id = 2
     if item.get('classAllowlist') and class_id not in item['classAllowlist']: return False
     if item.get('reqLvl',0)>60 or item.get('phase',1)>1: return False
     horde = char['race'] in ('Undead','Troll','Orc','Tauren','WindshaperSkyborne')
@@ -162,17 +164,10 @@ def eligible(item, char, profile):
     if prof and prof not in professions: return False
     typ = item.get('type')
     if typ not in TYPES: return False
-    if profile=='ret':
-        if typ==13: return item.get('handType')==4 and item.get('weaponType') in (1,4,6,9)
-        if typ==14: return item.get('rangedWeaponType')==7
-        return item.get('armorType',0)<=4
-    if profile=='prot-warrior':
-        if typ==13:return item.get('weaponType')==7 or (item.get('handType') in (1,2) and item.get('weaponType') in (1,2,3,4,9))
-        if typ==14:return item.get('rangedWeaponType') in (1,2,3,4)
-        return item.get('armorType',0)<=4
-    if typ==13: return item.get('weaponType') in (2,4,5,8)
-    if typ==14: return item.get('rangedWeaponType')==5
-    return item.get('armorType',0)<=1
+    if typ==13:return item.get('handType')==4 and item.get('weaponType') in (1,4,6,9)
+    if typ==14:return item.get('rangedWeaponType')==7
+    return item.get('armorType',0)<=4
+
 
 def legal(gear, db):
     items=gear['items']; ids=[it.get('id',0) for it in items if it]
@@ -254,216 +249,6 @@ def lua(value):
     if isinstance(value,list): return '{'+','.join(lua(v) for v in value)+'}'
     return '{'+','.join('['+lua(k)+']='+lua(v) for k,v in value.items())+'}'
 
-class Runner:
-    def __init__(self, base=BASE, state=STATE):
-        self.base=base;self.state=state;self.stop=threading.Event()
-        self.db=read_json(base/'items.json');self.engine=file_hash(base/'guildsim-engine.exe')
-        self.suffixes=read_json(base/'suffixes.json',{})
-
-    def run(self, entry, settings, notify=lambda x:None, full=False):
-        root=game_root(settings['root']); addon=root/'Interface/AddOns/GuildSimBeta'
-        if not (addon/'.guildsim-owned').exists(): raise ValueError('Install the beta addon first.')
-        if time.time()-entry['timestamp']>86400: raise ValueError('This character export is over 24 hours old. Use /guildsim â†’ Update sims, then /reload in game.')
-        request=sv_request(entry);char=copy.deepcopy(entry['character']);profile=profile_for(char)
-        char['guildTalentSignature']=request.get('talentSignature')
-        identity=digest({'account':entry['account'],'guid':char['id'],'profile':profile})
-        refs=self.state/'characters'/identity/'reference.json'
-        ref=read_json(refs)
-        if ref is None:
-            pair=normalize_gear(char['gear'])['items'][12:14]
-            if any(not it.get('id') or it.get('id') in UTILITY for it in pair): raise ValueError('Equip two combat trinkets for the first reference capture. The saved reference stays fixed after that.')
-            ref=pair;save(refs,ref)
-        refgear=normalize_gear(char['gear']);refgear['items'][12:14]=ref
-        mob=int(request.get('mobType',settings.get('mobType',0)));family=int(request.get('creatureFamily',settings.get('creatureFamily',0)))
-        if mob not in TARGETS.values() or not 0<=family<len(FAMILIES): raise ValueError('Invalid encounter profile')
-        scenario=read_json(self.state/'scenario.json',{})
-        base_request={'profile':profile,'character':char,'reference':refgear,'iterations':settings.get('iterations',12500),'duration':settings.get('duration',180),'mobType':mob,'creatureFamily':family,'scenario':scenario}
-        if profile=='disc-raid':
-            assignment=request.get('healingAssignment','group');duration=int(request.get('healingDuration',180))
-            if assignment not in ('group','tank','burst') or duration not in (180,300):raise ValueError('Invalid healing assignment or duration')
-            base_request.update(iterations=int(settings.get('healing_iterations',256)),duration=duration,healing={'assignment':assignment})
-        if profile=='prot-warrior':
-            duration=int(request.get('tankDuration',180))
-            tank={'targetLevel':int(request.get('tankTargetLevel',63)),'incomingHps':float(request.get('tankIncomingHps',760)),'bossDamage':float(request.get('tankBossDamage',2601)),'swingSpeed':float(request.get('tankSwingSpeed',2))}
-            base_request.update(iterations=int(settings.get('tank_iterations',1000)),duration=duration,tank=tank)
-        from guild_review import accepted_settings
-        accepted=accepted_settings(request.get('reviewScenario'),profile)
-        if accepted:
-            if 'duration' in accepted:base_request['duration']=accepted['duration']
-            if profile=='prot-warrior':base_request['tank'].update({k:v for k,v in accepted.items() if k in ('targetLevel','incomingHps','bossDamage','swingSpeed')})
-            if profile=='disc-raid' and 'assignment' in accepted:base_request['healing']['assignment']=accepted['assignment']
-        # Remember observed combat trinkets even after they move to the bank.
-        poolfile=self.state/'characters'/identity/'trinket-pool.json'
-        remembered=read_json(poolfile,{})
-        links=request.get('items',{})
-        links=list(links.values()) if isinstance(links,dict) else list(links or [])
-        for item in normalize_gear(char['gear'])['items']+links:
-            try:
-                spec=item_spec(item);meta=self.db.get(str(spec.get('id')), {})
-                if meta.get('type')==12 and spec['id'] not in UTILITY and eligible(meta,char,profile):remembered[digest(spec)]=spec
-            except ValueError:pass
-        save(poolfile,remembered)
-        request={**request,'items':links+list(remembered.values())}
-        jobs=candidates(entry,profile,request,self.db,refgear,full)
-        cache=self.state/'cache';cache.mkdir(parents=True,exist_ok=True)
-        def evaluate(req):
-            # Cache every exact request; Aâ†’Bâ†’A reuses results without mixing race, target, talents, gear or engine versions.
-            key=digest({'engine':self.engine,'adapter':VERSION,'request':req})
-            path=cache/(key+'.json');result=read_json(path)
-            if result is None:
-                result=native(req,self.base)
-                if result['baseline'].get('error') or result['reference'].get('error'): raise ValueError(result['baseline'].get('error') or result['reference'].get('error'))
-                save(path,result)
-            return result
-        notify(f'{char.get("name")} Â· {PROFILES[profile]} Â· baseline')
-        baseline=evaluate({**base_request,'candidates':[]})
-        if profile=='prot-warrior':
-            completed=self.tank_comparisons(addon,char,baseline,jobs,ref,mob,family,base_request,notify)
-            notify(f'Ready: {len(completed)} tank comparisons. Only crit-immune sets receive threat rankings. Use /reload.')
-            return baseline,completed
-        if profile=='disc-raid':
-            completed=self.healing_comparisons(addon,char,baseline,jobs,ref,mob,family,base_request,full,notify)
-            notify(f'Ready: {char.get("name")} Â· {len(completed)} healing comparisons. Use /reload to load results.')
-            return baseline,completed
-        completed=[]
-        published=time.monotonic()
-        for number,job in enumerate(jobs):
-            if self.stop.is_set(): raise InterruptedError('Paused. Completed comparisons are cached; click Run to resume.')
-            # Per-candidate records permit interruption and pool expansion without restarting prior pairs.
-            req=copy.deepcopy(base_request)
-            req['character']['gear']=refgear if job['kind']=='gear' else job['gear']
-            req['candidates']=[{'key':job['key'],'gear':job['gear']}]
-            result=evaluate(req);completed.append({**job,**result['rows'][0]})
-            if number%5==0 or number+1==len(jobs):
-                notify(f'{char.get("name")} Â· {number+1} / {len(jobs)} comparisons')
-            if time.monotonic()-published>=30 or number+1==len(jobs):
-                self.publish(addon,char,profile,baseline,completed,ref,mob,family,len(jobs),number+1==len(jobs))
-                published=time.monotonic()
-        if not jobs: self.publish(addon,char,profile,baseline,[],ref,mob,family,0,True)
-        notify(f'Ready: {char.get("name")} Â· {len(completed)} comparisons. Use /reload to load results.')
-        return baseline,completed
-
-    def tank_comparisons(self,addon,char,baseline,jobs,ref,mob,family,base_request,notify):
-        cache=self.state/'tank-cache';rows=[]
-        for start in range(0,len(jobs),8):
-            if self.stop.is_set():raise InterruptedError('Paused. Completed tank comparisons are cached.')
-            chunk=jobs[start:start+8];missing=[];values={}
-            for job in chunk:
-                key=digest({'engine':self.engine,'adapter':VERSION,'request':base_request,'gear':job['gear']})
-                job['_tankKey']=key;value=read_json(cache/(key+'.json'))
-                if value is None:missing.append(job)
-                else:values[job['key']]=value
-            if missing:
-                req={**base_request,'skipBaseline':True,'candidates':[{'key':j['key'],'gear':j['gear']} for j in missing]}
-                result=native(req,self.base);found={r['key']:r for r in result['rows']}
-                if set(found)!={j['key'] for j in missing}:raise ValueError('Incomplete native tank batch; previous results preserved')
-                for job in missing:
-                    values[job['key']]=found[job['key']];save(cache/(job['_tankKey']+'.json'),found[job['key']])
-            for job in chunk:rows.append({**{k:v for k,v in job.items() if not k.startswith('_')},**values[job['key']]})
-            self.publish(addon,char,'prot-warrior',baseline,rows,ref,mob,family,len(jobs),len(rows)==len(jobs))
-            notify(f'Tank comparisons: {len(rows)} / {len(jobs)} - defense gate, then TPS')
-        if not jobs:self.publish(addon,char,'prot-warrior',baseline,[],ref,mob,family,0,True)
-        return rows
-
-    def healing_comparisons(self,addon,char,baseline,jobs,ref,mob,family,base_request,full,notify):
-        """Batch native fights; cache every variant and refine broad-catalog leaders."""
-        cache=self.state/'healing-cache';rows={};published=time.monotonic()
-        final_iterations=base_request['iterations']
-        if not 20<=final_iterations<=10000:raise ValueError('Healing comparisons require 20..10000 fights')
-        def run_batch(chunk,iterations):
-            missing={};found={}
-            for job in chunk:
-                context=copy.deepcopy(base_request);context['character']['gear']=job['gear']
-                context.update(iterations=iterations,skipBaseline=True,candidates=[{'key':'candidate','gear':job['gear']}])
-                key=digest({'engine':self.engine,'adapter':VERSION,'request':context})
-                path=cache/key[:2]/(key+'.json');value=read_json(path)
-                if value is None:missing[key]=(job,path)
-                else:found[key]=value
-                job['_healing_cache_key']=key
-            if missing:
-                request=copy.deepcopy(base_request)
-                request.update(iterations=iterations,skipBaseline=True,candidates=[{'key':key,'gear':job['gear']} for key,(job,_) in missing.items()])
-                response=native(request,self.base)
-                for value in response['rows']:
-                    key=value['key']
-                    if key not in missing:raise ValueError('Native healing batch returned an unknown candidate')
-                    save(missing[key][1],value);found[key]=value
-                if len(found)<len({job['_healing_cache_key'] for job in chunk}):raise ValueError('Native healing batch is incomplete')
-            for job in chunk:
-                value=found[job['_healing_cache_key']]
-                clean={k:v for k,v in job.items() if not k.startswith('_')}
-                rows[job['key']]={**clean,**value,'key':job['key'],'screening':iterations<final_iterations}
-        def publish(complete):
-            self.publish(addon,char,'disc-raid',baseline,[rows[j['key']] for j in jobs if j['key'] in rows],ref,mob,family,len(jobs),complete)
-        screen_iterations=min(32,final_iterations) if full else final_iterations
-        for start in range(0,len(jobs),16):
-            if self.stop.is_set():raise InterruptedError('Paused. Completed healing batches are cached; click Run to resume.')
-            chunk=jobs[start:start+16];run_batch(chunk,screen_iterations)
-            notify(f'{char.get("name")} Â· {min(start+16,len(jobs))} / {len(jobs)} healing comparisons Â· {screen_iterations} fights each')
-            if time.monotonic()-published>=30 or start+16>=len(jobs):publish(not full);published=time.monotonic()
-        if full and screen_iterations<final_iterations:
-            def score(row):
-                alive=row.get('survival',0)
-                return (alive>=.99,alive if alive<.99 else 1,row.get('usefulHps',-1))
-            shortlist=[];counts={}
-            for job in sorted(jobs,key=lambda j:score(rows[j['key']]),reverse=True):
-                row=rows[job['key']]
-                if row.get('error'):continue
-                if job['kind']=='pair':shortlist.append(job);continue
-                per_item=counts.setdefault(job['slot'],{})
-                item=job['items'][0]['id']
-                if (item not in per_item and len(per_item)>=12) or per_item.get(item,0)>=2:continue
-                per_item[item]=per_item.get(item,0)+1;shortlist.append(job)
-            for start in range(0,len(shortlist),8):
-                if self.stop.is_set():raise InterruptedError('Paused. Completed healing batches are cached; click Run to resume.')
-                run_batch(shortlist[start:start+8],final_iterations)
-                notify(f'{char.get("name")} Â· refine healing upgrades {min(start+8,len(shortlist))} / {len(shortlist)} Â· {final_iterations} fights each')
-                if time.monotonic()-published>=30:publish(False);published=time.monotonic()
-        publish(True)
-        return [rows[j['key']] for j in jobs]
-
-    def publish(self, addon, char, profile, baseline, rows, ref, mob, family, total, complete):
-        output=[]
-        for row in rows:
-            items=[]
-            for spec in row['items']:
-                meta=self.db[str(spec['id'])]
-                name=meta['name'];suffix=self.suffixes.get(str(spec.get('randomSuffix',0)))
-                if suffix and suffix not in name:name+=' '+suffix
-                items.append({**spec,'name':name,'icon':meta.get('icon',''),'quality':meta.get('quality',1),'source':meta.get('source','Acquisition source unverified'),'setName':meta.get('setName','')})
-            gaps={}
-            for gear in (row['gear'],{'items':normalize_gear(char['gear'])['items']}):
-                for spec in gear['items']:
-                    meta=self.db.get(str(spec.get('id')), {})
-                    if meta.get('missingEffects'):gaps[str(spec['id'])]=meta['missingEffects']
-            output.append({k:v for k,v in {**row,'items':items,'missingEffects':gaps}.items() if k!='gear'})
-        payload={'version':VERSION,'engine':ENGINE_COMMIT,'generated':int(time.time()),'guid':char['id'],'name':char['name'],'race':char['race'],'profile':profile,'equipped':normalize_gear(char['gear'])['items'],'baseline':baseline['baseline'],'reference':baseline['reference'],'referencePair':ref,'mobType':mob,'creatureFamily':family,'rows':output,'total':total,'complete':complete,'talents':char['talents'],'talentSignature':char.get('guildTalentSignature'),'objective':baseline['objective'],'duration':baseline.get('request',{}).get('encounter',{}).get('duration',180)}
-        native_request=baseline.get('request',{});raid=native_request.get('raid',{});party=(raid.get('parties')or[{}])[0];player=(party.get('players')or[{}])[0]
-        payload['guildAssumptions']=json.dumps({'raidBuffs':raid.get('buffs',{}),'partyBuffs':party.get('buffs',{}),'debuffs':raid.get('debuffs',{}),'individualBuffs':player.get('buffs',{}),'consumables':player.get('consumables',{})},sort_keys=True,separators=(',',':'))
-        if profile=='prot-warrior':payload['tankScenario']=baseline.get('tankScenario')
-        if profile=='disc-raid':payload['healingScenario']=baseline['baseline'].get('healingScenario')
-        # Preserve results for alts; account identity stays in local state, addon payload is keyed by GUID.
-        path=addon/'GuildResults.json';all_results=read_json(path,{})
-        if profile=='disc-raid':
-            context=copy.deepcopy(baseline['request'])
-            gear=normalize_gear(char['gear']);gear['items'][12:14]=ref
-            parties=context.get('raid',{}).get('parties',[])
-            if parties and parties[0].get('players'):parties[0]['players'][0]['equipment']=gear
-            else:context={'character':{**char,'gear':gear},'request':context}
-            payload['catalogContext']=digest({'engine':self.engine,'adapter':VERSION,'native':context,'healing':payload.get('healingScenario')})
-            old=all_results.get(char['id'],{})
-            if old.get('version')==VERSION and old.get('catalogContext')==payload['catalogContext']:
-                # Keep broad gear results when bags/pool change or combat trinkets
-                # are swapped. Pair rows always come from the current owned pool.
-                merged={r['key']:r for r in old.get('rows',[]) if r.get('kind')=='gear'}
-                merged.update({r['key']:r for r in output})
-                payload['rows']=list(merged.values());payload['total']=max(total,len(merged))
-        all_results[char['id']]=payload
-        save(path,all_results)
-        atomic(addon/'Results.lua','local _, ns = ...\nns.results = '+lua(all_results)+'\n')
-        healing=baseline['baseline'].get('healingScenario') if profile=='disc-raid' else None
-        record=digest({'guid':char['id'],'profile':profile,'engine':self.engine,'request':baseline['request'],'healing':healing})
-        save(self.state/'fights'/f'{record}.json',{'payload':payload,'nativeRequest':baseline['request'],'healingScenario':healing})
 
 def diagnose(base=BASE):
     manifest=verify_bundle(base)
@@ -481,7 +266,7 @@ class App:
         self.settings=read_json(STATE/'settings.json',{});self.entries=[];self.busy=False;self.runner=None;self.events=queue.Queue()
         frame=ttk.Frame(self.window,padding=24);frame.pack(fill='both',expand=True)
         ttk.Label(frame,text='GuildSim Beta',style='Title.TLabel').pack(anchor='w')
-        ttk.Label(frame,text='Ret: native DPS | Discipline: healing assignments | Protection Warrior: defense gate, then threat',wraplength=720).pack(anchor='w',pady=(5,20))
+        ttk.Label(frame,text='Retribution Paladin: native DPS, focused gear and weapon comparisons',wraplength=720).pack(anchor='w',pady=(5,20))
         ttk.Label(frame,text='1. Choose your WoW Forever folder').pack(anchor='w')
         line=ttk.Frame(frame);line.pack(fill='x',pady=6)
         default=self.settings.get('root','')
@@ -512,7 +297,7 @@ class App:
         ttk.Button(line,text='Open local data / fight library',command=lambda:os.startfile(STATE)).pack(side='left',padx=8)
         ttk.Button(line,text='Move personal setup',command=self.migrate).pack(side='left')
         ttk.Button(frame,text='Quit helper',command=self.quit).pack(anchor='w',pady=(5,0))
-        ttk.Label(frame,text='Catalog: fixed reference trinkets. Pair comparisons: exported combat gear.\nDisc simulates effective healing, consumed shields, survival, overhealing and mana for the selected assignment.',wraplength=720).pack(anchor='w',pady=12)
+        ttk.Label(frame,text='Focused comparisons use equipped gear, bags, farming targets and queued items. Full catalog runs are optional. Reference trinkets stay fixed.',wraplength=720).pack(anchor='w',pady=12)
         ttk.Button(frame,text='Open guild review (shared reports saved by /reload)',command=self.open_guild_review).pack(anchor='w',pady=(3,0))
         self.status=tk.StringVar(value='Ready to install. Your existing RetSimBridge and helper remain untouched.')
         ttk.Label(frame,textvariable=self.status,wraplength=720,foreground='#156f83').pack(anchor='w',pady=10)
@@ -594,10 +379,9 @@ class App:
                 self.refresh();idx=self.combo.current()
                 if idx<0:raise ValueError('Capture a supported character first.')
                 entry=self.entries[idx]
-            if profile_for(entry['character'])=='ret':
-                from ret_runtime import RetRunner
-                self.runner=RetRunner()
-            else:self.runner=Runner()
+            profile_for(entry['character'])
+            from ret_runtime import RetRunner
+            self.runner=RetRunner()
             self.busy=True;self.job_ok=False;full=self.full.get() or full_catalog;settings=dict(self.settings)
             self.last_job=(entry,full)
             def work():
@@ -629,7 +413,7 @@ class App:
             message=self.events.get()
             if message is None:
                 self.busy=False
-                if self.job_ok and self.last_job and profile_for(self.last_job[0]['character'])=='ret' and not self.last_job[1] and not self.runner.stop.is_set():
+                if self.settings.get('auto_full_catalog',False) and self.job_ok and self.last_job and not self.last_job[1] and not self.runner.stop.is_set():
                     self.catalog_due=(time.time()+120,self.last_job[0])
             elif isinstance(message,tuple) and message[0]=='update':
                 self.pending_update=Path(message[1]);self.status.set('Update downloaded and verified. It will install when WoW and simulations are closed.')
@@ -698,15 +482,13 @@ def main():
         if args.self_test:
             preset=read_json(BASE/'defaults.json')
             checks=[]
-            for profile,key,cls in [('ret','ret','Paladin'),('disc-raid','disc','Priest'),('prot-warrior','prot-warrior','Warrior')]:
+            for profile,key,cls in [('ret','ret','Paladin')]:
                 player=preset[key]['player'] if key=='ret' else preset[key]
                 for race in data['races'][cls]:
                     char={'flavor':'forever','class':cls,'race':race,'name':'Public preset smoke test','level':60,'talents':player['talentsString'],'gear':player['equipment']}
                     result=native({'profile':profile,'character':char,'iterations':20,'duration':30,'candidates':[]},BASE)
                     if result['baseline'].get('error'):raise ValueError(result['baseline']['error'])
                     if profile=='ret' and result['baseline'].get('dps',0)<=0:raise ValueError('No native DPS')
-                    if profile=='disc-raid' and ('dps' in result['baseline'] or result['baseline']['stats']['HealingPower']<=0 or result['baseline'].get('usefulHps',0)<=0):raise ValueError('Invalid healer objective')
-                    if profile=='prot-warrior' and result['baseline'].get('tankModel')!='native-prot-warrior-1':raise ValueError('Invalid tank gate result')
                     checks.append({'profile':profile,'race':race,'passed':True})
             data['nativeSmokeTests']=checks
             portable=[]

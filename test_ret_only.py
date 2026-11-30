@@ -1,0 +1,26 @@
+import json,subprocess,unittest
+from pathlib import Path
+import helper as h
+import ret_runtime as r
+class RetOnlyTests(unittest.TestCase):
+    def test_public_profiles_and_native_capabilities_are_paladin_only(self):
+        self.assertEqual(set(h.PROFILES),{'ret'})
+        self.assertEqual(set(h.read_json(h.BASE/'profiles.json')['profiles']),{'ret'})
+        result=subprocess.run([str(h.BASE/'guildsim-engine.exe'),'--capabilities'],capture_output=True,text=True,check=True)
+        self.assertEqual(set(json.loads(result.stdout)),{'Paladin'})
+        self.assertEqual(set(h.read_json(h.BASE/'defaults.json')),{'ret'})
+    def test_other_classes_cannot_select_or_run_a_profile(self):
+        for klass,profile in [('priest','disc-raid'),('warrior','prot-warrior')]:
+            with self.assertRaisesRegex(ValueError,'Paladin'):h.profile_for({'class':klass})
+            with self.assertRaisesRegex(ValueError,'unsupported profile'):h.native({'profile':profile,'character':{'class':klass}})
+    def test_addon_does_not_load_other_class_screens(self):
+        toc=(h.BASE/'addons/GuildSimBeta/GuildSimBeta.toc').read_text()
+        self.assertNotIn('GuildSim.lua',toc);self.assertNotIn('TankSettings.lua',toc)
+        self.assertFalse((h.BASE/'addons/GuildSimBeta/GuildSim.lua').exists())
+    def test_ret_bootstrap_disables_automatic_full_catalog(self):
+        import test_ret_runtime
+        case=test_ret_runtime.RuntimeTests();case.setUp()
+        try:
+            work=r.bootstrap(case.entry,case.settings,h.BASE,case.state)
+            self.assertFalse(h.read_json(work/'config.json')['auto_full_catalog'])
+        finally:case.tearDown()

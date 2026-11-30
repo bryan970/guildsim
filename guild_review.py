@@ -10,21 +10,15 @@ from lua_data import loads
 def accepted_settings(value, profile):
     if not value:return {}
     if not isinstance(value,dict) or value.get('profile')!=profile:raise ValueError('Guild proposal does not match this profile')
-    allowed={'profile','duration','targetLevel','incomingHps','bossDamage','swingSpeed','assignment'}
+    if profile!='ret':raise ValueError('This suite supports Retribution Paladins only')
+    allowed={'profile','duration','targetLevel'}
     if set(value)-allowed:raise ValueError('Unsupported guild proposal setting')
-    result={}
-    limits={'duration':(30,900),'targetLevel':(60,63),'incomingHps':(0,10000),'bossDamage':(100,50000),'swingSpeed':(.5,5)}
-    permitted={'ret':{'duration','targetLevel'},'disc-raid':{'duration','assignment'},'prot-warrior':set(limits)}[profile]
+    result={};limits={'duration':(30,900),'targetLevel':(60,63)}
     for key,val in value.items():
         if key=='profile':continue
-        if key not in permitted:raise ValueError('Setting is unavailable for this profile')
-        if key=='assignment':
-            if val not in ('group','tank','burst'):raise ValueError('Invalid healing assignment')
-        else:
-            if isinstance(val,bool) or not isinstance(val,(int,float)) or not math.isfinite(val) or not limits[key][0]<=val<=limits[key][1]:raise ValueError('Invalid guild proposal value')
-            if key in ('duration','targetLevel') and int(val)!=val:raise ValueError('Whole-number setting required')
-            if profile=='disc-raid' and key=='duration' and val not in (180,300):raise ValueError('Priest duration must be 180 or 300')
+        if isinstance(val,bool) or not isinstance(val,(int,float)) or not math.isfinite(val) or not limits[key][0]<=val<=limits[key][1] or int(val)!=val:raise ValueError('Invalid guild proposal value')
         result[key]=val
+
     return result
 
 def apply_ret_settings(work, request):
@@ -49,7 +43,7 @@ def reports_from_game(root):
         except (ValueError,OSError):continue
         if not isinstance(data,dict):continue
         for sender,report in list(data.items())[:40]:
-            if isinstance(sender,str) and len(sender)<=128 and isinstance(report,dict) and report.get('profile') in ('ret','disc-raid','prot-warrior'):
+            if isinstance(sender,str) and len(sender)<=128 and isinstance(report,dict) and report.get('profile')=='ret':
                 try:stamp=float(report.get('received',0));generated=float(report.get('generated',0))
                 except (ValueError,TypeError):continue
                 if not math.isfinite(stamp) or not math.isfinite(generated):continue

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "engineVersion": "v1.0.14",
-  "engineCommit": "dc09e002f0ef6e93fb3afc41bf53311e85c0a1fd",
+  "engineVersion": "v1.0.19",
+  "engineCommit": "933a712647a31ac12184a430ad664a904ec385f6",
   "profiles": {
     "ret": {
       "class": "paladin",
@@ -16,47 +16,6 @@
       "status": "beta",
       "requirements": "Level 60, exported talents, two-handed main hand, at least 12 equipped items.",
       "defaults": "Native Unsealed Wrath default APL. Public upstream Ret buffs and consumables; review defaults.json or exact nativeRequest in the local fight library. Exported talents and professions replace preset choices."
-    },
-    "disc-raid": {
-      "class": "priest",
-      "role": "raid-healer",
-      "races": [
-        "Human",
-        "Dwarf",
-        "NightElf",
-        "Gnome",
-        "Undead",
-        "Troll"
-      ],
-      "backend": "wowsims-forever-native-guildsim-assignment-host",
-      "objective": "Effective healing plus consumed absorbs; survival first",
-      "status": "beta-healing-assignment",
-      "requirements": "Level 60, at least 31 points in Discipline, at least 12 equipped items.",
-      "defaults": "Declared group, tank or burst assignment; raid support, Distilled Wisdom, Nightfin Soup and Major Mana Potion. Override support explicitly in local scenario.json.",
-      "healingSimulation": true,
-      "limitations": [
-        "Stationary assigned workload; not a coupled 40-player raid",
-        "No movement, dispels, positioning or competing healers",
-        "Post-mitigation damage excludes defensive mitigation utility",
-        "Fixed casting priorities are not an optimal-play guarantee",
-        "Native item-effect gaps remain labelled"
-      ],
-      "healingModel": "guildsim-disc-assignment-1"
-    },
-    "prot-warrior": {
-      "class": "warrior",
-      "role": "tank",
-      "backend": "wowsims-forever-native",
-      "objective": "Permanent Defense and crit immunity required, then TPS",
-      "status": "beta-tank",
-      "requirements": "Level 60, 31+ Protection points, one-handed main hand and shield; at least 12 equipped items.",
-      "defaults": "Single level-63 melee boss, 180 seconds, 2601 minimum pre-armor swing damage every 2 seconds, 760 incoming HPS. Defense 440 and permanent crit immunity required before threat is simulated.",
-      "limitations": [
-        "Single gear-slot replacements and trinket pairs, not a multi-piece cap solver",
-        "Below-cap sets show deficits and receive no TPS ranking",
-        "Crit immunity does not establish crush immunity or adequate survival",
-        "Declared stationary melee boss and healing cadence; no boss-specific spells"
-      ]
     }
   }
 }
