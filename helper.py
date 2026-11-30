@@ -25,7 +25,7 @@ import uuid
 
 from lua_data import loads, saved_characters
 
-VERSION = '0.2.0-beta.9'
+VERSION = '0.2.0-beta.10'
 ENGINE_VERSION = 'v1.0.19'
 ENGINE_COMMIT = '933a712647a31ac12184a430ad664a904ec385f6'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
@@ -256,63 +256,93 @@ def diagnose(base=BASE):
     caps=json.loads(result.stdout)
     return {'version':VERSION,'integrity':'passed','races':caps,'profiles':PROFILES,'engineCommit':manifest['engineCommit'],'pythonRequired':False,'adminRequired':False}
 
+def display_text(value):
+    text=str(value)
+    for bad,good in [('\xc3\u0192\xc2\xa2\xc3\xa2\xe2\u201a\xac\xc2\xa0\xc3\xa2\xe2\u201a\xac\xe2\u201e\xa2', ' > '), ('\xc3\u0192\xc2\xa2\xc3\xa2\xe2\u20ac\u0161\xc2\xac\xc3\xa2\xe2\u201a\xac\xc5\u201c', ' - '), ('\xc3\u0192\xc2\xa2\xc3\xa2\xe2\u20ac\u0161\xc2\xac\xc3\u201a\xc2\xa6', '...'), ('\xc3\u0192\xe2\u20ac\u0161\xc3\u201a\xc2\xb7', ' | '), ('\xc3\xa2\xe2\u20ac\xa0\xe2\u20ac\u2122', ' > '), ('\xc3\xa2\xe2\u201a\xac\xe2\u20ac\u0153', ' - '), ('\xc3\xa2\xe2\u201a\xac\xc2\xa6', '...'), ('\xc3\u201a\xc2\xb7', ' | '), ('\xe2\u20ac\xa6', '...'), ('\xe2\u2020\u2019', ' > '), ('\xe2\u20ac\u201d', ' - '), ('\xe2\u20ac\u201c', ' - '), ('\xc2\xb7', ' | '), ('\xb7', ' | '), ('\u2026', '...'), ('\u2192', ' > '), ('\u2014', ' - '), ('\u2013', ' - ')]:text=text.replace(bad,good)
+    return text
+
+
 class App:
     def __init__(self):
         import tkinter as tk
         from tkinter import ttk, filedialog, messagebox
         self.tk=tk;self.ttk=ttk;self.dialog=filedialog;self.msg=messagebox
-        self.window=tk.Tk();self.window.title('GuildSim Â· Setup & comparisons');self.window.geometry('860x835');self.window.minsize(780,800)
-        style=ttk.Style();style.theme_use('clam');style.configure('.',font=('Segoe UI',10));style.configure('Title.TLabel',font=('Segoe UI Semibold',18));style.configure('TButton',padding=(12,7))
+        self.window=tk.Tk();self.window.title('GuildSim Ret');self.window.geometry('700x670');self.window.minsize(660,650);self.window.configure(bg='#f3f6fa')
+        style=ttk.Style();style.theme_use('clam')
+        style.configure('.',font=('Segoe UI',10),background='#f3f6fa',foreground='#17283b')
+        style.configure('Card.TCheckbutton',background='#ffffff');style.map('Card.TCheckbutton',background=[('active','#ffffff')]);style.configure('Card.TFrame',background='#ffffff');style.configure('Card.TLabel',background='#ffffff')
+        style.configure('Muted.TLabel',foreground='#63758a');style.configure('CardMuted.TLabel',background='#ffffff',foreground='#63758a')
+        style.configure('Title.TLabel',font=('Segoe UI Semibold',21));style.configure('Section.TLabel',font=('Segoe UI Semibold',11),background='#ffffff')
+        style.configure('TButton',padding=(10,7));style.configure('Accent.TButton',background='#2463d7',foreground='#ffffff',font=('Segoe UI Semibold',10),padding=(14,9))
+        style.map('Accent.TButton',background=[('active','#1d4eaa'),('disabled','#d9e2ed')],foreground=[('disabled','#6e8198')])
+        style.configure('Card.Horizontal.TProgressbar',background='#2463d7',troughcolor='#e9eff7',borderwidth=0,lightcolor='#2463d7',darkcolor='#2463d7')
         self.settings=read_json(STATE/'settings.json',{});self.entries=[];self.busy=False;self.runner=None;self.events=queue.Queue()
-        frame=ttk.Frame(self.window,padding=24);frame.pack(fill='both',expand=True)
-        ttk.Label(frame,text='GuildSim Beta',style='Title.TLabel').pack(anchor='w')
-        ttk.Label(frame,text='Retribution Paladin: native DPS, focused gear and weapon comparisons',wraplength=720).pack(anchor='w',pady=(5,20))
-        ttk.Label(frame,text='1. Choose your WoW Forever folder').pack(anchor='w')
-        line=ttk.Frame(frame);line.pack(fill='x',pady=6)
-        default=self.settings.get('root','')
-        if not default:
-            for guess in ('D:/World of Warcraft/_forever_','C:/World of Warcraft/_forever_','C:/Program Files (x86)/World of Warcraft/_forever_'):
-                if (Path(guess)/'Interface/AddOns').is_dir(): default=guess;break
-        self.path=tk.StringVar(value=default);ttk.Entry(line,textvariable=self.path).pack(side='left',fill='x',expand=True)
-        ttk.Button(line,text='Browseâ€¦',command=self.browse).pack(side='left',padx=(8,0))
-        ttk.Button(frame,text='Install / upgrade addon',command=self.install).pack(anchor='w',pady=(2,8))
-        ttk.Label(frame,text='Ret users: have GearMatic preinstalled. Its files and settings are preserved.',wraplength=720).pack(anchor='w',pady=(0,8))
-        self.auto_updates=tk.BooleanVar(value=self.settings.get('auto_updates',True))
-        self.startup=tk.BooleanVar(value=self.settings.get('start_with_windows',True))
-        ttk.Checkbutton(frame,text='Automatically update GuildSim when WoW is closed',variable=self.auto_updates,command=self.persist_options).pack(anchor='w')
-        ttk.Checkbutton(frame,text='Keep the helper running when Windows starts',variable=self.startup,command=self.persist_options).pack(anchor='w',pady=(0,10))
-        ttk.Label(frame,text='2. In game: /guildsim â†’ Update sims â†’ /reload').pack(anchor='w')
-        ttk.Label(frame,text='Keep this helper open. Results need another /reload after comparisons finish.',wraplength=720).pack(anchor='w',pady=(4,8))
-        line=ttk.Frame(frame);line.pack(fill='x')
+        self.last_job=None;self.catalog_due=None;self.seen={};self.job_ok=False;self.last_update_check=0
+        self.pending_update=None;self.last_pending_stamp=None;self.pending_install=False
+        self.install_requested=False;self.downloading_update=False;self.checking_update=False;self.app_offer=None
+        self.update_error=None
+        self.engine_info={'installed':ENGINE_VERSION,'status':'checking'};self.rollback_required=bool(read_json(STATE/'active.json',{}).get('failedVersion'))
+        frame=ttk.Frame(self.window,padding=22);frame.pack(fill='both',expand=True)
+        header=ttk.Frame(frame);header.pack(fill='x',pady=(0,17))
+        ttk.Label(header,text='GuildSim Ret',style='Title.TLabel').pack(side='left')
+        ttk.Button(header,text='Settings',command=self.toggle_settings).pack(side='right')
+        ttk.Label(frame,text='Retribution Paladin  |  '+VERSION,style='Muted.TLabel').pack(anchor='w',pady=(0,16))
+        character=ttk.Frame(frame,style='Card.TFrame',padding=14);character.pack(fill='x',pady=(0,12))
+        ttk.Label(character,text='CHARACTER',style='CardMuted.TLabel',font=('Segoe UI Semibold',9)).pack(anchor='w',pady=(0,7))
+        line=ttk.Frame(character,style='Card.TFrame');line.pack(fill='x')
         self.char=tk.StringVar();self.combo=ttk.Combobox(line,textvariable=self.char,state='readonly');self.combo.pack(side='left',fill='x',expand=True)
-        ttk.Button(line,text='Refresh characters',command=self.refresh).pack(side='left',padx=(8,0))
-        ttk.Label(frame,text='3. Compare gear and your trinket pool',font=('Segoe UI Semibold',11)).pack(anchor='w',pady=(22,8))
-        line=ttk.Frame(frame);line.pack(fill='x')
-        ttk.Button(line,text='Run / resume comparisons',command=self.start).pack(side='left')
-        ttk.Button(line,text='Pause after current comparison',command=self.pause).pack(side='left',padx=8)
-        self.full=tk.BooleanVar(value=False);ttk.Checkbutton(frame,text='Full phase-1 catalog (many comparisons; resumes from cache)',variable=self.full).pack(anchor='w',pady=8)
-        self.watch=tk.BooleanVar(value=True);ttk.Checkbutton(frame,text='Watch for Update sims requests while this helper is open',variable=self.watch).pack(anchor='w')
-        line=ttk.Frame(frame);line.pack(fill='x',pady=(12,5))
-        ttk.Button(line,text='Check GuildSim updates',command=self.check_updates).pack(side='left')
-        ttk.Button(line,text='Open local data / fight library',command=lambda:os.startfile(STATE)).pack(side='left',padx=8)
-        ttk.Button(line,text='Move personal setup',command=self.migrate).pack(side='left')
-        ttk.Button(frame,text='Quit helper',command=self.quit).pack(anchor='w',pady=(5,0))
-        ttk.Label(frame,text='Focused comparisons use equipped gear, bags, farming targets and queued items. Full catalog runs are optional. Reference trinkets stay fixed.',wraplength=720).pack(anchor='w',pady=12)
-        ttk.Button(frame,text='Open guild review (shared reports saved by /reload)',command=self.open_guild_review).pack(anchor='w',pady=(3,0))
-        self.status=tk.StringVar(value='Ready to install. Your existing RetSimBridge and helper remain untouched.')
-        ttk.Label(frame,textvariable=self.status,wraplength=720,foreground='#156f83').pack(anchor='w',pady=10)
-        self.engine_status=tk.StringVar(value='Simulation engine: '+ENGINE_VERSION+' · checking upstream releases automatically')
-        ttk.Label(frame,textvariable=self.engine_status,wraplength=720).pack(anchor='w')
-        self.window.protocol('WM_DELETE_WINDOW',self.close);self.window.after(500,self.poll)
-        self.last_job=None;self.catalog_due=None
-        try: verify_bundle();self.refresh()
-        except Exception as e:self.status.set(str(e))
-        self.seen={}
-        self.last_update_check=0
-        self.pending_update=None;self.job_ok=False
-        self.last_pending_stamp=None
-        self.pending_install=False
-        self.rollback_required=bool(read_json(STATE/'active.json',{}).get('failedVersion'))
+        ttk.Button(line,text='Refresh',command=self.refresh).pack(side='left',padx=(9,0))
+        sim=ttk.Frame(frame,style='Card.TFrame',padding=14);sim.pack(fill='x',pady=(0,12))
+        ttk.Label(sim,text='Comparisons',style='Section.TLabel').pack(anchor='w')
+        self.status=tk.StringVar(value='Ready. Capture in WoW with /guildsim, then /reload.')
+        ttk.Label(sim,textvariable=self.status,style='Card.TLabel',wraplength=600).pack(anchor='w',fill='x',pady=(8,10))
+        self.progress=ttk.Progressbar(sim,style='Card.Horizontal.TProgressbar',mode='determinate',maximum=100);self.progress.pack(fill='x',pady=(0,12))
+        line=ttk.Frame(sim,style='Card.TFrame');line.pack(fill='x')
+        self.run_button=ttk.Button(line,text='Run comparisons',style='Accent.TButton',command=self.start);self.run_button.pack(side='left')
+        self.pause_button=ttk.Button(line,text='Pause',command=self.pause,state='disabled');self.pause_button.pack(side='left',padx=8)
+        ttk.Label(sim,text='Focused on your gear, bags and farming targets.',style='CardMuted.TLabel').pack(anchor='w',pady=(10,0))
+        update=ttk.Frame(frame,style='Card.TFrame',padding=14);update.pack(fill='x',pady=(0,10))
+        self.engine_status=tk.StringVar(value='Ret model '+ENGINE_VERSION)
+        ttk.Label(update,textvariable=self.engine_status,style='Section.TLabel').pack(anchor='w')
+        self.update_note=tk.StringVar(value='Checking for updates...')
+        ttk.Label(update,textvariable=self.update_note,style='Card.TLabel',wraplength=600).pack(anchor='w',fill='x',pady=(6,5))
+        self.checked_label=tk.StringVar(value='Checks automatically. You choose when to install.')
+        ttk.Label(update,textvariable=self.checked_label,style='CardMuted.TLabel').pack(anchor='w',pady=(0,9))
+        line=ttk.Frame(update,style='Card.TFrame');line.pack(fill='x')
+        self.update_button=ttk.Button(line,text='Install update',style='Accent.TButton',command=self.trigger_update)
+        self.check_button=ttk.Button(line,text='Check now',command=self.check_updates);self.check_button.pack(side='left')
+        self.notes_button=ttk.Button(line,text='Release notes',command=self.open_release_notes);self.notes_button.pack(side='left',padx=8)
+        self.auto_updates=tk.BooleanVar(value=self.settings.get('check_updates_automatically',True))
+        self.startup=tk.BooleanVar(value=self.settings.get('start_with_windows',True))
+        self.watch=tk.BooleanVar(value=self.settings.get('watch_requests',True));self.full=tk.BooleanVar(value=False)
+        self.path=tk.StringVar(value=self.settings.get('root',''))
+        if not self.path.get():
+            for guess in ('D:/World of Warcraft/_forever_','C:/World of Warcraft/_forever_','C:/Program Files (x86)/World of Warcraft/_forever_'):
+                if (Path(guess)/'Interface/AddOns').is_dir():self.path.set(guess);break
+        self.settings_window=tk.Toplevel(self.window);self.settings_window.withdraw();self.settings_window.title('GuildSim Ret - Settings');self.settings_window.geometry('700x410');self.settings_window.minsize(660,400)
+        self.settings_window.protocol('WM_DELETE_WINDOW',self.toggle_settings)
+        self.settings_frame=ttk.Frame(self.settings_window,style='Card.TFrame',padding=16);self.settings_frame.pack(fill='both',expand=True);self.settings_open=False
+        ttk.Label(self.settings_frame,text='Setup and options',style='Section.TLabel').pack(anchor='w',pady=(0,8))
+        line=ttk.Frame(self.settings_frame,style='Card.TFrame');line.pack(fill='x')
+        ttk.Entry(line,textvariable=self.path).pack(side='left',fill='x',expand=True)
+        ttk.Button(line,text='Browse...',command=self.browse).pack(side='left',padx=(8,0))
+        ttk.Button(self.settings_frame,text='Install / repair addon',command=self.install).pack(anchor='w',pady=8)
+        ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Check for Ret and GuildSim updates automatically',variable=self.auto_updates,command=self.persist_options).pack(anchor='w')
+        ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Start helper with Windows',variable=self.startup,command=self.persist_options).pack(anchor='w')
+        ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Watch for Update sims requests from WoW',variable=self.watch,command=self.persist_options).pack(anchor='w')
+        ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Full phase-1 catalog for the next run (slower)',variable=self.full).pack(anchor='w',pady=(4,8))
+        line=ttk.Frame(self.settings_frame,style='Card.TFrame');line.pack(fill='x')
+        ttk.Button(line,text='Data and history',command=lambda:os.startfile(STATE)).pack(side='left')
+        ttk.Button(line,text='Import personal setup',command=self.migrate).pack(side='left',padx=8)
+        ttk.Button(line,text='Guild review',command=self.open_guild_review).pack(side='left')
+        ttk.Button(self.settings_frame,text='Quit helper',command=self.quit).pack(anchor='w',pady=(9,0))
+        ttk.Label(self.settings_frame,text='GearMatic must already be installed. Saved loadouts are preserved.',style='CardMuted.TLabel',wraplength=600).pack(anchor='w',pady=(8,0))
+        self.window.protocol('WM_DELETE_WINDOW',self.close)
+        try:verify_bundle();self.refresh()
+        except Exception as exc:self.status.set(display_text(str(exc)))
+        if not self.path.get():self.toggle_settings()
+        self.window.after(500,self.poll)
+
 
     def open_guild_review(self):
         try:
@@ -340,10 +370,12 @@ class App:
                 self.status.set('GuildSim installed alongside RetSimBridge. Import your personal setup before switching; the existing helper remains active.')
         except Exception as e:self.msg.showerror('Install',str(e))
     def persist_options(self):
-        self.settings.update(auto_updates=self.auto_updates.get(),start_with_windows=self.startup.get())
+        self.settings.update(auto_updates=False,check_updates_automatically=self.auto_updates.get(),start_with_windows=self.startup.get(),watch_requests=self.watch.get())
         save(STATE/'settings.json',self.settings)
         import updates
         if (STATE/'GuildSim Launcher.exe').exists():updates.startup(self.startup.get())
+        self.refresh_update_ui()
+
     def migrate(self):
         try:
             if game_running():raise ValueError('Close WoW before importing saved addon settings. Your existing helper can remain running.')
@@ -365,12 +397,13 @@ class App:
         try:
             self.entries=discover(self.path.get());values=[]
             for entry in self.entries:
-                c=entry['character'];values.append(f'{c.get("name")} Â· {c.get("realm") or "realm unspecified"} Â· {c.get("race")} {c.get("class")} Â· {entry["account"]}')
+                char=entry['character'];values.append(char.get('name','Paladin')+' | '+char.get('race','')+' Retribution')
             previous=self.char.get();self.combo['values']=values
             if previous in values:self.combo.current(values.index(previous))
             elif values:self.combo.current(0)
-            if not values:self.status.set('No supported saved characters yet. Log in, /guildsim â†’ Update sims, then /reload and refresh.')
-        except Exception as e:self.status.set(str(e))
+            if not values:self.status.set('No saved Paladin yet. In WoW: /guildsim > Update sims > /reload.')
+        except Exception as exc:self.status.set(display_text(str(exc)))
+
     def start(self, entry=None, full_catalog=False):
         if self.busy:return
         try:
@@ -382,7 +415,7 @@ class App:
             profile_for(entry['character'])
             from ret_runtime import RetRunner
             self.runner=RetRunner()
-            self.busy=True;self.job_ok=False;full=self.full.get() or full_catalog;settings=dict(self.settings)
+            self.busy=True;self.job_ok=False;self.sync_controls();full=self.full.get() or full_catalog;self.full.set(False);settings=dict(self.settings)
             self.last_job=(entry,full)
             def work():
                 try:
@@ -392,8 +425,9 @@ class App:
             threading.Thread(target=work,daemon=True).start()
         except Exception as e:self.msg.showerror('Comparisons',str(e))
     def pause(self):
-        if self.runner:self.runner.stop.set();self.status.set('Pausing after the current native comparisonâ€¦')
+        if self.runner:self.runner.stop.set();self.status.set('Pausing safely; completed batches are kept.')
     def close(self):
+        self.settings_window.withdraw();self.settings_open=False
         self.window.withdraw()
     def quit(self):
         if self.busy:self.pause();self.status.set('Pausing safely. Click Quit helper again when paused.');return
@@ -405,46 +439,48 @@ class App:
             try:
                 marker=STATE/'pending-update.json';stamp=marker.stat().st_mtime_ns if marker.exists() else None
                 if stamp!=self.last_pending_stamp:
-                    self.last_pending_stamp=stamp
-                    target=updates.pending_target()
+                    self.last_pending_stamp=stamp;target=updates.pending_target()
                     if target:self.events.put(('update',str(target)))
-            except Exception as e:self.status.set('Staged update needs attention: '+str(e))
+            except Exception as exc:self.update_note.set('Staged update needs attention: '+display_text(str(exc)))
         while not self.events.empty():
             message=self.events.get()
             if message is None:
-                self.busy=False
-                if self.settings.get('auto_full_catalog',False) and self.job_ok and self.last_job and not self.last_job[1] and not self.runner.stop.is_set():
-                    self.catalog_due=(time.time()+120,self.last_job[0])
-            elif isinstance(message,tuple) and message[0]=='update':
-                self.pending_update=Path(message[1]);self.status.set('Update downloaded and verified. It will install when WoW and simulations are closed.')
-            elif isinstance(message,tuple) and message[0]=='engine':
-                data=message[1]
-                text='Simulation engine: '+data['installed']
-                if data.get('status')=='unavailable':text+=' · upstream check unavailable; will retry automatically'
-                elif data.get('newer'):text+=' · '+data['latest']+' available upstream; awaiting a tested GuildSim update'
-                else:text+=' · latest upstream release'
-                self.engine_status.set(text)
-            else:self.status.set(message)
+                self.busy=False;self.sync_controls()
+                if self.settings.get('auto_full_catalog',False) and self.job_ok and self.last_job and not self.last_job[1] and not self.runner.stop.is_set():self.catalog_due=(time.time()+120,self.last_job[0])
+            elif isinstance(message,tuple):
+                kind,data=message
+                if kind=='progress':
+                    total=data.get('total');done=data.get('completed')
+                    if isinstance(total,(int,float)) and total>0 and isinstance(done,(int,float)):
+                        self.progress.stop();self.progress.configure(mode='determinate',maximum=total,value=min(done,total))
+                    else:
+                        if str(self.progress['mode'])!='indeterminate':self.progress.configure(mode='indeterminate');self.progress.start(40)
+                elif kind=='update':
+                    self.pending_update=Path(data);self.downloading_update=False;self.install_requested=updates.update_approved(self.pending_update.name);self.refresh_update_ui()
+                elif kind=='engine':self.engine_info=data;self.refresh_update_ui()
+                elif kind=='offer':
+                    if data:self.app_offer=data
+                    self.refresh_update_ui()
+                elif kind=='update_error':
+                    self.downloading_update=False;self.install_requested=False;self.update_error=display_text(str(data));self.refresh_update_ui()
+                elif kind=='check_done':
+                    self.checking_update=False;self.refresh_update_ui();self.notify_available_update()
+            else:self.status.set(display_text(str(message)))
         show=STATE/'show.request'
         if show.exists():show.unlink();self.window.deiconify();self.window.lift()
         if self.pending_install and not game_running():self.pending_install=False;self.install()
         if self.rollback_required and not self.busy and self.settings.get('root') and not game_running():
-            try:
-                import updates
-                updates.restore_after_rollback(BASE,STATE,self.settings['root']);self.rollback_required=False
-            except Exception as e:self.status.set('Update recovery needs attention: '+str(e))
-        if self.pending_update and not self.busy and not game_running():
-            import updates
-            updates.launch_activation(self.pending_update,self.settings.get('root'),os.getpid())
-            self.window.destroy();return
+            try:updates.restore_after_rollback(BASE,STATE,self.settings['root']);self.rollback_required=False
+            except Exception as exc:self.status.set('Update recovery needs attention: '+display_text(str(exc)))
+        if self.pending_update and self.install_requested and not self.busy and not self.downloading_update and not game_running():
+            updates.launch_activation(self.pending_update,self.settings.get('root'),os.getpid());self.window.destroy();return
         if self.job_ok and not self.busy and self.settings.get('migration_source'):
             try:
                 from ret_runtime import finish_migration
-                finished,message=finish_migration(self.settings['migration_source'],self.path.get())
-                self.status.set(message)
+                finished,message=finish_migration(self.settings['migration_source'],self.path.get());self.status.set(display_text(message))
                 if finished:self.settings.pop('migration_source');save(STATE/'settings.json',self.settings)
-            except Exception as e:self.status.set('Migration needs attention: '+str(e))
-        if self.watch.get() and not self.busy:
+            except Exception as exc:self.status.set('Migration needs attention: '+display_text(str(exc)))
+        if self.watch.get() and not self.busy and not (self.pending_update and self.install_requested):
             try:
                 for entry in discover(self.path.get()):
                     request=sv_request(entry);stamp=request.get('requestedAt',0);key=(entry['account'],entry['character']['id'])
@@ -454,18 +490,85 @@ class App:
             except (ValueError,OSError,KeyError,IndexError,TypeError):pass
         if not self.busy and self.catalog_due and time.time()>=self.catalog_due[0]:
             _,entry=self.catalog_due;self.catalog_due=None;self.start(entry,True)
-        if time.time()-self.last_update_check>1800:self.check_updates(False)
-        self.window.after(3000,self.poll)
+        if self.auto_updates.get() and time.time()-self.last_update_check>3600:self.check_updates(False)
+        self.window.after(1500,self.poll)
+
     def check_updates(self,manual=True):
-        self.last_update_check=time.time()
-        download=manual or self.auto_updates.get()
+        if self.checking_update or self.downloading_update:return
+        self.last_update_check=time.time();self.update_error=None;self.checking_update=True;self.refresh_update_ui()
         def work():
             try:
                 import updates
-                self.events.put(('engine',updates.upstream_release(force=manual)))
-                target=updates.check() if download else None
-                if target:self.events.put(('update',str(target)))
-            except Exception as e:self.events.put('Update check unavailable: '+str(e))
+                self.events.put(('engine',updates.upstream_release(force=True)))
+                self.events.put(('offer',updates.release_offer()))
+            except Exception as exc:self.events.put(('update_error',str(exc)))
+            finally:self.events.put(('check_done',time.time()))
+        threading.Thread(target=work,daemon=True).start()
+
+
+    def toggle_settings(self):
+        self.settings_open=not self.settings_open
+        if self.settings_open:self.settings_window.deiconify();self.settings_window.lift()
+        else:self.settings_window.withdraw()
+
+    def sync_controls(self):
+        self.run_button.configure(state='disabled' if self.busy else 'normal')
+        self.pause_button.configure(state='normal' if self.busy else 'disabled')
+        if not self.busy:
+            self.progress.stop();self.progress.configure(mode='determinate',maximum=100,value=100 if self.job_ok else 0)
+
+    def refresh_update_ui(self):
+        self.engine_status.set('Ret model '+self.engine_info.get('installed',ENGINE_VERSION))
+        checked=self.engine_info.get('checkedAt')
+        self.checked_label.set(('Last checked '+time.strftime('%b %d, %I:%M %p',time.localtime(checked))+'  |  ' if checked else '')+('Auto-check hourly' if self.auto_updates.get() else 'Auto-check off'))
+        self.check_button.configure(state='disabled' if self.checking_update or self.downloading_update else 'normal')
+        available=bool(self.pending_update or self.app_offer)
+        if available:
+            self.update_button.pack(side='left',before=self.check_button,padx=(0,8))
+            self.update_button.configure(text='Update queued' if self.install_requested else 'Install update',state='disabled' if self.install_requested or self.downloading_update else 'normal')
+        else:self.update_button.pack_forget()
+        if self.downloading_update:self.update_note.set('Downloading and verifying your update...')
+        elif self.pending_update and self.install_requested:self.update_note.set('Update queued. It installs after comparisons finish and WoW closes.')
+        elif self.pending_update:self.update_note.set('Update '+self.pending_update.name+' is downloaded. Select Install update when ready.')
+        elif self.update_error:self.update_note.set('Update check or download failed. '+self.update_error)
+        elif self.app_offer:
+            data=self.app_offer['metadata'];model=data.get('engineVersion')
+            self.update_note.set(('Ret '+model+' / ' if model else '')+'GuildSim '+data['version']+' is ready. You choose when to install.')
+        elif self.checking_update:self.update_note.set('Checking the latest Ret model and GuildSim release...')
+        elif self.engine_info.get('status')=='unavailable':self.update_note.set('Update check unavailable. Your installed model is ready to use; we will retry.')
+        elif self.engine_info.get('newer'):self.update_note.set('WoWSims '+self.engine_info['latest']+' is out. A compatible GuildSim package is not ready yet.')
+        elif self.engine_info.get('status')=='ok':self.update_note.set('Up to date. Updates wait for you to select Install update.')
+        else:self.update_note.set('Checking for updates...')
+
+    def notify_available_update(self):
+        import updates
+        if self.app_offer:
+            version=self.app_offer['metadata']['version'];kind='suite';body='GuildSim '+version+' is ready. Open GuildSim and select Install update.'
+        elif self.engine_info.get('status')=='ok' and self.engine_info.get('newer'):
+            version=self.engine_info['latest'];kind='engine';body='Ret model '+version+' is out. Open GuildSim for package availability and release notes.'
+        else:return
+        if updates.notification_needed(kind,version):
+            from notifications import desktop_notice
+            desktop_notice(self.window,'GuildSim update available',body)
+
+    def open_release_notes(self):
+        import webbrowser
+        url='https://github.com/bryan970/guildsim/releases/latest'
+        if not self.app_offer and self.engine_info.get('newer'):url=self.engine_info['url']
+        webbrowser.open(url)
+
+    def trigger_update(self):
+        import updates
+        if self.downloading_update or self.install_requested:return
+        if self.pending_update:
+            updates.approve_update(self.pending_update.name);self.install_requested=True;self.refresh_update_ui();return
+        if not self.app_offer:return
+        offer=self.app_offer;self.update_error=None;updates.approve_update(offer['metadata']['version']);self.install_requested=True;self.downloading_update=True;self.refresh_update_ui()
+        def work():
+            try:
+                target=updates.stage(offer['metadata'],offer['raw'],offer['signature'],BASE,STATE)
+                self.events.put(('update',str(target)))
+            except Exception as exc:self.events.put(('update_error',str(exc)))
         threading.Thread(target=work,daemon=True).start()
 
 def main():
@@ -532,6 +635,9 @@ def main():
             return
     try:
         app=App()
+        app.settings['auto_updates']=False
+        app.settings.setdefault('check_updates_automatically',True)
+        save(STATE/'settings.json',app.settings)
         if args.background:app.window.withdraw()
         if args.health_file:save(args.health_file,{'version':VERSION,'ready':True})
         if args.first_run:app.window.after(500,app.auto_setup)

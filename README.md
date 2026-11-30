@@ -2,23 +2,25 @@
 
 WoW Forever guild addon and Windows helper, distributed separately from other projects on this account.
 
-**[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)** Ã‚Â· [Release notes](https://github.com/bryan970/guildsim/releases/latest)
+**[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.9**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.10**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
 1. Ret users: install [GearMatic](https://www.curseforge.com/wow/addons/gearmatic) first. GuildSim preserves it.
 2. Run **GuildSim-Setup.exe**. No Python, compiler, admin account or GitHub account is required.
 3. Close WoW once. The helper detects a standard Forever installation; otherwise select `_forever_` once.
-4. Enable **GuildSim Beta** and **WowSimsExporter**, then use `/guildsim` Ã¢â€ â€™ **Update sims** Ã¢â€ â€™ `/reload`.
+4. Enable **GuildSim Beta** and **WowSimsExporter**, then use `/guildsim`  >  **Update sims**  >  `/reload`.
 5. Keep playing while the helper runs. Reload again when results are ready.
 
 The helper can start with Windows. Closing its window leaves it running; reopen the GuildSim shortcut for progress or use **Quit helper** to stop it.
 
 ## Updates
 
-Updates to the addon, helper and pinned engine come together through this repository's public releases. The helper checks on startup and every 30 minutes, verifies the release signature and checksums, tests the download, and waits for WoW and simulations to close before switching. A preceding version is retained for startup recovery. Character data is stored outside program files and is never uploaded.
+The helper checks for the latest Ret engine and signed GuildSim release at launch and every hour while automatic checks are enabled. A persistent update card and a quiet Windows notification announce a new release once per version. Checks read metadata only. Select **Install update** to download and verify a package; activation waits until WoW is closed and comparisons are idle. A downloaded package also waits for that approval after a restart.
+
+An upstream WoWSims release can appear before a compatible GuildSim package exists. The update card states that clearly and links to the upstream notes; installation becomes available when a compatible signed GuildSim package is published. The installed Ret version always comes from the active release, including when cached release-check data predates an upgrade.
 
 ## Profiles
 
@@ -43,7 +45,7 @@ The release archive includes GuildSim source and dependency notices. Native engi
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 9 includes WoWSims Forever v1.0.19. The helper checks the official upstream release metadata every six hours and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
+GuildSim beta 10 includes WoWSims Forever v1.0.19. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -71,3 +73,7 @@ Received reports remain local. After `/reload`, use **Open guild review** in the
 Beta9 ships WoWSims Forever v1.0.19 (933a712647a31ac12184a430ad664a904ec385f6), with the current public Ret presets, rotations and item data. Engine-dependent weights and comparisons refresh after activation; scenario settings, farming targets, fixed reference trinkets and fight history stay local. A database phase is a sim filter, not proof that a weapon is obtainable. Nightfall and Sulfuron Hammer remain hypothetical until their acquisition routes are confirmed.
 
 Focused comparisons run by default. Full catalog runs require an explicit request. Personal scenarios, targets, reference trinkets and fight history survive upgrades. Native weights use up to eight logical processors; smart comparison scheduling respects its CPU budget.
+
+## Compact helper
+
+The main window contains character selection, comparison progress and update status. Folder setup, startup, request watching, full catalogs, history, migration and guild review live under **Settings**. Full catalog is a one-run choice; focused runs remain the default. Closing the window keeps the helper running; use Settings > Quit helper to stop it.

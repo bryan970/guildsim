@@ -81,7 +81,7 @@ class RetRunner:
                     # retain the last display rather than abandoning a live job.
                     pass
                 message=progress.get('stage','Native Ret workflow')+' · '+progress.get('detail','Starting')
-                if message!=last:notify(message);last=message
+                if message!=last:notify(message);notify(('progress',dict(progress)));last=message
                 if time.monotonic()-published>30:
                     publish_profiles(work,entry,self.base,self.state,addon);published=time.monotonic()
                 if self.stop.is_set():

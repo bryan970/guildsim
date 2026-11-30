@@ -42,8 +42,12 @@ def upstream_release(base=None,state=None,force=False,fetcher=None,now=None):
     """Check release metadata only; activation still requires a signed GuildSim build."""
     base=base or h.BASE;state=state or h.STATE;now=time.time() if now is None else now
     path=state/'engine-release-check.json';previous=h.read_json(path,{})
-    if not force and now-previous.get('checkedAt',0)<21600:return previous
     installed=h.read_json(base/'manifest.json',{}).get('engineVersion',h.ENGINE_VERSION)
+    if not force and now-previous.get('checkedAt',0)<3600:
+        result=dict(previous,installed=installed)
+        if result.get('latest'):
+            result['newer']=version_key(result['latest'])>version_key(installed)
+        return result
     try:
         data=json.loads((fetcher or fetch)(UPSTREAM_URL,256*1024))
         tag=data.get('tag_name','')
@@ -54,6 +58,7 @@ def upstream_release(base=None,state=None,force=False,fetcher=None,now=None):
         result={'checkedAt':now,'installed':installed,'latest':tag,'newer':newer,'url':url,'status':'ok'}
     except Exception:
         result=dict(previous,checkedAt=now,status='unavailable',installed=installed)
+        if result.get('latest'):result['newer']=version_key(result['latest'])>version_key(installed)
     h.save(path,result);return result
 
 def verify_signature(raw,signature,base):
@@ -153,7 +158,14 @@ def pending_target(base=None,state=None):
     target=state/'releases'/version;verify_directory(target,version)
     return target
 
-def check(base=None,state=None,transport=fetch):
+def version_key(version):
+    core,_,prerelease=str(version).lstrip('v').partition('-')
+    suffix=tuple((0,int(part)) if part.isdigit() else (1,part) for part in prerelease.split('.')) if prerelease else ()
+    return tuple(map(int,core.split('.')))+(0 if prerelease else 1,suffix)
+
+
+def release_offer(base=None,state=None,transport=fetch):
+    """Read authenticated release metadata without downloading or staging a build."""
     base=base or h.BASE;state=state or h.STATE
     channel=h.read_json(base/'update-channel.json',{})
     if not channel.get('enabled'):return None
@@ -164,8 +176,29 @@ def check(base=None,state=None,transport=fetch):
         raise
     data=metadata(raw,signature,base,state)
     if data['version']==h.read_json(state/'active.json',{}).get('failedVersion'):return None
-    if data['version']==h.VERSION:return None
-    return stage(data,raw,signature,base,state,transport)
+    if version_key(data['version'])<=version_key(h.VERSION):return None
+    return {'metadata':data,'raw':raw,'signature':signature}
+
+
+def check(base=None,state=None,transport=fetch):
+    offer=release_offer(base,state,transport)
+    if not offer:return None
+    return stage(offer['metadata'],offer['raw'],offer['signature'],base or h.BASE,state or h.STATE,transport)
+
+
+def approve_update(version,state=None):
+    if not VERSION.fullmatch(str(version)):raise ValueError('Invalid requested update version')
+    h.save((state or h.STATE)/'update-request.json',{'version':version,'requestedAt':time.time()})
+
+
+def update_approved(version,state=None):
+    return h.read_json((state or h.STATE)/'update-request.json',{}).get('version')==version
+
+
+def notification_needed(kind,version,state=None):
+    state=state or h.STATE;path=state/'update-notifications.json';seen=h.read_json(path,{})
+    if seen.get(kind)==version:return False
+    seen[kind]=version;h.save(path,seen);return True
 
 def launch_activation(target,root,parent_pid):
     command=[str(target/'GuildSim Helper.exe'),'--activate-update',str(target),'--parent-pid',str(parent_pid)]
@@ -204,6 +237,7 @@ def activate(target,parent_pid,root,state=None):
     previous=h.read_json(state/'update-state.json',{})
     h.save(state/'update-state.json',{'highestSequence':max(previous.get('highestSequence',0),pending.get('sequence',0)),'installedVersion':target.name,'installedAt':time.time()})
     (state/'pending-update.json').unlink(missing_ok=True)
+    (state/'update-request.json').unlink(missing_ok=True)
     launcher=state/'GuildSim Launcher.exe'
     if not launcher.exists() or h.file_hash(launcher)!=h.file_hash(target/'GuildSim Launcher.exe'):
         try:

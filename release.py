@@ -9,7 +9,7 @@ import subprocess
 import time
 import zipfile
 from prepare_bundle import manifest
-from helper import VERSION
+from helper import VERSION, ENGINE_VERSION, ENGINE_COMMIT
 
 HERE=Path(__file__).parent
 OUTPUTS=Path(os.environ.get('GUILDSIM_OUTPUTS',str(HERE/'dist'))).resolve()
@@ -27,7 +27,7 @@ def run():
     shutil.copytree(HERE/'packaged/GuildSim Helper',RELEASE,dirs_exist_ok=True)
     # Source is shipped for guild maintenance, without build-environment paths.
     source=RELEASE/'source';(source/'engine').mkdir(parents=True,exist_ok=True)
-    for name in ('helper.py','lua_data.py','ret_runtime.py','updates.py','guild_review.py','qa_lua.py'):
+    for name in ('helper.py','lua_data.py','ret_runtime.py','updates.py','guild_review.py','qa_lua.py','notifications.py'):
         shutil.copy2(HERE/name,source/name)
     for path in HERE.glob('test_*.py'):
         if path.name not in ('test_healing.py',):shutil.copy2(path,source/path.name)
@@ -75,7 +75,7 @@ def run():
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for path in RELEASE.rglob('*'):
             if path.is_file():z.write(path,RELEASE.name+'/'+path.relative_to(RELEASE).as_posix())
-    update={'schemaVersion':1,'channel':'beta','version':VERSION,'sequence':int(time.time()),'minimumLauncher':1,'url':'https://github.com/bryan970/guildsim/releases/download/v'+VERSION+'/'+archive.name,'size':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest()}
+    update={'schemaVersion':1,'channel':'beta','version':VERSION,'sequence':int(time.time()),'minimumLauncher':1,'engineVersion':ENGINE_VERSION,'engineCommit':ENGINE_COMMIT,'url':'https://github.com/bryan970/guildsim/releases/download/v'+VERSION+'/'+archive.name,'size':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest()}
     update_path=OUTPUTS/'update.json';update_path.write_text(json.dumps(update,sort_keys=True,separators=(',',':')),encoding='utf-8')
     signature=OUTPUTS/'update.json.sig'
     subprocess.run([str(HERE/'signing/signrelease.exe'),'--key',str(HERE/'signing/release.ed25519'),'--file',str(update_path),'--out',str(signature)],check=True)
