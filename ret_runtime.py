@@ -18,6 +18,9 @@ def workspace_for(entry,state):
     return state/'ret-characters'/h.digest({'account':entry['account'],'guid':entry['character']['id']})
 
 def bootstrap(entry,settings,base,state):
+    database=h.read_json(base/'items.json',{})
+    if any(h.is_fishing_gear(database.get(str(item.get('id',0)),item)) for item in entry['character']['gear']['items'] if item):
+        raise ValueError('Fishing gear is equipped. Equip your combat gear, then Update sims and /reload.')
     work=workspace_for(entry,state);resources=base/'ret-engine'
     work.mkdir(parents=True,exist_ok=True)
     stamp=h.read_json(work/'runtime-version.json',{})

@@ -24,8 +24,9 @@ import time
 import uuid
 
 from lua_data import loads, saved_characters
+from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.11'
+VERSION = '0.2.0-beta.12'
 ENGINE_VERSION = 'v1.0.19'
 ENGINE_COMMIT = '933a712647a31ac12184a430ad664a904ec385f6'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
@@ -185,6 +186,7 @@ def item_spec(link):
     except (ValueError,IndexError): raise ValueError('Unsupported item link')
 
 def eligible(item, char, profile):
+    if is_fishing_gear(item):return False
     if profile!='ret' or char.get('class','').lower()!='paladin':return False
     class_id = 2
     if item.get('classAllowlist') and class_id not in item['classAllowlist']: return False

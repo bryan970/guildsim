@@ -1,4 +1,4 @@
-GuildSim 0.2.0-beta.11  -  Windows x64
+GuildSim 0.2.0-beta.12  -  Windows x64
 
 INSTALL ONCE
 

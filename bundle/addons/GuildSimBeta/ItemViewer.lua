@@ -18,6 +18,7 @@ local function key(id,suffix,enchant)return id..":"..suffix..":"..enchant end
 function ns.ItemEligibility(link)
     local id=parts(link)
     if not id then return nil end
+    if ns.IsFishingGear and ns.IsFishingGear(link) then return false,"Fishing equipment is excluded from combat sims.","ineligible" end
     if UnitClass and select(2,UnitClass("player"))~="PALADIN" then return nil end
     local current=ns.itemResults
     local restrictions=current and current.classRestrictions
@@ -63,6 +64,7 @@ function ns.QueueItem(link)
     if ns.payload and ns.payload.guid~=UnitGUID("player") then return false end
     local id,suffix,enchant,unsupported=parts(link)
     if not id then return false end
+    if ns.IsFishingGear and ns.IsFishingGear(link) then return false end
     if ns.itemResults and ns.itemResults.catalogMode then return false end
     if not ns.IsItemSimSupported(link) then
         if unsupported or not ns.QueueWeaponLink or not ns.QueueWeaponLink(link) then return false end
@@ -199,7 +201,7 @@ function ns.QuickInventorySignature()
     for k,row in pairs(db.quickItems and db.quickItems[guid] or {}) do
         local loc
         if info then local _,_,_,where=info(row.id);loc=where end
-        if locations[loc] or loc=="INVTYPE_2HWEAPON" then keys[#keys+1]=k end
+        if (locations[loc] or loc=="INVTYPE_2HWEAPON") and not (ns.IsFishingGear and ns.IsFishingGear(row.id,row.name)) then keys[#keys+1]=k end
     end
     for k in pairs(db.manualItems and db.manualItems[guid] or {}) do keys[#keys+1]="manual:"..k end
     for k in pairs(db.inspectedItems and db.inspectedItems[guid] or {}) do keys[#keys+1]="inspected:"..k end
@@ -515,6 +517,15 @@ local function browserRows(slotType,pairMode)
         end
     end
     return rows,fresh and nil or why
+end
+local unfilteredBrowserRows=browserRows
+browserRows=function(slotType,pairMode)
+    local rows,why=unfilteredBrowserRows(slotType,pairMode);local combat={}
+    for _,row in ipairs(rows) do
+        if not (ns.IsFishingGear and (ns.IsFishingGear(row.id,row.name) or row.second and ns.IsFishingGear(row.second.id,row.secondName))) then combat[#combat+1]=row end
+    end
+    if pairMode and not why then return combat end
+    return combat,why
 end
 ns.GearBrowserRows=browserRows
 local function text(parent,label,x,y,width,font)

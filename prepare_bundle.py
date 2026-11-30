@@ -1,6 +1,7 @@
 """Build public data only. Never copy account exports or personal config."""
 import hashlib
 from helper import VERSION, ENGINE_VERSION, ENGINE_COMMIT
+from pipeline.gear_policy import addon_policy
 import importlib.util
 import json
 import os
@@ -13,7 +14,7 @@ ENGINE=HERE/'engine/upstream'
 DEST=HERE/'bundle'
 
 def run():
-    (DEST/'addons/GuildSimBeta/Engine.lua').write_text('local _, ns = ...\nns.engineCommit = "'+ENGINE_COMMIT+'"\nns.engineVersion = "'+ENGINE_VERSION+'"\n',encoding='utf-8')
+    (DEST/'addons/GuildSimBeta/Engine.lua').write_text('local _, ns = ...\nns.engineCommit = "'+ENGINE_COMMIT+'"\nns.engineVersion = "'+ENGINE_VERSION+'"\n'+addon_policy(),encoding='utf-8')
     profiles=json.loads((DEST/'profiles.json').read_text(encoding='utf-8'))
     profiles.update(engineVersion=ENGINE_VERSION,engineCommit=ENGINE_COMMIT)
     (DEST/'profiles.json').write_text(json.dumps(profiles,indent=2),encoding='utf-8')

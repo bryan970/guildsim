@@ -265,6 +265,7 @@ freshness:SetScript("OnEvent",function(_,event,unit)
     ns.InvalidateSimFreshness()
 end)
 local function queue(link)
+    if ns.IsFishingGear and ns.IsFishingGear(link) then return false end
     local id, suffix = itemParts(link)
     if not id then return false end
     local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant

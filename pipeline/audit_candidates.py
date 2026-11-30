@@ -1,3 +1,4 @@
+from gear_policy import is_fishing_gear, FISHING_REASON
 from guild_runtime import runtime_root, usable_faction
 """Screen the local item catalog, then simulate an expanded pre-raid pool."""
 import copy
@@ -29,7 +30,7 @@ def main():
         if t==13 and item.get('handType')==4 and item.get('weaponType') in [1,4,6,9]:return 14
         if t==14 and item.get('rangedWeaponType')==7:return 16
     def usable(item):
-        return (item.get('reqLvl',0)<=60 and item.get('phase',1)<=1 and item.get('quality',0)>=2
+        return (not is_fishing_gear(item) and item.get('reqLvl',0)<=60 and item.get('phase',1)<=1 and item.get('quality',0)>=2
                 and usable_faction(item.get('factionRestriction',0)) and (not item.get('classAllowlist') or 2 in item['classAllowlist'])
                 and bool(item.get('scalingOptions',{}).get('0')))
     def crafted(item):return any('crafted' in x for x in item.get('sources',[]))

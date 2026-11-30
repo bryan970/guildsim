@@ -1,3 +1,4 @@
+from gear_policy import is_fishing_gear, FISHING_REASON
 from guild_runtime import runtime_root, usable_faction
 """Full weapon swaps, published separately from linear stat weights."""
 import copy
@@ -22,6 +23,7 @@ def catalog_specs(db):
     overrides=BASE/'source-overrides.json'
     verified={int(i) for i in json.loads(overrides.read_text(encoding='utf-8')).get('verified_routes',{})} if overrides.exists() else set()
     for item_id,item in sorted(db.items()):
+        if is_fishing_gear(item):continue
         if (item.get('handType')!=4 or item.get('weaponType') not in (1,4,6,9)
             or (item.get('classAllowlist') and 2 not in item['classAllowlist'])
             or item.get('reqLvl',0)>60 or not usable_faction(item.get('factionRestriction',0))):continue
@@ -52,6 +54,7 @@ def candidates(db,gear,queue):
     for spec in specs:
         item_id=int(spec.get('id',0));suffix=int(spec.get('randomSuffix',0))
         item=db.get(item_id)
+        if is_fishing_gear(item or spec):continue
         if not item or item.get('handType')!=4 or item.get('weaponType') not in (1,4,6,9) or (item.get('classAllowlist') and 2 not in item['classAllowlist']):
             errors.append({'id':item_id,'reason':'Not a supported two-handed weapon'});continue
         options=item.get('randomSuffixOptions',[])

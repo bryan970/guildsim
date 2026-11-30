@@ -1,3 +1,4 @@
+from gear_policy import is_fishing_gear, FISHING_REASON
 from guild_runtime import runtime_root, usable_faction
 """Compact item presentation metadata; no score or DPS estimates."""
 import json
@@ -18,6 +19,7 @@ def metadata(db,root):
     professions={1:'Alchemy',2:'Blacksmithing',3:'Enchanting',4:'Engineering',7:'Jewelcrafting',8:'Leatherworking',11:'Tailoring'}
     rows={}
     for item_id,item in db.items():
+        if is_fishing_gear(item):continue
         if item.get('type') not in set(range(1,13))|{13,14}:continue
         if item.get('reqLvl',0)>60 or not usable_faction(item.get('factionRestriction',0)):continue
         if item.get('classAllowlist') and 2 not in item['classAllowlist']:continue

@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.11**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.12**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
@@ -45,7 +45,7 @@ The release archive includes GuildSim source and dependency notices. Native engi
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 11 includes WoWSims Forever v1.0.19. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
+GuildSim beta 12 includes WoWSims Forever v1.0.19. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -79,3 +79,5 @@ Focused comparisons run by default. Full catalog runs require an explicit reques
 The main window contains character selection, comparison progress and update status. Folder setup, startup, request watching, full catalogs, history, migration and guild review live under **Settings**. Full catalog is a one-run choice; focused runs remain the default. Closing the window keeps the helper running; use Settings > Quit helper to stop it.
 
 Routine updates preserve the addon loading contract, generated results and SavedVariables. First installation, missing dependencies, or a changed addon file list/loading contract still require closing WoW; the helper detects these cases before writing. No game commands are automated.
+
+Fishing equipment is excluded from capture queues, comparisons and the gear browser, including the Forever Primitive Fishing Pole. Equip combat gear before capturing a sim baseline.

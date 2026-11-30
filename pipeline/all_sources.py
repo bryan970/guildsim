@@ -1,3 +1,4 @@
+from gear_policy import is_fishing_gear, FISHING_REASON
 from guild_runtime import runtime_root, usable_faction
 """Compare the full compatible catalog, then refine complete equipment sets."""
 import copy
@@ -44,7 +45,8 @@ def main():
     coverage=[];pool={};rows={};conditional=[]
     for i,item in full.items():
         reason=None;s=slot(item)
-        if s is None:reason='Not a compatible equipment slot or two-handed weapon type'
+        if is_fishing_gear(item):reason=FISHING_REASON
+        elif s is None:reason='Not a compatible equipment slot or two-handed weapon type'
         elif item.get('reqLvl',0)>60:reason='Requires level above 60'
         elif item.get('classAllowlist') and 2 not in item['classAllowlist']:reason='Class restriction excludes Paladin'
         elif not usable_faction(item.get('factionRestriction',0)):reason='Faction restriction'

@@ -1,3 +1,4 @@
+from gear_policy import is_fishing_gear, FISHING_REASON
 from guild_runtime import runtime_root, usable_faction
 """Whole-character armor, jewelry and relic comparisons for captured items."""
 import copy
@@ -36,6 +37,7 @@ def planning_candidates():
 
 def validate(spec, db, professions):
     item = db.get(int(spec.get('id', 0)))
+    if is_fishing_gear(item or spec):return None,FISHING_REASON
     if not item or item.get('type') not in SLOTS:
         return None, 'Not supported armor, jewelry or a Paladin relic'
     if item.get('classAllowlist') and 2 not in item['classAllowlist']:

@@ -1,3 +1,4 @@
+from gear_policy import is_fishing_gear, FISHING_REASON
 from guild_runtime import runtime_root, usable_faction
 """Compare documented pre-raid candidates as complete level-60 Ret sets."""
 import json
@@ -20,7 +21,7 @@ def database():
     items={}
     for name in ['db.json','leftover_db.json']:
         for item in json.loads((BASE/'vendor/forever-master/assets/database'/name).read_text(encoding='utf-8'))['items']:
-            items[item['id']]=item
+            if not is_fishing_gear(item):items[item['id']]=item
     return items
 
 def main():
