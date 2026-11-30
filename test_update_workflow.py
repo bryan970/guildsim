@@ -32,13 +32,13 @@ class ManualUpdateTests(unittest.TestCase):
         finally:fixture.tearDown()
     def app_for_poll(self):
         return SimpleNamespace(pending_update=self.state/'releases/0.2.1-beta.1',events=queue.Queue(),install_requested=False,busy=False,downloading_update=False,rollback_required=False,pending_install=False,job_ok=False,settings={'root':'game'},watch=SimpleNamespace(get=lambda:False),auto_updates=SimpleNamespace(get=lambda:False),catalog_due=None,last_update_check=time.time(),window=Mock(),poll=Mock())
-    def test_staged_update_waits_for_user_and_for_idle_closed_game(self):
+    def test_staged_update_waits_for_user_idle_and_compatible_addon(self):
         app=self.app_for_poll()
-        with patch('helper.STATE',self.state),patch('updates.finish_launcher_update'),patch('updates.launch_activation')as launch,patch('helper.game_running',return_value=False)as game:
+        with patch('helper.STATE',self.state),patch('updates.finish_launcher_update'),patch('updates.launch_activation')as launch,patch('updates.activation_blocker',return_value=None)as blocker:
             h.App.poll(app);launch.assert_not_called()
             app.install_requested=True;app.busy=True;h.App.poll(app);launch.assert_not_called()
-            app.busy=False;game.return_value=True;h.App.poll(app);launch.assert_not_called()
-            game.return_value=False;h.App.poll(app);launch.assert_called_once();app.window.destroy.assert_called_once()
+            app.busy=False;blocker.return_value='Close WoW for changed addon files.';app.update_note=Mock();h.App.poll(app);launch.assert_not_called()
+            blocker.return_value=None;h.App.poll(app);launch.assert_called_once();app.window.destroy.assert_called_once()
     def test_install_button_approves_only_the_requested_release(self):
         app=SimpleNamespace(pending_update=self.state/'releases/0.2.1-beta.1',downloading_update=False,install_requested=False,refresh_update_ui=Mock())
         with patch('helper.STATE',self.state),patch('updates.h.STATE',self.state):h.App.trigger_update(app)

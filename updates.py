@@ -219,6 +219,13 @@ def process_alive(pid):
     finally:
         kernel.CloseHandle.argtypes=[ctypes.c_void_p];kernel.CloseHandle(handle)
 
+def activation_blocker(target,root):
+    if not root or not h.game_running():return None
+    try:reason=h.reload_blocker(root,Path(target))
+    except (ValueError,OSError) as error:return 'Addon needs attention: '+str(error)
+    return 'Close WoW for '+reason+'.' if reason else None
+
+
 def activate(target,parent_pid,root,state=None):
     state=state or h.STATE;target=Path(target).resolve()
     if target.parent!=(state/'releases').resolve():raise ValueError('Update is outside the installed release directory')
@@ -227,8 +234,10 @@ def activate(target,parent_pid,root,state=None):
         if not process_alive(parent_pid):break
         time.sleep(.25)
     else:raise ValueError('Current helper is still running; update deferred')
-    if h.game_running():raise ValueError('WoW started before update installation; update deferred')
+    blocker=activation_blocker(target,root)
+    if blocker:raise ValueError(blocker)
     active=h.read_json(state/'active.json',{})
+    installed={'reloadRequired':False}
     if root:
         installed=h.install(root,target,details=True)
         h.save(state/'update-rollback.json',{'targetVersion':target.name,'root':str(h.game_root(root)),'addonBackup':installed['backup']})
@@ -236,6 +245,7 @@ def activate(target,parent_pid,root,state=None):
     h.save(state/'active.json',{'version':target.name,'previous':active.get('version',h.VERSION),'sequence':pending.get('sequence',0)})
     previous=h.read_json(state/'update-state.json',{})
     h.save(state/'update-state.json',{'highestSequence':max(previous.get('highestSequence',0),pending.get('sequence',0)),'installedVersion':target.name,'installedAt':time.time()})
+    h.save(state/'last-update.json',{'version':target.name,'installedAt':time.time(),'reloadRequired':installed['reloadRequired']})
     (state/'pending-update.json').unlink(missing_ok=True)
     (state/'update-request.json').unlink(missing_ok=True)
     launcher=state/'GuildSim Launcher.exe'
@@ -252,7 +262,6 @@ def restore_after_rollback(base,state,root):
     if not active.get('failedVersion') or record.get('targetVersion')!=active['failedVersion']:return False
     recovered=h.read_json(state/'rollback-recovered.json',{})
     if recovered.get('failedVersion')==active['failedVersion']:return False
-    if h.game_running():raise ValueError('Close WoW to finish addon recovery')
     h.install(root,base)
     if record.get('addonBackup'):
         backup=Path(record['addonBackup']).resolve()

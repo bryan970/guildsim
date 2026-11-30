@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.10**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.11**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
@@ -18,7 +18,7 @@ The helper can start with Windows. Closing its window leaves it running; reopen 
 
 ## Updates
 
-The helper checks for the latest Ret engine and signed GuildSim release at launch and every hour while automatic checks are enabled. A persistent update card and a quiet Windows notification announce a new release once per version. Checks read metadata only. Select **Install update** to download and verify a package; activation waits until WoW is closed and comparisons are idle. A downloaded package also waits for that approval after a restart.
+The helper checks for the latest Ret engine and signed GuildSim release at launch and every hour while automatic checks are enabled. A persistent update card and a quiet Windows notification announce a new release once per version. Checks read metadata only. Select **Install update** to download and verify a package; activation waits until comparisons are idle. Routine updates install while WoW stays open; use `/reload` after installation. A downloaded package also waits for that approval after a restart.
 
 An upstream WoWSims release can appear before a compatible GuildSim package exists. The update card states that clearly and links to the upstream notes; installation becomes available when a compatible signed GuildSim package is published. The installed Ret version always comes from the active release, including when cached release-check data predates an upgrade.
 
@@ -45,7 +45,7 @@ The release archive includes GuildSim source and dependency notices. Native engi
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 10 includes WoWSims Forever v1.0.19. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
+GuildSim beta 11 includes WoWSims Forever v1.0.19. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -57,7 +57,7 @@ Full fight comparisons include melee hit, misses and the cap. The login audit wa
 
 The native Ret regression test fixes every other input and checks 0%, 4%, 8% and 12% melee hit against a level-63 boss from behind. Over 1,000 fights, miss totals fall to zero at 8%; DPS at 8% and 12% is identical with the fixed seed. Run `go test -tags with_db ./ret -run TestNativeRetMeleeHit -v` from `engine`.
 
-Staged updates now retain their signed metadata and can be recovered after restarting the helper without downloading again. Recovery rechecks the signature, release integrity and anti-rollback sequence; activation still waits for WoW to close and simulations to become idle. Old staged markers without signed proof are revalidated through the normal update feed.
+Staged updates now retain their signed metadata and can be recovered after restarting the helper without downloading again. Recovery rechecks the signature, release integrity and anti-rollback sequence; activation waits for simulations to become idle. Routine updates only require `/reload` afterward. Old staged markers without signed proof are revalidated through the normal update feed.
 
 
 ## Share results and review proposals
@@ -77,3 +77,5 @@ Focused comparisons run by default. Full catalog runs require an explicit reques
 ## Compact helper
 
 The main window contains character selection, comparison progress and update status. Folder setup, startup, request watching, full catalogs, history, migration and guild review live under **Settings**. Full catalog is a one-run choice; focused runs remain the default. Closing the window keeps the helper running; use Settings > Quit helper to stop it.
+
+Routine updates preserve the addon loading contract, generated results and SavedVariables. First installation, missing dependencies, or a changed addon file list/loading contract still require closing WoW; the helper detects these cases before writing. No game commands are automated.

@@ -1,4 +1,4 @@
-GuildSim 0.2.0-beta.10  -  Windows x64
+GuildSim 0.2.0-beta.11  -  Windows x64
 
 INSTALL ONCE
 
@@ -18,8 +18,8 @@ UPDATE NOTIFICATIONS
 The helper checks Ret and GuildSim release metadata at launch and hourly.
 A quiet Windows notice and an update card tell you when something is new.
 Checks never download or install software. Select Install update to fetch
-and verify a signed package. Activation waits until WoW closes and sims are
-idle. Your approval survives a helper restart. A new upstream model may
+and verify a signed package. Activation waits until sims are idle. Routine updates work while WoW stays
+open; use /reload after installation. Your approval survives a helper restart. A new upstream model may
 precede a compatible GuildSim package; the update card explains this state.
 Previous releases remain available for recovery. Personal settings, caches,
 reference trinkets, targets and history stay local and are preserved.
@@ -87,5 +87,5 @@ BETA9: RET ONLY
 Only Retribution Paladins are discovered and simulated. Focused comparisons run by default; full catalogs require an explicit request. WoWSims Forever v1.0.19.
 
 BETA10: COMPACT HELPER AND MANUAL UPDATES
-Checks run at launch and hourly, with a persistent update card and a quiet Windows notice. Select Install update to download and approve installation. Checks do not download or install anything. Close WoW and let comparisons finish to activate an approved update. Upstream model releases can precede a compatible GuildSim package; the card shows this state.
+Checks run at launch and hourly, with a persistent update card and a quiet Windows notice. Select Install update to download and approve installation. Checks do not download or install anything. Let comparisons finish to activate an approved update, then use /reload in WoW. Upstream model releases can precede a compatible GuildSim package; the card shows this state.
 Settings contains folder setup, startup, full catalog, history and migration options.

@@ -25,7 +25,7 @@ import uuid
 
 from lua_data import loads, saved_characters
 
-VERSION = '0.2.0-beta.10'
+VERSION = '0.2.0-beta.11'
 ENGINE_VERSION = 'v1.0.19'
 ENGINE_COMMIT = '933a712647a31ac12184a430ad664a904ec385f6'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
@@ -75,10 +75,42 @@ def game_running():
     result = subprocess.run(['tasklist','/FO','CSV','/NH'], capture_output=True, text=True, creationflags=0x08000000)
     return any(re.match(r'"(?:wow|wowclassic|wow-64|wowclassic-64)\.exe"', line, re.I) for line in result.stdout.splitlines())
 
+def reload_blocker(root, base=BASE):
+    """Return why this addon cannot be replaced using the current client's file layout."""
+    root=game_root(root);addons=root/'Interface/AddOns';dest=addons/'GuildSimBeta';source=base/'addons/GuildSimBeta'
+    if not (dest/'.guildsim-owned').is_file():return 'the first GuildSim addon installation'
+    if not (addons/'WowSimsExporter').is_dir():return 'installing the missing WowSimsExporter dependency'
+    for folder in (addons,dest,addons/'WowSimsExporter'):
+        if folder.is_symlink() or (hasattr(folder,'is_junction') and folder.is_junction()):return 'a linked addon folder'
+    def files(folder,suffix):return {p.relative_to(folder).as_posix():p for p in folder.rglob('*'+suffix) if p.is_file()}
+    old=files(dest,'.toc');new=files(source,'.toc')
+    if not old or old.keys()!=new.keys():return 'a changed addon table of contents'
+    def toc_contract(path):
+        result=[]
+        for line in path.read_text(encoding='utf-8-sig').splitlines():
+            line=line.strip()
+            if not line:continue
+            if line.startswith('##'):
+                key,_,value=line[2:].partition(':');key=key.strip().lower()
+                if key in ('interface','dependencies','requireddeps','optionaldeps','loadondemand','savedvariables','savedvariablespercharacter'):
+                    result.append((key,value.strip()))
+            elif not line.startswith('#'):result.append(('file',line.replace(chr(92),'/').lower()))
+        return result
+    if any(toc_contract(old[name])!=toc_contract(path) for name,path in new.items()):return 'changed addon files or loading requirements'
+    # Includes and scripts can also be introduced through XML. Defer structural changes.
+    old_xml=files(dest,'.xml');new_xml=files(source,'.xml')
+    if old_xml.keys()!=new_xml.keys() or any(old_xml[name].read_bytes()!=path.read_bytes() for name,path in new_xml.items()):return 'changed addon XML includes'
+    if any(not (dest/name).is_file() for name in files(source,'.lua')):return 'new addon Lua files'
+    return None
+
+
 def install(root, base=BASE, check_running=True, details=False):
     """Install only our folder and a missing exporter. Never replace another addon."""
     root = game_root(root); verify_bundle(base)
-    if check_running and game_running(): raise ValueError('Close WoW before installing or upgrading addons, then try again.')
+    running=game_running() if check_running else False
+    if running:
+        reason=reload_blocker(root,base)
+        if reason:raise ValueError('Close WoW for '+reason+'. Routine updates only need /reload.')
     addons = root / 'Interface' / 'AddOns'; dest = addons / 'GuildSimBeta'
     exporter = addons / 'WowSimsExporter'
     for path in (addons, dest, exporter):
@@ -109,8 +141,8 @@ def install(root, base=BASE, check_running=True, details=False):
         raise
     finally:
         if stage.exists(): shutil.rmtree(stage)
-    message=f'Installed GuildSimBeta. Exporter {"installed" if added_exporter else "preserved"}. ' + (f'Previous beta backed up at {backup}' if had_dest else '')
-    return {'message':message,'backup':str(backup) if had_dest else None,'destination':str(dest)} if details else message
+    message=('Installed GuildSimBeta. Use /reload in WoW to load the update. ' if running else 'Installed GuildSimBeta. ') + f'Exporter {"installed" if added_exporter else "preserved"}. ' + (f'Previous beta backed up at {backup}' if had_dest else '')
+    return {'message':message,'backup':str(backup) if had_dest else None,'destination':str(dest),'reloadRequired':running} if details else message
 
 def discover(root):
     """Read every account; keep realm/GUID, not names, as identity."""
@@ -356,14 +388,15 @@ class App:
         if len(candidates)!=1:
             self.status.set('Select your WoW Forever folder, then click Install. This is only needed once.');return
         self.path.set(candidates[0])
-        if game_running():
-            self.pending_install=True;self.status.set('Close WoW once. GuildSim will install automatically when the game exits.');return
+        if game_running() and reload_blocker(candidates[0]):
+            self.pending_install=True;self.status.set('First installation needs WoW closed once. Future routine updates only need /reload.');return
         self.install()
 
     def browse(self):
         value=self.dialog.askdirectory(title='Choose _forever_ folder')
         if value:self.path.set(value);self.refresh()
     def install(self):
+        if self.busy:self.status.set('Wait for comparisons to finish before repairing the addon.');return
         try:
             self.status.set(install(self.path.get()));self.persist();self.refresh();self.persist_options()
             if (Path(self.path.get())/'Interface/AddOns/RetSimBridge').exists():
@@ -468,12 +501,15 @@ class App:
             else:self.status.set(display_text(str(message)))
         show=STATE/'show.request'
         if show.exists():show.unlink();self.window.deiconify();self.window.lift()
-        if self.pending_install and not game_running():self.pending_install=False;self.install()
-        if self.rollback_required and not self.busy and self.settings.get('root') and not game_running():
+        if self.pending_install and not self.busy and (not game_running() or not reload_blocker(self.path.get())):self.pending_install=False;self.install()
+        if self.rollback_required and not self.busy and self.settings.get('root') and not updates.activation_blocker(BASE,self.settings['root']):
             try:updates.restore_after_rollback(BASE,STATE,self.settings['root']);self.rollback_required=False
             except Exception as exc:self.status.set('Update recovery needs attention: '+display_text(str(exc)))
-        if self.pending_update and self.install_requested and not self.busy and not self.downloading_update and not game_running():
-            updates.launch_activation(self.pending_update,self.settings.get('root'),os.getpid());self.window.destroy();return
+        if self.pending_update and self.install_requested and not self.busy and not self.downloading_update:
+            blocker=updates.activation_blocker(self.pending_update,self.settings.get('root'))
+            if blocker:self.update_note.set('Update queued. '+blocker)
+            else:
+                updates.launch_activation(self.pending_update,self.settings.get('root'),os.getpid());self.window.destroy();return
         if self.job_ok and not self.busy and self.settings.get('migration_source'):
             try:
                 from ret_runtime import finish_migration
@@ -528,7 +564,7 @@ class App:
             self.update_button.configure(text='Update queued' if self.install_requested else 'Install update',state='disabled' if self.install_requested or self.downloading_update else 'normal')
         else:self.update_button.pack_forget()
         if self.downloading_update:self.update_note.set('Downloading and verifying your update...')
-        elif self.pending_update and self.install_requested:self.update_note.set('Update queued. It installs after comparisons finish and WoW closes.')
+        elif self.pending_update and self.install_requested:self.update_note.set('Update queued. It installs after comparisons finish; then use /reload in WoW.')
         elif self.pending_update:self.update_note.set('Update '+self.pending_update.name+' is downloaded. Select Install update when ready.')
         elif self.update_error:self.update_note.set('Update check or download failed. '+self.update_error)
         elif self.app_offer:
@@ -537,7 +573,9 @@ class App:
         elif self.checking_update:self.update_note.set('Checking the latest Ret model and GuildSim release...')
         elif self.engine_info.get('status')=='unavailable':self.update_note.set('Update check unavailable. Your installed model is ready to use; we will retry.')
         elif self.engine_info.get('newer'):self.update_note.set('WoWSims '+self.engine_info['latest']+' is out. A compatible GuildSim package is not ready yet.')
-        elif self.engine_info.get('status')=='ok':self.update_note.set('Up to date. Updates wait for you to select Install update.')
+        elif self.engine_info.get('status')=='ok':
+            last=read_json(STATE/'last-update.json',{})
+            self.update_note.set('Up to date. Installed '+VERSION+'; use /reload in WoW.' if last.get('version')==VERSION and last.get('reloadRequired') else 'Up to date. Updates wait for you to select Install update.')
         else:self.update_note.set('Checking for updates...')
 
     def notify_available_update(self):

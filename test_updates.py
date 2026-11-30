@@ -117,10 +117,10 @@ class UpdateTests(unittest.TestCase):
     def test_incomplete_release_rejected(self):
         h.save(self.root/'manifest.json',{'version':'0.2.1-beta.1','files':{}})
         with self.assertRaisesRegex(ValueError,'Incomplete'):u.verify_directory(self.root,'0.2.1-beta.1')
-    def test_activation_waits_for_wow_to_close(self):
+    def test_activation_defers_incompatible_addon_while_wow_is_open(self):
         target=self.state/'releases/0.2.1-beta.1';target.mkdir(parents=True)
-        with patch('updates.verify_directory'),patch('updates.process_alive',return_value=False),patch('helper.game_running',return_value=True):
-            with self.assertRaisesRegex(ValueError,'WoW started'):u.activate(target,100,'fake',self.state)
+        with patch('updates.verify_directory'),patch('updates.process_alive',return_value=False),patch('updates.activation_blocker',return_value='Close WoW for changed addon files.'):
+            with self.assertRaisesRegex(ValueError,'Close WoW'):u.activate(target,100,'fake',self.state)
         self.assertFalse((self.state/'active.json').exists())
 
 if __name__=='__main__':unittest.main(verbosity=2)
