@@ -41,7 +41,7 @@ class GearBrowserTests(unittest.TestCase):
     def test_browser_defaults_to_simulated_positive_upgrades_and_catalog_is_optional(self):
         lua,ns=self.fixture()
         ns.itemResults=lua.table_from({'names':{1:'Upgrade',2:'Unsimulated green',3:'Tie',4:'Downgrade',5:'Partial',6:'Old'},
-            'items':{'1:0:0':{'id':1,'name':'Upgrade','dps':620,'delta':20},'3:0:0':{'id':3,'name':'Tie','dps':601,'delta':1,'uncertain':True},
+            'items':{'1:0:0':{'id':1,'name':'Upgrade','dps':620,'delta':20,'iterations':12500},'3:0:0':{'id':3,'name':'Tie','dps':601,'delta':1,'uncertain':True},
                      '4:0:0':{'id':4,'name':'Downgrade','dps':590,'delta':-10},'5:0:0':{'id':5,'name':'Partial','dps':630,'delta':30,'provisional':True}},
             'browserItems':{i:[1,2,'','Drop','Boss']for i in range(1,7)}},recursive=True)
         ns.ShowGearBrowser('gear',1)
@@ -52,6 +52,20 @@ class GearBrowserTests(unittest.TestCase):
         browser.upgrades.SetChecked(browser.upgrades,False);browser.upgrades.scripts.OnClick()
         self.assertEqual(len([row for row in browser.rows.values() if lua.eval('rawget')(row,'data')]),6)
         self.assertEqual(browser.title.value,'Head catalog')
+
+    def test_ring_view_uses_selected_slot_and_hides_screening_estimates(self):
+        lua,ns=self.fixture()
+        first={'id':99,'name':'Ring','dps':610,'delta':10,'inventorySlot':11,'replacedId':1,'replacedName':'First ring','iterations':12500}
+        second={'id':99,'name':'Ring','dps':598,'delta':-2,'inventorySlot':12,'replacedId':2,'replacedName':'Second ring','iterations':12500}
+        best={**first,'alternatives':[first,second]}
+        ns.itemResults=lua.table_from({'baselineDps':600,'items':{'99:0:0':best,'100:0:0':{'id':100,'name':'Estimate','dps':630,'delta':30,'inventorySlot':12,'iterations':1000}},
+            'names':{99:'Ring',100:'Estimate'},'browserItems':{99:[11,4,'','Drop','Boss'],100:[11,3,'','Drop','Boss']},'scope':'quick','completedVariants':2},recursive=True)
+        rows,_=ns.GearBrowserRows(11,False,12)
+        ring=next(row for row in rows.values()if row.id==99)
+        self.assertEqual(ring.delta,-2);self.assertEqual(ring.first.id,99)
+        ns.ShowGearBrowser('gear',12);f=lua.globals().GuildSimBetaGearBrowser
+        self.assertEqual(len([row for row in f.rows.values()if lua.eval('rawget')(row,'data')]),0)
+        self.assertIn('focused',f.pageText.value);self.assertIn('No confirmed upgrades',f.status.value)
 
     def fixture(self):
         lua=LuaRuntime(unpack_returned_tuples=True)
@@ -99,7 +113,7 @@ class GearBrowserTests(unittest.TestCase):
         lua.execute((BASE/'addon/WeaponViewer.lua').read_text(encoding='utf-8'),'GuildSimBeta',ns)
         lua.execute((BASE/'addon/ItemViewer.lua').read_text(encoding='utf-8'),'GuildSimBeta',ns)
         ns.ItemComparisonsFresh=lua.eval('function()return true end')
-        ns.itemResults=lua.table_from({'names':{1:'Simulated helm',2:'Unsimulated helm'},'items':{'1:0:0':{'id':1,'name':'Simulated helm','dps':600,'delta':20}},
+        ns.itemResults=lua.table_from({'names':{1:'Simulated helm',2:'Unsimulated helm'},'items':{'1:0:0':{'id':1,'name':'Simulated helm','dps':600,'delta':20,'iterations':12500}},
             'browserItems':{1:[1,3,'','Drop','Boss'],2:[1,4,'','Crafted','Blacksmithing']},'comparisonLabel':'Fixed pair'},recursive=True)
         return lua,ns
 

@@ -454,7 +454,13 @@ function ns.RequestFightProfile(key)
     db.fightProfileRequests[guid][key]=true;matchupEdited=true
     return true
 end
-local function browserRows(slotType,pairMode)
+local function replacementForSlot(row,slot)
+    if not slot or row.inventorySlot==slot then return row end
+    for _,option in ipairs(row.alternatives or {}) do
+        if option.inventorySlot==slot and option.iterations and option.delta~=nil then return option end
+    end
+end
+local function browserRows(slotType,pairMode,inventorySlot)
     local rows={};local p=ns.itemResults
     if pairMode then
         local pairs=pairData()
@@ -492,6 +498,7 @@ local function browserRows(slotType,pairMode)
     elseif p then
         local function add(k)
             local row=p.items[k];if not row then return end
+            if slotType==11 then row=replacementForSlot(row,inventorySlot);if not row then return end end
             local meta=p.browserItems and p.browserItems[row.id]
             if not meta or meta[1]~=slotType then return end
             known[row.id..":"..(row.randomSuffix or 0)]=true
@@ -519,8 +526,8 @@ local function browserRows(slotType,pairMode)
     return rows,fresh and nil or why
 end
 local unfilteredBrowserRows=browserRows
-browserRows=function(slotType,pairMode)
-    local rows,why=unfilteredBrowserRows(slotType,pairMode);local combat={}
+browserRows=function(slotType,pairMode,inventorySlot)
+    local rows,why=unfilteredBrowserRows(slotType,pairMode,inventorySlot);local combat={}
     for _,row in ipairs(rows) do
         if not (ns.IsFishingGear and (ns.IsFishingGear(row.id,row.name) or row.second and ns.IsFishingGear(row.second.id,row.secondName))) then combat[#combat+1]=row end
     end
@@ -573,14 +580,14 @@ local function refreshBrowser()
     f.subtitle:SetText(pairMode and (profileLabel().." target · two trinkets change together; all other gear stays fixed.") or equippedName and "Equipped: "..equippedName or "Compare one upgrade at a time against your reference setup.")
     local reference=(data and data.comparisonLabel or "No simulation setup loaded"):gsub("^Reference trinkets: ","")
     f.setup:SetText((data and data.baselineDps and string.format("Reference: %.1f DPS   ·   ",data.baselineDps) or "")..reference)
-    local rows,why=browserRows(browserSlots[f.slot][3],pairMode)
+    local rows,why=browserRows(browserSlots[f.slot][3],pairMode,browserSlots[f.slot][2])
     if why then f.setup:SetText("Saved setup · update needed   ·   "..reference) end
     local query=f.search:GetText():lower();local selected=sourceGroups[f.source]
     local filtered={}
     for _,row in ipairs(rows) do
         if (query=="" or (row.name or ""):lower():find(query,1,true) or tostring(row.id)==query or (row.source or ""):lower():find(query,1,true)) and
             (pairMode or selected=="All sources" or row.group==selected) and
-            (pairMode or not f.upgrades:GetChecked() or (row.dps and row.delta and row.delta>0 and not row.stale and not row.uncertain and not row.provisional)) then filtered[#filtered+1]=row end
+            (pairMode or not f.upgrades:GetChecked() or (row.dps and row.delta and row.delta>0 and not row.stale and not row.uncertain and not row.provisional and not row.screening)) then filtered[#filtered+1]=row end
     end
     table.sort(filtered,function(a,b)
         if (a.dps~=nil)~=(b.dps~=nil) then return a.dps~=nil end
@@ -592,8 +599,11 @@ local function refreshBrowser()
     local simulated=0;for _,row in ipairs(filtered) do if row.dps then simulated=simulated+1 end end
     local stale=0;for _,row in ipairs(filtered) do if row.stale then stale=stale+1 end end
     f.pageText:SetText(stale>0 and string.format("%d current · %d need update / %d listed · Page %d of %d",simulated,stale,#filtered,f.page,pages) or string.format("%d simulated / %d listed   ·   Page %d of %d",simulated,#filtered,f.page,pages))
+    if not pairMode and p then
+        f.pageText:SetText(string.format("%d shown | %d variants tested (%s) | Page %d of %d",#filtered,p.completedVariants or 0,p.scope=="all" and "full catalog" or "focused",f.page,pages))
+    end
     f.status:SetText(poolEdited and "Pool edited. Click Update sims to save it; load results when the helper is ready." or why or
-        (not pairMode and f.upgrades:GetChecked() and #filtered==0 and "No simulated upgrades for this slot. Uncheck Upgrades only to browse the catalog." or "Reference DPS. ~ screening estimate   * partial model   ≈ within sampling error. Hover for item details."))
+        (not pairMode and f.upgrades:GetChecked() and #filtered==0 and "No confirmed upgrades for this slot in the tested items. Uncheck Upgrades only for estimates and catalog entries." or "Reference DPS. ~ screening estimate   * partial model   ≈ within sampling error. Hover for item details."))
     if pairMode and data and not poolEdited then
         local count=0;for _ in pairs(data.pool or {}) do count=count+1 end
         local message=string.format("%d pool trinkets • %d pairs • %d slot orders. Close DPS results may be ties; * means partial model.",count,#(data.rows or {}),data.testedOrders or 0)

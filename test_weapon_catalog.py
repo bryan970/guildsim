@@ -23,3 +23,17 @@ class WeaponCatalogTests(unittest.TestCase):
             with patch('item_sims.planning_candidates',return_value=[]):
                 selected=refresh_scope.candidates({'saved_variables':str(root/'WowSimsExporter.lua')},{'id':'PUBLIC','gear':{'items':[]}})
             self.assertIn({'id':2,'randomSuffix':0},selected)
+
+class ItemSlotPayloadTests(unittest.TestCase):
+    def test_compact_payload_preserves_per_slot_precision_and_deltas(self):
+        import os
+        if os.environ.get('GUILDSIM_QA_LIBS'):sys.path.insert(0,os.environ['GUILDSIM_QA_LIBS'])
+        from lupa.lua51 import LuaRuntime
+        import catalog_items
+        first={'id':99,'randomSuffix':0,'enchant':0,'name':'Ring','dps':610,'delta':10,'inventorySlot':11,'replacedId':1,'iterations':12500,'meanError95':1,'provisional':False,'uncertain':False}
+        second={**first,'dps':598,'delta':-2,'inventorySlot':12,'replacedId':2,'uncertain':True}
+        payload={'items':{'99:0:0':{**first,'alternatives':[first,second]}},'names':{99:'Ring',1:'First',2:'Second'},'errors':{},'baselineDps':600}
+        with patch.object(catalog_items,'database',return_value={}),patch('effect_coverage.catalog_metadata',return_value={'missingItemEffects':{}}),patch('browser_data.metadata',return_value={}),patch('browser_data.suffix_names',return_value={}):text=catalog_items.payload_text(payload)
+        lua=LuaRuntime(unpack_returned_tuples=True);ns=lua.table();lua.execute(text,'GuildSimBeta',ns)
+        row=ns['itemResults']['items']['99:0:0'].alternatives[2]
+        self.assertEqual(row.inventorySlot,12);self.assertEqual(row.delta,-2);self.assertEqual(row.iterations,12500);self.assertTrue(row.uncertain)

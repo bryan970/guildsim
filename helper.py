@@ -26,7 +26,7 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.13'
+VERSION = '0.2.0-beta.14'
 ENGINE_VERSION = 'v1.0.21'
 ENGINE_COMMIT = '87ce9ed8acff055edf1a0628246c5c1c1524768f'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'

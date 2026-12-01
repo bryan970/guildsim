@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.13**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.14**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
@@ -45,7 +45,7 @@ The release archive includes GuildSim source and dependency notices. Native engi
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 13 includes WoWSims Forever v1.0.21. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
+GuildSim beta 14 includes WoWSims Forever v1.0.21. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -83,3 +83,5 @@ Routine updates preserve the addon loading contract, generated results and Saved
 Fishing equipment is excluded from capture queues, comparisons and the gear browser, including the Forever Primitive Fishing Pole. Equip combat gear before capturing a sim baseline.
 
 The gear browser opens with Upgrades only enabled: positive simulated gains, excluding statistical ties, stale results and partial models. Uncheck it to browse the full catalog.
+
+Ring views use the selected ring slot and preserve each replacement result with its own precision and uncertainty. Upgrade mode excludes screening estimates. The footer states tested coverage and focused versus full catalog scope. Clearly positive refined candidates receive final comparisons, alongside the top three candidates per slot.

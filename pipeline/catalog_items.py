@@ -21,7 +21,7 @@ SCREEN=100
 REFINE=1000
 FINAL=12500
 CHUNK=128
-REFINEMENT_VERSION=3
+REFINEMENT_VERSION=4
 
 
 def refinement_shortlist(native, jobs, per_slot=24, variants_per_item=2):
@@ -95,7 +95,7 @@ def payload_text(payload,target='itemResults'):
         for key,row in entries[start:start+500]:
             part[key]=[row['id'],row.get('randomSuffix',0),row.get('enchant',0),row['dps'],row['inventorySlot'],
                        row['replacedId'],row['iterations'],row['meanError95'],bool(row['provisional'] or effect_coverage.row_coverage(row,{'id':row['replacedId']},metadata['missingItemEffects'])),bool(row.get('uncertain')),
-                       row.get('pairedError95'),row.get('backend'),row.get('nativeDps'),row.get('comparisonBaselineDps'),bool(row['provisional'])]
+                       row.get('pairedError95'),row.get('backend'),row.get('nativeDps'),row.get('comparisonBaselineDps'),bool(row['provisional']),row.get('alternatives',[])]
         text.append('do local function add() local rows='+lua_value(part)+';for k,v in pairs(rows) do p.compact[k]=v end end;add() end')
     errors=list(payload.get('errors',{}).items())
     for start in range(0,len(errors),500):
@@ -105,7 +105,7 @@ local v=p.compact[key];if not v then return nil end
 return {id=v[1],randomSuffix=v[2],enchant=v[3],name=p.names[v[1]] or p.names[tostring(v[1])],dps=v[4],
 delta=v[4]-p.baselineDps,percent=100*(v[4]/p.baselineDps-1),inventorySlot=v[5],
 replacedId=v[6],replacedName=p.names[v[6]] or p.names[tostring(v[6])] or "empty slot",iterations=v[7],meanError95=v[8],provisional=v[9],uncertain=v[10],
-pairedError95=v[11],backend=v[12],nativeDps=v[13],comparisonBaselineDps=v[14],procProvisional=v[15]}
+pairedError95=v[11],backend=v[12],nativeDps=v[13],comparisonBaselineDps=v[14],procProvisional=v[15],alternatives=v[16]}
 end})
 ''')
     return '\n'.join(text)
@@ -236,7 +236,7 @@ def refresh(config,force=False,publish=True):
                         nativeDps=r['dps'],comparisonBaselineDps=r.get('comparisonBaselineDps',baseline['dps']),
                         provisional=any(x.get('procRate') and x['procRate'].get('status')!=1 for x in (item,old_item))))
                 if options and len(options)==len(choices):
-                    best=max(options,key=lambda r:r['dps']);best['alternatives']=[{'inventorySlot':r['inventorySlot'],'dps':r['dps'],'replacedName':r['replacedName']} for r in options]
+                    best=max(options,key=lambda r:r['dps']);best['alternatives']=[dict(r) for r in options]
                     rows[key]=best
             payload={'guid':character['id'],'sourceExport':record['data'],'generated':int(time.time()),'runId':signature,'published':publish,
                 'catalogMode':True,'complete':complete,'iterations':FINAL,'screenIterations':SCREEN,'duration':sc['duration'],'targetLevel':sc['target_level'],
@@ -273,7 +273,13 @@ def refresh(config,force=False,publish=True):
                     score=r['dps']-r.get('comparisonBaselineDps',baseline['dps'])
                     best.setdefault(slot,[]).append((score,label))
         finalists={'baseline'}
-        for rows in best.values():finalists.update(label for _,label in sorted(rows,reverse=True)[:(1 if quick else 3)])
+        for rows in best.values():
+            ranked=sorted(rows,reverse=True)
+            finalists.update(label for _,label in ranked[:3])
+            # Confirm every clearly positive refined gain, including items below the slot leaders.
+            for score,label in ranked:
+                row=native[label];error=1.96*math.sqrt(row['stdev']**2/row['iterations']+baseline['stdev']**2/baseline['iterations'])
+                if score>error:finalists.add(label)
         if backend!='legacy':
             def check_capture():
                 _,latest=run.latest(config)
