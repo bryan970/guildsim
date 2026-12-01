@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `933a712647a31ac12184a430ad664a904ec385f6` (v1.0.19). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `87ce9ed8acff055edf1a0628246c5c1c1524768f` (v1.0.21). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -37,6 +37,6 @@ No other repositories, workflows or secrets are required for this distribution.
 
 The optional `engine-release-watch.yml` workflow uses only this repository's built-in token with read access to contents and write access to issues. It checks public upstream release metadata daily and maintains a single upgrade issue. It never publishes a binary or accesses the release signing key. The helper independently checks upstream every hour; tested engine updates continue through the signed GuildSim release feed.
 
-For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest test_beta test_ret_browser test_updates test_ret_runtime test_guild_review test_engine_watch test_weapon_catalog test_ret_only test_update_workflow test_reload_updates`. From `engine`, run `go test -tags with_db ./ret`. The frozen self-test checks Paladin-only capabilities and all supported Ret races. Guild transport tests use mocked Ret clients; live two-player acceptance remains separate.
+For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest test_beta test_ret_browser test_updates test_ret_runtime test_guild_review test_engine_watch test_weapon_catalog test_ret_only test_update_workflow test_reload_updates test_fishing_gear`. From `engine`, run `go test -tags with_db ./ret`. The frozen self-test checks Paladin-only capabilities and all supported Ret races. Guild transport tests use mocked Ret clients; live two-player acceptance remains separate.
 
 `notifications.py` is a required runtime module. Update tests prove metadata-only automatic checks, approval before activation, numeric version ordering, cache correctness across upgrades and notification deduplication. Visually verify the main window and Settings dialog before packaging.

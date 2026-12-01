@@ -24,7 +24,7 @@ class GearBrowserTests(unittest.TestCase):
         row=next(r for r in rows.values() if r.id==99)
         self.assertTrue(row.stale);self.assertIsNone(row.dps);self.assertEqual(why,'Gear changed; update needed')
         ns.ShowGearBrowser('gear',15)
-        self.assertIn('need update',lua.globals().GuildSimBetaGearBrowser.pageText.value)
+        self.assertIn('Gear changed',lua.globals().GuildSimBetaGearBrowser.status.value)
     def test_unsimulated_suffix_variants_remain_visible_beside_a_simulated_variant(self):
         lua,ns=self.fixture()
         ns.itemResults=lua.table_from({'names':{1:'Random helm'},'items':{'1:10:0':{'id':1,'name':'Random helm','randomSuffix':10,'dps':600,'delta':1}},
@@ -37,6 +37,21 @@ class GearBrowserTests(unittest.TestCase):
         self.assertEqual(by_suffix[10].dps,600)
         self.assertEqual(by_suffix[20].name,'Random helm of the Eagle')
         self.assertIsNone(by_suffix[20].dps)
+
+    def test_browser_defaults_to_simulated_positive_upgrades_and_catalog_is_optional(self):
+        lua,ns=self.fixture()
+        ns.itemResults=lua.table_from({'names':{1:'Upgrade',2:'Unsimulated green',3:'Tie',4:'Downgrade',5:'Partial',6:'Old'},
+            'items':{'1:0:0':{'id':1,'name':'Upgrade','dps':620,'delta':20},'3:0:0':{'id':3,'name':'Tie','dps':601,'delta':1,'uncertain':True},
+                     '4:0:0':{'id':4,'name':'Downgrade','dps':590,'delta':-10},'5:0:0':{'id':5,'name':'Partial','dps':630,'delta':30,'provisional':True}},
+            'browserItems':{i:[1,2,'','Drop','Boss']for i in range(1,7)}},recursive=True)
+        ns.ShowGearBrowser('gear',1)
+        browser=lua.globals().GuildSimBetaGearBrowser
+        self.assertTrue(browser.upgrades.GetChecked(browser.upgrades))
+        self.assertEqual([data.id for row in browser.rows.values() if (data:=lua.eval('rawget')(row,'data'))],[1])
+        self.assertEqual(browser.title.value,'Head upgrades')
+        browser.upgrades.SetChecked(browser.upgrades,False);browser.upgrades.scripts.OnClick()
+        self.assertEqual(len([row for row in browser.rows.values() if lua.eval('rawget')(row,'data')]),6)
+        self.assertEqual(browser.title.value,'Head catalog')
 
     def fixture(self):
         lua=LuaRuntime(unpack_returned_tuples=True)

@@ -567,7 +567,7 @@ local function refreshBrowser()
     if not browser then return end
     local f=browser;local p=ns.itemResults;local pairMode=f.mode=="pairs"
     local data=p;if pairMode then data=pairData() end
-    f.title:SetText(pairMode and "Trinket combinations" or browserSlots[f.slot][1].." upgrades")
+    f.title:SetText(pairMode and "Trinket combinations" or browserSlots[f.slot][1]..(f.upgrades:GetChecked() and " upgrades" or " catalog"))
     local equipped=GetInventoryItemLink and GetInventoryItemLink("player",browserSlots[f.slot][2])
     local equippedName=equipped and equipped:match("|h%[([^%]]+)%]|h")
     f.subtitle:SetText(pairMode and (profileLabel().." target · two trinkets change together; all other gear stays fixed.") or equippedName and "Equipped: "..equippedName or "Compare one upgrade at a time against your reference setup.")
@@ -580,7 +580,7 @@ local function refreshBrowser()
     for _,row in ipairs(rows) do
         if (query=="" or (row.name or ""):lower():find(query,1,true) or tostring(row.id)==query or (row.source or ""):lower():find(query,1,true)) and
             (pairMode or selected=="All sources" or row.group==selected) and
-            (pairMode or not f.upgrades:GetChecked() or (row.delta and row.delta>0)) then filtered[#filtered+1]=row end
+            (pairMode or not f.upgrades:GetChecked() or (row.dps and row.delta and row.delta>0 and not row.stale and not row.uncertain and not row.provisional)) then filtered[#filtered+1]=row end
     end
     table.sort(filtered,function(a,b)
         if (a.dps~=nil)~=(b.dps~=nil) then return a.dps~=nil end
@@ -593,7 +593,7 @@ local function refreshBrowser()
     local stale=0;for _,row in ipairs(filtered) do if row.stale then stale=stale+1 end end
     f.pageText:SetText(stale>0 and string.format("%d current · %d need update / %d listed · Page %d of %d",simulated,stale,#filtered,f.page,pages) or string.format("%d simulated / %d listed   ·   Page %d of %d",simulated,#filtered,f.page,pages))
     f.status:SetText(poolEdited and "Pool edited. Click Update sims to save it; load results when the helper is ready." or why or
-        "Reference DPS. ~ screening estimate   * partial model   ≈ within sampling error. Hover for item details.")
+        (not pairMode and f.upgrades:GetChecked() and #filtered==0 and "No simulated upgrades for this slot. Uncheck Upgrades only to browse the catalog." or "Reference DPS. ~ screening estimate   * partial model   ≈ within sampling error. Hover for item details."))
     if pairMode and data and not poolEdited then
         local count=0;for _ in pairs(data.pool or {}) do count=count+1 end
         local message=string.format("%d pool trinkets • %d pairs • %d slot orders. Close DPS results may be ties; * means partial model.",count,#(data.rows or {}),data.testedOrders or 0)
@@ -694,7 +694,7 @@ function ns.ShowGearBrowser(mode,slot,docked)
         f.matchupButton=button(body,"Sim this matchup",710,-139,170,function()
             if ns.RequestFightProfile(ns.trinketPairTarget or "default") then ns.ReloadSimResults(true) end
         end)
-        f.upgrades=CreateFrame("CheckButton",nil,body,"UICheckButtonTemplate");f.upgrades:SetPoint("TOPLEFT",640,-137);f.upgrades:SetSize(26,26)
+        f.upgrades=CreateFrame("CheckButton",nil,body,"UICheckButtonTemplate");f.upgrades:SetPoint("TOPLEFT",640,-137);f.upgrades:SetSize(26,26);f.upgrades:SetChecked(true)
         f.upgradesLabel=text(body,"Upgrades only",670,-144,120);f.upgrades:SetScript("OnClick",function()f.page=1;refreshBrowser()end)
         f.poolEditor=CreateFrame("Frame",nil,f,"BackdropTemplate");f.poolEditor:SetSize(390,156);f.poolEditor:SetPoint("TOPRIGHT",-20,-175);f.poolEditor:SetFrameStrata("FULLSCREEN_DIALOG");surface(f.poolEditor);f.poolEditor:Hide()
         text(f.poolEditor,"Edit trinket pool",16,-14,330,"GameFontNormal")
@@ -713,7 +713,7 @@ function ns.ShowGearBrowser(mode,slot,docked)
         f.rows={}
         f.empty=text(body,"No items match these filters.",273,-340,870);f.empty:SetJustifyH("CENTER");f.empty:SetTextColor(.7,.74,.8)
         f.clearFilters=button(body,"Clear filters",620,-374,170,function()
-            f.search:SetText("");f.source=1;f.sourceButton:SetText(sourceGroups[1]);f.upgrades:SetChecked(false);f.page=1;refreshBrowser()
+            f.search:SetText("");f.source=1;f.sourceButton:SetText(sourceGroups[1]);f.upgrades:SetChecked(true);f.page=1;refreshBrowser()
         end)
         for i=1,14 do
             local b=CreateFrame("Button",nil,body);b:SetPoint("TOPLEFT",268,-228-(i-1)*24);b:SetSize(884,23)
