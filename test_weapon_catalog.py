@@ -7,6 +7,11 @@ import refresh_scope
 import weapon_sims
 
 class WeaponCatalogTests(unittest.TestCase):
+    def test_native_export_null_professions_match_an_empty_list(self):
+        import run
+        character={'id':'PUBLIC','name':'Public Fixture','race':'Human','class':'paladin','level':60,'talents':'','gear':{'items':[]}}
+        for mode in ('current','planning'):
+            self.assertEqual(run.model_identity({**character,'professions':None},mode),run.model_identity({**character,'professions':[]},mode))
     def test_requested_weapon_reaches_catalog_selection_outside_default_phase(self):
         class Selected(Exception):pass
         with tempfile.TemporaryDirectory() as tmp:

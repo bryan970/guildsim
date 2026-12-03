@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.14**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.15**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
@@ -18,7 +18,7 @@ The helper can start with Windows. Closing its window leaves it running; reopen 
 
 ## Updates
 
-The helper checks for the latest Ret engine and signed GuildSim release at launch and every hour while automatic checks are enabled. A persistent update card and a quiet Windows notification announce a new release once per version. Checks read metadata only. Select **Install update** to download and verify a package; activation waits until comparisons are idle. Routine updates install while WoW stays open; use `/reload` after installation. A downloaded package also waits for that approval after a restart.
+The helper checks for the latest Ret engine and signed GuildSim release at launch and hourly. Enable **Install tested GuildSim updates automatically** in Settings to download and verify signed packages without another approval; activation waits for idle comparisons. With this option off, select **Install update** manually. Compatible updates work while WoW stays open, followed by `/reload`. The automatic setting is opt-in and persists across upgrades. Quiet notifications and release notes explain available changes.
 
 An upstream WoWSims release can appear before a compatible GuildSim package exists. The update card states that clearly and links to the upstream notes; installation becomes available when a compatible signed GuildSim package is published. The installed Ret version always comes from the active release, including when cached release-check data predates an upgrade.
 
@@ -40,12 +40,12 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.21, commit `87ce9ed8acff055edf1a0628246c5c1c1524768f`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.22, commit `d7a4d6760dc44264abc7cc1b43b9f0466c25f14d`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 14 includes WoWSims Forever v1.0.21. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
+GuildSim beta 15 includes WoWSims Forever v1.0.22. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -70,7 +70,7 @@ Received reports remain local. After `/reload`, use **Open guild review** in the
 
 ## Beta9 engine refresh
 
-Beta9 ships WoWSims Forever v1.0.21 (87ce9ed8acff055edf1a0628246c5c1c1524768f), with the current public Ret presets, rotations and item data. Engine-dependent weights and comparisons refresh after activation; scenario settings, farming targets, fixed reference trinkets and fight history stay local. A database phase is a sim filter, not proof that a weapon is obtainable. Nightfall and Sulfuron Hammer remain hypothetical until their acquisition routes are confirmed.
+Beta9 ships WoWSims Forever v1.0.22 (d7a4d6760dc44264abc7cc1b43b9f0466c25f14d), with the current public Ret presets, rotations and item data. Engine-dependent weights and comparisons refresh after activation; scenario settings, farming targets, fixed reference trinkets and fight history stay local. A database phase is a sim filter, not proof that a weapon is obtainable. Nightfall and Sulfuron Hammer remain hypothetical until their acquisition routes are confirmed.
 
 Focused comparisons run by default. Full catalog runs require an explicit request. Personal scenarios, targets, reference trinkets and fight history survive upgrades. Native weights use up to eight logical processors; smart comparison scheduling respects its CPU budget.
 
@@ -85,3 +85,5 @@ Fishing equipment is excluded from capture queues, comparisons and the gear brow
 The gear browser opens with Upgrades only enabled: positive simulated gains, excluding statistical ties, stale results and partial models. Uncheck it to browse the full catalog.
 
 Ring views use the selected ring slot and preserve each replacement result with its own precision and uncertainty. Upgrade mode excludes screening estimates. The footer states tested coverage and focused versus full catalog scope. Clearly positive refined candidates receive final comparisons, alongside the top three candidates per slot.
+
+Local hourly maintenance can build and validate new upstream releases into signed GuildSim packages; see MAINTENANCE.md. This requires the computer and Codex to be available. Failed validation preserves the installed release.

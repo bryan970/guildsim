@@ -1,4 +1,4 @@
-GuildSim 0.2.0-beta.14  -  Windows x64
+GuildSim 0.2.0-beta.15  -  Windows x64
 
 INSTALL ONCE
 
@@ -28,7 +28,7 @@ https://github.com/bryan970/guildsim/releases/latest
 
 RET FEATURES
 
-Human, Dwarf and Undead; WoWSims Forever v1.0.21. The full Unsealed Wrath Ret
+Human, Dwarf and Undead; WoWSims Forever v1.0.22. The full Unsealed Wrath Ret
 workflow includes native stat weights, GearMatic imports and stat handling,
 character-pane browsing, owned/bag/manual/inspected comparisons, full phase-1
 catalogs and suffix variants, weapon/enchant comparisons, quick and settled
@@ -84,8 +84,11 @@ detailed local analysis. This does not remotely control other computers.
 Live two-player acceptance testing is still required.
 
 BETA9: RET ONLY
-Only Retribution Paladins are discovered and simulated. Focused comparisons run by default; full catalogs require an explicit request. WoWSims Forever v1.0.21.
+Only Retribution Paladins are discovered and simulated. Focused comparisons run by default; full catalogs require an explicit request. WoWSims Forever v1.0.22.
 
 BETA10: COMPACT HELPER AND MANUAL UPDATES
 Checks run at launch and hourly, with a persistent update card and a quiet Windows notice. Select Install update to download and approve installation. Checks do not download or install anything. Let comparisons finish to activate an approved update, then use /reload in WoW. Upstream model releases can precede a compatible GuildSim package; the card shows this state.
 Settings contains folder setup, startup, full catalog, history and migration options.
+
+AUTOMATIC TESTED UPDATES
+Settings > Install tested GuildSim updates automatically enables signed package installation when comparisons are idle. Leave it off for manual installs. Your helper checks hourly. Compatible updates need only /reload after installation and refreshed sims finish. Local scheduled maintenance builds and validates upstream engine releases while the computer and Codex are available.

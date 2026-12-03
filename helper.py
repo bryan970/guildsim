@@ -26,9 +26,9 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.14'
-ENGINE_VERSION = 'v1.0.21'
-ENGINE_COMMIT = '87ce9ed8acff055edf1a0628246c5c1c1524768f'
+VERSION = '0.2.0-beta.15'
+ENGINE_VERSION = 'v1.0.22'
+ENGINE_COMMIT = 'd7a4d6760dc44264abc7cc1b43b9f0466c25f14d'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
 STATE = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'GuildSimBeta'
 PROFILES = {'ret': 'Retribution Paladin - native DPS'}
@@ -347,13 +347,14 @@ class App:
         self.check_button=ttk.Button(line,text='Check now',command=self.check_updates);self.check_button.pack(side='left')
         self.notes_button=ttk.Button(line,text='Release notes',command=self.open_release_notes);self.notes_button.pack(side='left',padx=8)
         self.auto_updates=tk.BooleanVar(value=self.settings.get('check_updates_automatically',True))
+        self.install_updates=tk.BooleanVar(value=self.settings.get('auto_install_updates',False))
         self.startup=tk.BooleanVar(value=self.settings.get('start_with_windows',True))
         self.watch=tk.BooleanVar(value=self.settings.get('watch_requests',True));self.full=tk.BooleanVar(value=False)
         self.path=tk.StringVar(value=self.settings.get('root',''))
         if not self.path.get():
             for guess in ('D:/World of Warcraft/_forever_','C:/World of Warcraft/_forever_','C:/Program Files (x86)/World of Warcraft/_forever_'):
                 if (Path(guess)/'Interface/AddOns').is_dir():self.path.set(guess);break
-        self.settings_window=tk.Toplevel(self.window);self.settings_window.withdraw();self.settings_window.title('GuildSim Ret - Settings');self.settings_window.geometry('700x410');self.settings_window.minsize(660,400)
+        self.settings_window=tk.Toplevel(self.window);self.settings_window.withdraw();self.settings_window.title('GuildSim Ret - Settings');self.settings_window.geometry('700x440');self.settings_window.minsize(660,430)
         self.settings_window.protocol('WM_DELETE_WINDOW',self.toggle_settings)
         self.settings_frame=ttk.Frame(self.settings_window,style='Card.TFrame',padding=16);self.settings_frame.pack(fill='both',expand=True);self.settings_open=False
         ttk.Label(self.settings_frame,text='Setup and options',style='Section.TLabel').pack(anchor='w',pady=(0,8))
@@ -362,6 +363,7 @@ class App:
         ttk.Button(line,text='Browse...',command=self.browse).pack(side='left',padx=(8,0))
         ttk.Button(self.settings_frame,text='Install / repair addon',command=self.install).pack(anchor='w',pady=8)
         ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Check for Ret and GuildSim updates automatically',variable=self.auto_updates,command=self.persist_options).pack(anchor='w')
+        ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Install tested GuildSim updates automatically',variable=self.install_updates,command=self.persist_options).pack(anchor='w')
         ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Start helper with Windows',variable=self.startup,command=self.persist_options).pack(anchor='w')
         ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Watch for Update sims requests from WoW',variable=self.watch,command=self.persist_options).pack(anchor='w')
         ttk.Checkbutton(self.settings_frame,style='Card.TCheckbutton',text='Full phase-1 catalog for the next run (slower)',variable=self.full).pack(anchor='w',pady=(4,8))
@@ -405,7 +407,7 @@ class App:
                 self.status.set('GuildSim installed alongside RetSimBridge. Import your personal setup before switching; the existing helper remains active.')
         except Exception as e:self.msg.showerror('Install',str(e))
     def persist_options(self):
-        self.settings.update(auto_updates=False,check_updates_automatically=self.auto_updates.get(),start_with_windows=self.startup.get(),watch_requests=self.watch.get())
+        self.settings.update(auto_updates=False,check_updates_automatically=self.auto_updates.get(),auto_install_updates=self.install_updates.get(),start_with_windows=self.startup.get(),watch_requests=self.watch.get())
         save(STATE/'settings.json',self.settings)
         import updates
         if (STATE/'GuildSim Launcher.exe').exists():updates.startup(self.startup.get())
@@ -507,6 +509,8 @@ class App:
         if self.rollback_required and not self.busy and self.settings.get('root') and not updates.activation_blocker(BASE,self.settings['root']):
             try:updates.restore_after_rollback(BASE,STATE,self.settings['root']);self.rollback_required=False
             except Exception as exc:self.status.set('Update recovery needs attention: '+display_text(str(exc)))
+        if self.settings.get('auto_install_updates',False) and not self.update_error and not self.install_requested and not self.downloading_update and (self.pending_update or self.app_offer):
+            self.trigger_update()
         if self.pending_update and self.install_requested and not self.busy and not self.downloading_update:
             blocker=updates.activation_blocker(self.pending_update,self.settings.get('root'))
             if blocker:self.update_note.set('Update queued. '+blocker)
@@ -558,7 +562,7 @@ class App:
     def refresh_update_ui(self):
         self.engine_status.set('Ret model '+self.engine_info.get('installed',ENGINE_VERSION))
         checked=self.engine_info.get('checkedAt')
-        self.checked_label.set(('Last checked '+time.strftime('%b %d, %I:%M %p',time.localtime(checked))+'  |  ' if checked else '')+('Auto-check hourly' if self.auto_updates.get() else 'Auto-check off'))
+        self.checked_label.set(('Last checked '+time.strftime('%b %d, %I:%M %p',time.localtime(checked))+'  |  ' if checked else '')+('Auto-check hourly' if self.auto_updates.get() else 'Auto-check off')+(' | Auto-install on' if self.settings.get('auto_install_updates',False) else ''))
         self.check_button.configure(state='disabled' if self.checking_update or self.downloading_update else 'normal')
         available=bool(self.pending_update or self.app_offer)
         if available:
@@ -571,19 +575,19 @@ class App:
         elif self.update_error:self.update_note.set('Update check or download failed. '+self.update_error)
         elif self.app_offer:
             data=self.app_offer['metadata'];model=data.get('engineVersion')
-            self.update_note.set(('Ret '+model+' / ' if model else '')+'GuildSim '+data['version']+' is ready. You choose when to install.')
+            self.update_note.set(('Ret '+model+' / ' if model else '')+'GuildSim '+data['version']+(' is ready for automatic installation.' if self.settings.get('auto_install_updates',False) else ' is ready. You choose when to install.'))
         elif self.checking_update:self.update_note.set('Checking the latest Ret model and GuildSim release...')
         elif self.engine_info.get('status')=='unavailable':self.update_note.set('Update check unavailable. Your installed model is ready to use; we will retry.')
         elif self.engine_info.get('newer'):self.update_note.set('WoWSims '+self.engine_info['latest']+' is out. A compatible GuildSim package is not ready yet.')
         elif self.engine_info.get('status')=='ok':
             last=read_json(STATE/'last-update.json',{})
-            self.update_note.set('Up to date. Installed '+VERSION+'; use /reload in WoW.' if last.get('version')==VERSION and last.get('reloadRequired') else 'Up to date. Updates wait for you to select Install update.')
+            self.update_note.set('Up to date. Installed '+VERSION+'; use /reload in WoW.' if last.get('version')==VERSION and last.get('reloadRequired') else ('Up to date. Tested updates install automatically when comparisons are idle.' if self.settings.get('auto_install_updates',False) else 'Up to date. Updates wait for you to select Install update.'))
         else:self.update_note.set('Checking for updates...')
 
     def notify_available_update(self):
         import updates
         if self.app_offer:
-            version=self.app_offer['metadata']['version'];kind='suite';body='GuildSim '+version+' is ready. Open GuildSim and select Install update.'
+            version=self.app_offer['metadata']['version'];kind='suite';body='GuildSim '+version+(' is ready and will install automatically when comparisons finish.' if self.settings.get('auto_install_updates',False) else ' is ready. Open GuildSim and select Install update.')
         elif self.engine_info.get('status')=='ok' and self.engine_info.get('newer'):
             version=self.engine_info['latest'];kind='engine';body='Ret model '+version+' is out. Open GuildSim for package availability and release notes.'
         else:return

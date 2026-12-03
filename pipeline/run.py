@@ -44,9 +44,9 @@ def model_identity(character,mode):
     if mode=='current':
         return {key:character[key] for key in ('id','name','race','class','level','talents')} | {
             'gear':native_character(character)['gear'],
-            'professions':[p['name'] for p in character.get('professions',[])[:2]]}
+            'professions':[p['name'] for p in (character.get('professions') or [])[:2]]}
     return {key:character[key] for key in ('id','name','race','class')} | {
-        'professions':[p['name'] for p in character.get('professions',[])[:2]]}
+        'professions':[p['name'] for p in (character.get('professions') or [])[:2]]}
 
 def native_character(character):
     """The exporter's null slot is an empty protobuf item, not a JSON null.

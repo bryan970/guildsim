@@ -39,6 +39,15 @@ class ManualUpdateTests(unittest.TestCase):
             app.install_requested=True;app.busy=True;h.App.poll(app);launch.assert_not_called()
             app.busy=False;blocker.return_value='Close WoW for changed addon files.';app.update_note=Mock();h.App.poll(app);launch.assert_not_called()
             blocker.return_value=None;h.App.poll(app);launch.assert_called_once();app.window.destroy.assert_called_once()
+    def test_auto_install_opt_in_requests_update_while_waiting_for_idle(self):
+        app=self.app_for_poll();app.settings['auto_install_updates']=True;app.update_error=None;app.app_offer=None;app.busy=True;app.trigger_update=Mock()
+        with patch('helper.STATE',self.state),patch('updates.finish_launcher_update'),patch('updates.launch_activation')as launch:
+            h.App.poll(app)
+        app.trigger_update.assert_called_once();launch.assert_not_called()
+    def test_auto_install_error_does_not_retry_each_poll(self):
+        app=self.app_for_poll();app.settings['auto_install_updates']=True;app.update_error='Download failed';app.app_offer=None;app.trigger_update=Mock()
+        with patch('helper.STATE',self.state),patch('updates.finish_launcher_update'):h.App.poll(app)
+        app.trigger_update.assert_not_called()
     def test_install_button_approves_only_the_requested_release(self):
         app=SimpleNamespace(pending_update=self.state/'releases/0.2.1-beta.1',downloading_update=False,install_requested=False,refresh_update_ui=Mock())
         with patch('helper.STATE',self.state),patch('updates.h.STATE',self.state):h.App.trigger_update(app)
