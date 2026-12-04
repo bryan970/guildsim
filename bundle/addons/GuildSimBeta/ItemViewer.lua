@@ -487,12 +487,17 @@ local function browserRows(slotType,pairMode,inventorySlot)
         if not context and ns.weaponResults and ns.weaponResults.guid==UnitGUID("player") then
             for _,previous in ipairs(ns.weaponResults.contexts or {}) do if previous.key=="equipped" then context=previous;break end end
         end
+        local baselineProc=false
+        for _,row in ipairs(context and context.weapons or {}) do if row.baseline and row.provisionalProc then baselineProc=true end end
         for _,row in ipairs(context and context.weapons or {}) do
             known[row.id..":"..(row.randomSuffix or 0)]=true
             local meta=p and p.browserItems and p.browserItems[row.id] or {}
+            local proc=baselineProc or row.provisionalProc
+            local missing=ns.EffectCoverage and ns.EffectCoverage(type(result)=="table" and result or ns.weaponResults,row.id,context.baselineId)
             rows[#rows+1]={id=row.id,name=row.name,source=meta[5] or "Acquisition source unverified",group=meta[4] or "Other",quality=meta[2] or 3,icon=meta[3],
                 first={id=row.id,randomSuffix=row.randomSuffix,enchant=context.enchant},
-                dps=fresh and row.dps or nil,delta=fresh and row.delta or nil,stale=not fresh,provisional=row.provisional or row.provisionalProc,uncertain=row.uncertain,
+                dps=fresh and row.dps or nil,delta=fresh and row.delta or nil,stale=not fresh,provisional=row.provisional or proc or missing~=nil,uncertain=row.uncertain,
+                procEstimate=proc and missing==nil,
                 screening=(row.iterations or 0)<10000}
         end
     elseif p then
@@ -583,11 +588,14 @@ local function refreshBrowser()
     local rows,why=browserRows(browserSlots[f.slot][3],pairMode,browserSlots[f.slot][2])
     if why then f.setup:SetText("Saved setup · update needed   ·   "..reference) end
     local query=f.search:GetText():lower();local selected=sourceGroups[f.source]
-    local filtered={}
+    local filtered={};local procEstimates=0
     for _,row in ipairs(rows) do
         if (query=="" or (row.name or ""):lower():find(query,1,true) or tostring(row.id)==query or (row.source or ""):lower():find(query,1,true)) and
-            (pairMode or selected=="All sources" or row.group==selected) and
-            (pairMode or not f.upgrades:GetChecked() or (row.dps and row.delta and row.delta>0 and not row.stale and not row.uncertain and not row.provisional and not row.screening)) then filtered[#filtered+1]=row end
+            (pairMode or selected=="All sources" or row.group==selected) then
+            local positive=row.dps and row.delta and row.delta>0 and not row.stale and not row.uncertain and not row.screening
+            if positive and row.provisional and row.procEstimate then procEstimates=procEstimates+1 end
+            if pairMode or not f.upgrades:GetChecked() or positive and (not row.provisional or f.includeProc:GetChecked() and row.procEstimate) then filtered[#filtered+1]=row end
+        end
     end
     table.sort(filtered,function(a,b)
         if (a.dps~=nil)~=(b.dps~=nil) then return a.dps~=nil end
@@ -599,11 +607,13 @@ local function refreshBrowser()
     local simulated=0;for _,row in ipairs(filtered) do if row.dps then simulated=simulated+1 end end
     local stale=0;for _,row in ipairs(filtered) do if row.stale then stale=stale+1 end end
     f.pageText:SetText(stale>0 and string.format("%d current · %d need update / %d listed · Page %d of %d",simulated,stale,#filtered,f.page,pages) or string.format("%d simulated / %d listed   ·   Page %d of %d",simulated,#filtered,f.page,pages))
-    if not pairMode and p then
-        f.pageText:SetText(string.format("%d shown | %d variants tested (%s) | Page %d of %d",#filtered,p.completedVariants or 0,p.scope=="all" and "full catalog" or "focused",f.page,pages))
+    local coverage=browserSlots[f.slot][3]==13 and ns.weaponResults or p
+    if not pairMode and coverage then
+        f.pageText:SetText(string.format("%d shown | %d variants tested (%s) | Page %d of %d",#filtered,coverage.catalogVariants or coverage.completedVariants or 0,coverage.scope=="all" and "full catalog" or "focused",f.page,pages))
     end
     f.status:SetText(poolEdited and "Pool edited. Click Update sims to save it; load results when the helper is ready." or why or
-        (not pairMode and f.upgrades:GetChecked() and #filtered==0 and "No confirmed upgrades for this slot in the tested items. Uncheck Upgrades only for estimates and catalog entries." or "Reference DPS. ~ screening estimate   * partial model   ≈ within sampling error. Hover for item details."))
+        (not pairMode and f.upgrades:GetChecked() and procEstimates>0 and (f.includeProc:GetChecked() and "Proc estimates included: these gains depend on provisional weapon proc rates and are not confirmed upgrades." or string.format("%d simulated gains use provisional weapon proc rates. Enable Include proc estimates to inspect them.",procEstimates)) or
+        not pairMode and f.upgrades:GetChecked() and #filtered==0 and "No confirmed upgrades for this slot in the tested items. Uncheck Upgrades only for estimates and catalog entries." or "Reference DPS. ~ screening estimate   * partial model   ≈ within sampling error. Hover for item details."))
     if pairMode and data and not poolEdited then
         local count=0;for _ in pairs(data.pool or {}) do count=count+1 end
         local message=string.format("%d pool trinkets • %d pairs • %d slot orders. Close DPS results may be ties; * means partial model.",count,#(data.rows or {}),data.testedOrders or 0)
@@ -619,6 +629,8 @@ local function refreshBrowser()
     if not pairMode then f.targetMenu:Hide() end
     if not pairMode then f.poolEditor:Hide() end
     if pairMode then f.sourceMenu:Hide() end
+    f.includeProc:SetShown(not pairMode and browserSlots[f.slot][3]==13);f.includeProcLabel:SetShown(not pairMode and browserSlots[f.slot][3]==13)
+    f.empty:SetText(procEstimates>0 and f.upgrades:GetChecked() and not f.includeProc:GetChecked() and string.format("Simulated gains hidden: %d. Weapon proc rates are provisional.",procEstimates) or "No items match these filters.")
     f.empty:SetShown(#filtered==0);f.clearFilters:SetShown(#filtered==0)
     f.gearTab:SetSelected(not pairMode);f.pairTab:SetSelected(pairMode)
     for i,b in ipairs(f.slots) do
@@ -642,7 +654,7 @@ local function refreshBrowser()
             b.item:SetText(pairMode and (row.detail.firstName.."\n"..row.detail.secondName) or row.name)
             b.item:SetHeight(pairMode and 34 or 18)
             b.item:SetTextColor(color[1],color[2],color[3])
-            b.model:SetText(row.stale and "Saved result · update needed" or not row.dps and "Not simulated" or row.provisional and "Partial model" or row.uncertain and "Statistical tie" or row.screening and "Screening estimate" or "Simulated")
+            b.model:SetText(row.stale and "Saved result · update needed" or not row.dps and "Not simulated" or row.provisional and (row.procEstimate and "Proc-rate estimate" or "Partial model") or row.uncertain and "Statistical tie" or row.screening and "Screening estimate" or "Simulated")
             b.model:SetShown(not pairMode)
             b.source:SetText(row.source or "Acquisition source unverified")
             b.dps:SetText(row.dps and string.format("%.1f",row.dps) or "—")
@@ -706,6 +718,8 @@ function ns.ShowGearBrowser(mode,slot,docked)
         end)
         f.upgrades=CreateFrame("CheckButton",nil,body,"UICheckButtonTemplate");f.upgrades:SetPoint("TOPLEFT",640,-137);f.upgrades:SetSize(26,26);f.upgrades:SetChecked(true)
         f.upgradesLabel=text(body,"Upgrades only",670,-144,120);f.upgrades:SetScript("OnClick",function()f.page=1;refreshBrowser()end)
+        f.includeProc=CreateFrame("CheckButton",nil,body,"UICheckButtonTemplate");f.includeProc:SetPoint("TOPLEFT",800,-137);f.includeProc:SetSize(26,26);f.includeProc:SetChecked(false)
+        f.includeProcLabel=text(body,"Include proc estimates",830,-144,220);f.includeProc:SetScript("OnClick",function()f.page=1;refreshBrowser()end)
         f.poolEditor=CreateFrame("Frame",nil,f,"BackdropTemplate");f.poolEditor:SetSize(390,156);f.poolEditor:SetPoint("TOPRIGHT",-20,-175);f.poolEditor:SetFrameStrata("FULLSCREEN_DIALOG");surface(f.poolEditor);f.poolEditor:Hide()
         text(f.poolEditor,"Edit trinket pool",16,-14,330,"GameFontNormal")
         local poolClose=CreateFrame("Button",nil,f.poolEditor,"UIPanelCloseButton");poolClose:SetPoint("TOPRIGHT",-2,-2)

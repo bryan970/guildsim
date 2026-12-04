@@ -67,6 +67,33 @@ class GearBrowserTests(unittest.TestCase):
         self.assertEqual(len([row for row in f.rows.values()if lua.eval('rawget')(row,'data')]),0)
         self.assertIn('focused',f.pageText.value);self.assertIn('No confirmed upgrades',f.status.value)
 
+    def test_provisional_baseline_explains_hidden_gains_and_estimates_are_opt_in(self):
+        lua,ns=self.fixture()
+        weapons=[{'id':1,'name':'Equipped saw','dps':600,'delta':0,'baseline':True,'provisionalProc':True,'provisional':True,'iterations':12500},
+                 {'id':2,'name':'Upgrade','dps':625,'delta':25,'provisional':True,'iterations':12500},
+                 {'id':3,'name':'Screening','dps':640,'delta':40,'provisional':True,'iterations':500},
+                 {'id':4,'name':'Missing effect','dps':650,'delta':50,'provisional':True,'iterations':12500},
+                 {'id':5,'name':'Tie','dps':601,'delta':1,'uncertain':True,'provisional':True,'iterations':12500},
+                 {'id':6,'name':'Downgrade','dps':590,'delta':-10,'provisional':True,'iterations':12500}]
+        ns.weaponResults=lua.table_from({'guid':'TEST','catalogVariants':6,'scope':'quick','contexts':[{'key':'equipped','baselineId':1,'enchant':1900,'weapons':weapons}]},recursive=True)
+        lua.globals().testWeapons=ns.weaponResults
+        ns.WeaponData=lua.eval('function()return testWeapons.contexts[1],testWeapons end')
+        ns.EffectCoverage=lua.eval('function(_,id)if id==4 then return {[4]={"Missing damage effect"}} end end')
+        ns.itemResults.browserItems[7]=lua.table_from([13,2,'','Drop','Unknown'])
+        ns.ShowGearBrowser('gear',15);f=lua.globals().GuildSimBetaGearBrowser
+        self.assertFalse(f.includeProc.GetChecked(f.includeProc))
+        self.assertTrue(f.includeProc.shown);self.assertIn('Simulated gains hidden: 1',f.empty.value)
+        self.assertIn('6 variants tested',f.pageText.value)
+        self.assertIn('Include proc estimates',f.status.value)
+        self.assertFalse(any(row.shown for row in f.rows.values()))
+        f.includeProc.SetChecked(f.includeProc,True);f.includeProc.scripts.OnClick()
+        shown=[row for row in f.rows.values()if row.shown]
+        self.assertEqual([row.data.id for row in shown],[2])
+        self.assertEqual(shown[0].model.value,'Proc-rate estimate')
+        self.assertIn('not confirmed',f.status.value)
+        f.includeProc.SetChecked(f.includeProc,False);f.includeProc.scripts.OnClick()
+        self.assertFalse(any(row.shown for row in f.rows.values()))
+
     def fixture(self):
         lua=LuaRuntime(unpack_returned_tuples=True)
         lua.execute('''

@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.16**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.17**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
@@ -45,7 +45,7 @@ The release archive includes GuildSim source and dependency notices. Native engi
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 16 includes WoWSims Forever v1.0.23. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
+GuildSim beta 17 includes WoWSims Forever v1.0.23. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -87,3 +87,5 @@ The gear browser opens with Upgrades only enabled: positive simulated gains, exc
 Ring views use the selected ring slot and preserve each replacement result with its own precision and uncertainty. Upgrade mode excludes screening estimates. The footer states tested coverage and focused versus full catalog scope. Clearly positive refined candidates receive final comparisons, alongside the top three candidates per slot.
 
 Local hourly maintenance can build and validate new upstream releases into signed GuildSim packages; see MAINTENANCE.md. This requires the computer and Codex to be available. Failed validation preserves the installed release.
+
+Weapon upgrades default to confirmed results. When a weapon proc rate is provisional, the browser explains why positive comparisons are hidden. Select **Include proc estimates** to inspect current, sufficiently sampled gains with a proc-rate warning; unsimulated, stale, low-precision and statistical-tie rows stay excluded from Upgrades only.
