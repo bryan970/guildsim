@@ -35,6 +35,9 @@ def make_request(result, character, scenario, jobs, reference_pair=None, fight_p
     if request['encounter']['duration'] != scenario['duration'] or int(request['encounter']['targets'][0]['level']) != scenario['target_level']:
         raise ValueError('Encounter and prepared WoWSims request differ.')
     request['simOptions']['saveAllValues'] = True
+    # Refined comparisons keep their precision floor even when weights used a shorter run.
+    request['simOptions']['iterations'] = max(10000, int(request['simOptions'].get('iterations', 0)))
+    request['simOptions'].pop('precision', None)
     if fight_profile:
         import fight_profiles
         fight_profiles.apply(request,fight_profile,BASE)

@@ -7,6 +7,18 @@ import refresh_scope
 import weapon_sims
 
 class WeaponCatalogTests(unittest.TestCase):
+    def test_bulk_refinement_keeps_its_precision_floor_with_short_weight_runs(self):
+        import bulk_bridge
+        character={'id':'PUBLIC','name':'Public Fixture','race':'Human','class':'paladin','level':60,'talents':'','gear':{'items':[]}}
+        scenario={'duration':180,'target_level':63,'target_gear':{'items':[]}}
+        for count,expected in [(5000,10000),(20000,20000)]:
+            source={'export':character,'request':{'raid':{'parties':[{'players':[{}]}]},'encounter':{'duration':180,'targets':[{'level':63}]},'simOptions':{'iterations':count,'precision':{'targetErrorPct':1}}}}
+            request=bulk_bridge.make_request(source,character,scenario,[])
+            self.assertEqual(request['baseRequest']['simOptions']['iterations'],expected)
+            self.assertNotIn('precision',request['baseRequest']['simOptions'])
+            self.assertEqual(source['request']['simOptions']['iterations'],count)
+            self.assertIn('precision',source['request']['simOptions'])
+
     def test_native_export_null_professions_match_an_empty_list(self):
         import run
         character={'id':'PUBLIC','name':'Public Fixture','race':'Human','class':'paladin','level':60,'talents':'','gear':{'items':[]}}

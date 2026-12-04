@@ -48,7 +48,7 @@ func run() error {
 	go bulk.BulkSimAsync(request, progress, "ret-sim-bridge")
 	var result *proto.BulkSimResult
 	for update := range progress {
-		fmt.Fprintf(os.Stderr, "Bulk progress: %d / %d; stage %s\n", update.CompletedIterations, update.TotalIterations, update.BulkStage.String())
+		fmt.Fprintf(os.Stderr, "Bulk progress: %d / %d; stage %s\n", update.CompletedIterations, update.TotalIterations, update.RankingStep.String())
 		if update.FinalBulkSimResult != nil {
 			result = update.FinalBulkSimResult
 		}
