@@ -1,6 +1,6 @@
 {
-  "upstream_commit": "0f5a06ad8b98cadbd725bf82c237d3e673f13f0e",
-  "release_tag": "v1.0.26",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.26",
-  "guildRelease": "0.2.0-beta.20"
+  "upstream_commit": "acf2abe6d0afb14b66793cc560f3d0bf23f5025e",
+  "release_tag": "v1.0.27",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.27",
+  "guildRelease": "0.2.0-beta.21"
 }
