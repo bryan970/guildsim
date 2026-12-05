@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.19**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.20**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
@@ -40,12 +40,12 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.25, commit `b86b62a3ca182b36b3bd89ec633afab6aa96c329`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.26, commit `0f5a06ad8b98cadbd725bf82c237d3e673f13f0e`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 19 includes WoWSims Forever v1.0.25. Sanctified Judgement refunds mana after Benediction, the database includes December 4 hotfixes and the Tier 1 rework, and Dark Rune is available. Mana buffs report their gains separately; Expose Armor removes Sunder Armor. Destiny and Doomsaw proc rates remain observed estimates. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
+GuildSim beta 20 includes WoWSims Forever v1.0.26. The Ret preset uses reactions between 150 and 350 ms, the core evaluates at every global cooldown end, and the database includes December 5 hotfixes and six observed item ids. Destiny and Doomsaw proc rates remain observed estimates. The helper checks the official upstream release metadata every hour and shows whether the bundled engine is current. An unavailable check leaves simulations and signed GuildSim updates working. No character data is sent.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -70,7 +70,7 @@ Received reports remain local. After `/reload`, use **Open guild review** in the
 
 ## Beta9 engine refresh
 
-Beta9 ships WoWSims Forever v1.0.25 (b86b62a3ca182b36b3bd89ec633afab6aa96c329), with the current public Ret presets, rotations and item data. Engine-dependent weights and comparisons refresh after activation; scenario settings, farming targets, fixed reference trinkets and fight history stay local. A database phase is a sim filter, not proof that a weapon is obtainable. Nightfall and Sulfuron Hammer remain hypothetical until their acquisition routes are confirmed.
+Beta9 ships WoWSims Forever v1.0.26 (0f5a06ad8b98cadbd725bf82c237d3e673f13f0e), with the current public Ret presets, rotations and item data. Engine-dependent weights and comparisons refresh after activation; scenario settings, farming targets, fixed reference trinkets and fight history stay local. A database phase is a sim filter, not proof that a weapon is obtainable. Nightfall and Sulfuron Hammer remain hypothetical until their acquisition routes are confirmed.
 
 Focused comparisons run by default. Full catalog runs require an explicit request. Personal scenarios, targets, reference trinkets and fight history survive upgrades. Native weights use up to eight logical processors; smart comparison scheduling respects its CPU budget.
 
