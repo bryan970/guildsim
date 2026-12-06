@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "engineVersion": "v1.0.28",
-  "engineCommit": "67cdbdea0d10a9970242bc25d256bf5bab70c116",
+  "engineVersion": "v1.0.29",
+  "engineCommit": "010d84c697afa6943ec62a0eb5cf1ff67ec136c7",
   "profiles": {
     "ret": {
       "class": "paladin",
