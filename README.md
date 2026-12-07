@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.25**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.26**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
@@ -40,12 +40,12 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.31, commit `23e0d1d13cbc48cbde3b787196f1d5fe16afb45c`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.32, commit `1df385390416ebf0b2ba40198831c7549ac9e09b`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 25 includes WoWSims Forever v1.0.31. Holy Strike applies Seal of the Crusader's weapon damage reduction. Chained Essence of Eranikus ticks use class base spell crit. Boot speed enchant 8737 grants 8% movement speed. The release includes the official December 6 database build. Soulforge bonuses and Ret rotations are unchanged. The helper preserves personal settings and refreshes focused comparisons after signed automatic updates. Use /reload in game.
+GuildSim beta 26 includes WoWSims Forever v1.0.32. Ret mechanics, item records, rotations, shared effects and protocols are unchanged from v1.0.31. Upstream changes affect the website talent picker and generated SIML names. The helper preserves personal settings and refreshes focused comparisons after signed automatic updates. Use /reload in game.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 
@@ -70,7 +70,7 @@ Received reports remain local. After `/reload`, use **Open guild review** in the
 
 ## Beta9 engine refresh
 
-Beta9 ships WoWSims Forever v1.0.31 (23e0d1d13cbc48cbde3b787196f1d5fe16afb45c), with the current public Ret presets, rotations and item data. Engine-dependent weights and comparisons refresh after activation; scenario settings, farming targets, fixed reference trinkets and fight history stay local. A database phase is a sim filter, not proof that a weapon is obtainable. Nightfall and Sulfuron Hammer remain hypothetical until their acquisition routes are confirmed.
+Beta9 ships WoWSims Forever v1.0.32 (1df385390416ebf0b2ba40198831c7549ac9e09b), with the current public Ret presets, rotations and item data. Engine-dependent weights and comparisons refresh after activation; scenario settings, farming targets, fixed reference trinkets and fight history stay local. A database phase is a sim filter, not proof that a weapon is obtainable. Nightfall and Sulfuron Hammer remain hypothetical until their acquisition routes are confirmed.
 
 Focused comparisons run by default. Full catalog runs require an explicit request. Personal scenarios, targets, reference trinkets and fight history survive upgrades. Native weights use up to eight logical processors; smart comparison scheduling respects its CPU budget.
 
