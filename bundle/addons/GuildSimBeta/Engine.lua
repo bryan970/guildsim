@@ -1,6 +1,6 @@
 local _, ns = ...
-ns.engineCommit = "1df385390416ebf0b2ba40198831c7549ac9e09b"
-ns.engineVersion = "v1.0.32"
+ns.engineCommit = "97ea16a7909a54a74febf4489c8f8fe763257d76"
+ns.engineVersion = "v1.0.33"
 local fishingIDs={[6256]=true,[6365]=true,[6366]=true,[6367]=true,[12225]=true,[19022]=true,[19969]=true,[19970]=true,[19972]=true,[19979]=true,[259846]=true,[276203]=true,[276272]=true,[276273]=true}
 function ns.IsFishingGear(link,name)
     local text=tostring(link or "")
@@ -17,3 +17,4 @@ function ns.IsFishingGear(link,name)
     name=tostring(name or ""):lower()
     return name:find("%f[%a]fishing%f[%A]")~=nil or name:find("%f[%a]angler%f[%A]")~=nil or name:find("%f[%a]anglin%f[%A]")~=nil
 end
+

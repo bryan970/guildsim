@@ -10,6 +10,34 @@ from lupa.lua51 import LuaRuntime
 
 
 class GearBrowserTests(unittest.TestCase):
+    def test_future_loot_filters_keep_availability_separate_from_dps(self):
+        lua,ns=self.fixture()
+        ns.lootCatalog=lua.table_from({'raidOpensAt':200,'names':{1:'Live helm',2:'Future helm',3:'Unknown helm',4:'Unrevealed raid piece'},'items':{
+            1:[1,3,'','Drop','Dungeon',60,'',[0],'available','Live dungeon'],
+            2:[1,4,'','Crafted','Raid material',60,'',[0],'upcoming','Opens later'],
+            3:[1,4,'','Other','Unknown',60,'',[0],'unverified','Not verified'],
+            4:[0,4,'','Raid','Unknown',60,'',[0],'upcoming','Stats unrevealed']}},recursive=True)
+        ns.ShowGearBrowser('loot',1)
+        browser=lua.globals().GuildSimBetaGearBrowser
+        shown=lambda:[r.data for r in browser.rows.values() if lua.eval('rawget')(r,'data') and r.shown]
+        self.assertEqual({r.id for r in shown()},{2,4})
+        self.assertTrue(all(r.dps is None for r in shown()))
+        self.assertFalse(browser.upgrades.shown)
+        browser.lootButton.scripts.OnClick()
+        self.assertEqual({r.id for r in shown()},{1})
+        browser.slots[2].scripts.OnClick()
+        self.assertEqual(browser.mode,'loot')
+        lua.execute('function time()return 201 end')
+        rows=ns.FutureLootRows(1)
+        self.assertTrue(all(r.availability!='upcoming' for r in rows.values()))
+
+    def test_upcoming_model_gain_is_not_a_confirmed_available_upgrade(self):
+        lua,ns=self.fixture()
+        ns.itemResults=lua.table_from({'names':{1:'Future helm'},'items':{'1:0:0':{'id':1,'name':'Future helm','dps':620,'delta':20,'iterations':12500}},'browserItems':{1:[1,4,'','Crafted','Raid']}},recursive=True)
+        ns.lootCatalog=lua.table_from({'raidOpensAt':200,'items':{1:[1,4,'','Crafted','Raid',60,'',[0],'upcoming','Raid gated']}},recursive=True)
+        ns.ShowGearBrowser('gear',1)
+        self.assertTrue(lua.globals().GuildSimBetaGearBrowser.empty.shown)
+
     def test_engine_upgrade_rejects_older_weapon_and_projection_results(self):
         lua,ns=self.fixture();ns.engineCommit='new-engine'
         ns.weaponResults=lua.table_from({'guid':'TEST','engineCommit':'old-engine'},recursive=True)

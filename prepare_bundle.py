@@ -49,6 +49,15 @@ def run():
     shutil.copy2(DEST/'addons/WowSimsExporter/LICENSE',licenses/'WowSimsExporter-MIT.txt')
     python_license=Path(sys.base_prefix)/'LICENSE.txt'
     if python_license.exists():shutil.copy2(python_license,licenses/'Python.txt')
+    import browser_data
+    from weapon_sims import lua_value
+    combined={}
+    for name in ('db.json','leftover_db.json'):
+        combined.update({i['id']:i for i in json.loads((ENGINE/'assets/database'/name).read_text(encoding='utf-8'))['items']})
+    catalog=browser_data.loot_catalog(combined,DEST/'ret-engine')
+    engine_lua=DEST/'addons/GuildSimBeta/Engine.lua'
+    with engine_lua.open('a',encoding='utf-8') as stream:
+        stream.write('\nns.lootCatalog = '+lua_value(catalog)+'\n')
     print(f'Prepared {len(items)} public item records; no character exports copied.')
 
 def manifest(base):

@@ -530,10 +530,34 @@ local function browserRows(slotType,pairMode,inventorySlot)
     end
     return rows,fresh and nil or why
 end
+local availabilityLabels={available="Available",upcoming="Upcoming",unverified="Availability unverified"}
+local lootFilters={"Upcoming","Available","Availability unverified","All loot"}
+local lootStates={"upcoming","available","unverified","all"}
+function ns.FutureLootRows(slotType)
+    local catalog=ns.lootCatalog or {};local rows={}
+    for id,meta in pairs(catalog.items or {}) do
+        if meta[1]==slotType or meta[1]==0 then
+            local state=meta[9] or "unverified";local reason=meta[10]
+            if state=="upcoming" and catalog.raidOpensAt and time()>=catalog.raidOpensAt then
+                state="unverified";reason="Raid opening has passed; acquisition and item data still need verification."
+            end
+            if not (ns.IsFishingGear and ns.IsFishingGear(id,catalog.names[id])) then
+                rows[#rows+1]={id=id,name=catalog.names[id],source=meta[5],group=meta[4],quality=meta[2],icon=meta[3],
+                    first={id=id},availability=state,availabilityReason=reason,unrevealed=meta[1]==0}
+            end
+        end
+    end
+    return rows
+end
 local unfilteredBrowserRows=browserRows
 browserRows=function(slotType,pairMode,inventorySlot)
     local rows,why=unfilteredBrowserRows(slotType,pairMode,inventorySlot);local combat={}
     for _,row in ipairs(rows) do
+        local catalog=ns.lootCatalog
+        local meta=catalog and catalog.items and catalog.items[row.id]
+        row.availability=meta and meta[9] or "unverified"
+        row.availabilityReason=meta and meta[10]
+        if row.availability=="upcoming" and catalog.raidOpensAt and time()>=catalog.raidOpensAt then row.availability="unverified" end
         if not (ns.IsFishingGear and (ns.IsFishingGear(row.id,row.name) or row.second and ns.IsFishingGear(row.second.id,row.secondName))) then combat[#combat+1]=row end
     end
     if pairMode and not why then return combat end
@@ -577,9 +601,10 @@ local function tooltipItem(frame,link)
 end
 local function refreshBrowser()
     if not browser then return end
-    local f=browser;local p=ns.itemResults;local pairMode=f.mode=="pairs"
+    local f=browser;local p=ns.itemResults;local pairMode=f.mode=="pairs";local lootMode=f.mode=="loot"
     local data=p;if pairMode then data=pairData() end
     f.title:SetText(pairMode and "Trinket combinations" or browserSlots[f.slot][1]..(f.upgrades:GetChecked() and " upgrades" or " catalog"))
+    if lootMode then f.title:SetText(browserSlots[f.slot][1].." loot availability") end
     local equipped=GetInventoryItemLink and GetInventoryItemLink("player",browserSlots[f.slot][2])
     local equippedName=equipped and equipped:match("|h%[([^%]]+)%]|h")
     f.subtitle:SetText(pairMode and (profileLabel().." target · two trinkets change together; all other gear stays fixed.") or equippedName and "Equipped: "..equippedName or "Compare one upgrade at a time against your reference setup.")
@@ -587,6 +612,11 @@ local function refreshBrowser()
     f.setup:SetText((data and data.baselineDps and string.format("Reference: %.1f DPS   ·   ",data.baselineDps) or "")..reference)
     local rows,why=browserRows(browserSlots[f.slot][3],pairMode,browserSlots[f.slot][2])
     if why then f.setup:SetText("Saved setup · update needed   ·   "..reference) end
+    if lootMode then
+        rows=ns.FutureLootRows(browserSlots[f.slot][3]);why=nil
+        f.subtitle:SetText("Available, upcoming and unverified loot; select a slot to browse.")
+        f.setup:SetText("Raid opening: Dec 9, 6 PM Eastern. Database presence is not proof of availability.")
+    end
     local query=f.search:GetText():lower();local selected=sourceGroups[f.source]
     local filtered={};local procEstimates=0
     for _,row in ipairs(rows) do
@@ -594,7 +624,9 @@ local function refreshBrowser()
             (pairMode or selected=="All sources" or row.group==selected) then
             local positive=row.dps and row.delta and row.delta>0 and not row.stale and not row.uncertain and not row.screening
             if positive and row.provisional and row.procEstimate then procEstimates=procEstimates+1 end
-            if pairMode or not f.upgrades:GetChecked() or positive and (not row.provisional or f.includeProc:GetChecked() and row.procEstimate) then filtered[#filtered+1]=row end
+            if lootMode then
+                if lootStates[f.lootFilter]=="all" or row.availability==lootStates[f.lootFilter] then filtered[#filtered+1]=row end
+            elseif pairMode or not f.upgrades:GetChecked() or positive and row.availability~="upcoming" and (not row.provisional or f.includeProc:GetChecked() and row.procEstimate) then filtered[#filtered+1]=row end
         end
     end
     table.sort(filtered,function(a,b)
@@ -620,7 +652,13 @@ local function refreshBrowser()
         for id,reason in pairs(data.poolErrors or {}) do message=message.." Excluded "..id..": "..reason;break end
         f.status:SetText(why or message)
     end
-    f.sourceButton:SetShown(not pairMode);f.upgrades:SetShown(not pairMode);f.upgradesLabel:SetShown(not pairMode)
+    if lootMode then
+        f.pageText:SetText(string.format("%d loot entries | Page %d of %d",#filtered,f.page,pages))
+        f.status:SetText("Availability is separate from simulation confidence. Unrevealed items have no invented stats or DPS.")
+    end
+    f.lootButton:SetShown(lootMode)
+    f.lootButton:SetText(lootFilters[f.lootFilter])
+    f.sourceButton:SetShown(not pairMode);f.upgrades:SetShown(not pairMode and not lootMode);f.upgradesLabel:SetShown(not pairMode and not lootMode)
     f.poolButton:SetShown(pairMode)
     f.targetButton:SetShown(pairMode)
     f.targetButton:SetText("Target: "..profileLabel())
@@ -629,10 +667,10 @@ local function refreshBrowser()
     if not pairMode then f.targetMenu:Hide() end
     if not pairMode then f.poolEditor:Hide() end
     if pairMode then f.sourceMenu:Hide() end
-    f.includeProc:SetShown(not pairMode and browserSlots[f.slot][3]==13);f.includeProcLabel:SetShown(not pairMode and browserSlots[f.slot][3]==13)
+    f.includeProc:SetShown(not lootMode and not pairMode and browserSlots[f.slot][3]==13);f.includeProcLabel:SetShown(not lootMode and not pairMode and browserSlots[f.slot][3]==13)
     f.empty:SetText(procEstimates>0 and f.upgrades:GetChecked() and not f.includeProc:GetChecked() and string.format("Simulated gains hidden: %d. Weapon proc rates are provisional.",procEstimates) or "No items match these filters.")
     f.empty:SetShown(#filtered==0);f.clearFilters:SetShown(#filtered==0)
-    f.gearTab:SetSelected(not pairMode);f.pairTab:SetSelected(pairMode)
+    f.gearTab:SetSelected(not pairMode and not lootMode);f.pairTab:SetSelected(pairMode);f.lootTab:SetSelected(lootMode)
     for i,b in ipairs(f.slots) do
         local slot=browserSlots[i];local link=GetInventoryItemLink and GetInventoryItemLink("player",slot[2])
         local name=link and link:match("|h%[([^%]]+)%]|h")
@@ -655,6 +693,7 @@ local function refreshBrowser()
             b.item:SetHeight(pairMode and 34 or 18)
             b.item:SetTextColor(color[1],color[2],color[3])
             b.model:SetText(row.stale and "Saved result · update needed" or not row.dps and "Not simulated" or row.provisional and (row.procEstimate and "Proc-rate estimate" or "Partial model") or row.uncertain and "Statistical tie" or row.screening and "Screening estimate" or "Simulated")
+            if lootMode then b.model:SetText((availabilityLabels[row.availability] or "Availability unverified")..(row.unrevealed and " - stats unrevealed" or "")) end
             b.model:SetShown(not pairMode)
             b.source:SetText(row.source or "Acquisition source unverified")
             b.dps:SetText(row.dps and string.format("%.1f",row.dps) or "—")
@@ -677,9 +716,11 @@ function ns.ShowGearBrowser(mode,slot,docked)
         local close=CreateFrame("Button",nil,f,"UIPanelCloseButton");close:SetPoint("TOPRIGHT",-5,-5)
         f.title=text(f,"Gear upgrades",22,-22,550,"GameFontNormalLarge")
         f.subtitle=text(f,"",22,-49,1110);f.setup=text(f,"",22,-70,1110)
-        f.slot=1;f.page=1;f.source=1;f.mode="gear"
+        f.slot=1;f.page=1;f.source=1;f.mode="gear";f.lootFilter=1
         f.gearTab=button(f,"Gear",22,-97,150,function()f.mode="gear";f.page=1;f.search:SetText("");refreshBrowser()end)
         f.pairTab=button(f,"Trinket pairs",179,-97,150,function()f.mode="pairs";f.page=1;f.search:SetText("");refreshBrowser()end)
+        f.lootTab=button(f,"Loot availability",336,-97,160,function()f.mode="loot";f.page=1;f.search:SetText("");refreshBrowser()end)
+        f.lootButton=button(body,"Upcoming",640,-139,230,function()f.lootFilter=f.lootFilter%#lootFilters+1;f.page=1;refreshBrowser()end)
         local sync=button(body,"Update sims",839,-22,150,function()ns.ReloadSimResults(true)end);sync:SetSelected(true)
         button(body,"Load results",996,-22,150,function()ns.ReloadSimResults(false)end)
         f.leftTitle=text(f,"Equipped gear — select a slot",22,-140,230,"GameFontNormal")
@@ -690,7 +731,7 @@ function ns.ShowGearBrowser(mode,slot,docked)
             b.icon=b:CreateTexture(nil,"ARTWORK");b.icon:SetPoint("LEFT");b.icon:SetSize(29,29)
             b.label=text(b,"",35,-2,193);b.label:SetHeight(30)
             b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
-            b:SetScript("OnClick",function()f.slot=index;f.mode="gear";f.page=1;refreshBrowser()end)
+            b:SetScript("OnClick",function()f.slot=index;if f.mode~="loot" then f.mode="gear" end;f.page=1;refreshBrowser()end)
             b:SetScript("OnEnter",function()if b.link then tooltipItem(b,b.link) end end)
             b:SetScript("OnLeave",function()if GameTooltip then GameTooltip:Hide()end end)
             f.slots[i]=b
@@ -751,6 +792,10 @@ function ns.ShowGearBrowser(mode,slot,docked)
             b:SetScript("OnEnter",function()
                 if not b.data then return end
                 tooltipItem(b,itemLink(b.data.first))
+                if GameTooltip and b.data.availabilityReason then
+                    GameTooltip:AddLine((availabilityLabels[b.data.availability] or "Availability unverified")..": "..b.data.availabilityReason,1,.82,.35,true)
+                    GameTooltip:Show()
+                end
                 if GameTooltip and b.data.detail then
                     local row=b.data.detail
                     GameTooltip:AddLine("Pair: "..row.firstName.." + "..row.secondName,1,.82,.35,true)
