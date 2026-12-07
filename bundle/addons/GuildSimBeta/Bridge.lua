@@ -42,6 +42,16 @@ local function apply(planning,explicit)
         return
     end
     if p.mode == "current" and UnitLevel("player") ~= 60 then say("This result requires level 60."); return end
+    if not ns.gearMaticIntegration then
+        GuildSimBetaDB=GuildSimBetaDB or {}
+        GuildSimBetaDB.weightView=p==ns.targetWeights and "target" or "equipped"
+        if planning and p.mode=="planning" then GuildSimBetaDB.planningEnabled=true end
+        if GuildSimBetaDB[UnitGUID("player")]~=p.runId then
+            say("Simulation results ready. Open /guildsim for gear and trinket comparisons.")
+        end
+        GuildSimBetaDB[UnitGUID("player")]=p.runId
+        return
+    end
     local si = GearMatic and GearMatic.ScaleImport
     if not si or not si.HandleSlash or not si.ParseScale then say("GearMatic import API unavailable."); return end
     local scale = si.ParseScale(p.pawn)
@@ -178,7 +188,7 @@ function ns.ShowFarm()
         local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge"); title:SetPoint("TOPLEFT", 24, -22)
         title:SetText("Ret60 Unsealed Wrath â€” farming targets")
         local desc = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); desc:SetPoint("TOPLEFT", 24, -50); desc:SetWidth(745); desc:SetJustifyH("LEFT")
-        desc:SetText("Horde pre-raid plan. Priority 1 = convenient early targets; 3 = longer or expensive goals.\nHover for item stats and GearMatic scoring. Ownership includes equipped items, bags and cached bank.")
+        desc:SetText("Horde pre-raid plan. Priority 1 = convenient early targets; 3 = longer or expensive goals.\nHover for item stats. Ownership includes equipped items, bags and cached bank.")
         f.rows = {}
         for i = 1, 16 do
             local b = CreateFrame("Button", nil, f); b:SetPoint("TOPLEFT", 24, -88 - (i - 1) * 33); b:SetSize(746, 32)
@@ -189,6 +199,7 @@ function ns.ShowFarm()
             f.rows[i] = b
         end
         local target = CreateFrame("Button", nil, f, "UIPanelButtonTemplate"); target:SetPoint("BOTTOMLEFT", 24, 26); target:SetSize(235, 25); target:SetText("Save target in GearMatic")
+        if not (GearMatic and GearMatic.Loadouts and GearMatic.Loadouts.Store) then target:Hide() end
         target:SetScript("OnClick", ns.ImportTarget)
         local refresh = CreateFrame("Button", nil, f, "UIPanelButtonTemplate"); refresh:SetPoint("LEFT", target, "RIGHT", 12, 0); refresh:SetSize(120, 25); refresh:SetText("Refresh")
         refresh:SetScript("OnClick", function() ns.ShowFarm() end)

@@ -4,11 +4,11 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.26**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.27**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 ## Install once
 
-1. Ret users: install [GearMatic](https://www.curseforge.com/wow/addons/gearmatic) first. GuildSim preserves it.
+1. GuildSim works on its own. GearMatic is optional for importing linear stat weights.
 2. Run **GuildSim-Setup.exe**. No Python, compiler, admin account or GitHub account is required.
 3. Close WoW once. The helper detects a standard Forever installation; otherwise select `_forever_` once.
 4. Enable **GuildSim Beta** and **WowSimsExporter**, then use `/guildsim`  >  **Update sims**  >  `/reload`.
@@ -36,7 +36,7 @@ Choose the Ret character and **Move personal setup** in the helper. Select the o
 
 ## Beta limits
 
-In-game guild acceptance testing is required. Native item-effect coverage is incomplete; partial-model and statistical-error labels remain visible. GearMatic is a separate Ret prerequisite and is not bundled or modified. The Windows installer is not Authenticode signed; update metadata uses a separate Ed25519 release signature.
+In-game guild acceptance testing is required. Native item-effect coverage is incomplete; partial-model and statistical-error labels remain visible. GearMatic is optional and is not bundled or modified. The Windows installer is not Authenticode signed; update metadata uses a separate Ed25519 release signature.
 
 ## Source and credits
 
@@ -45,7 +45,7 @@ The release archive includes GuildSim source and dependency notices. Native engi
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
 
-GuildSim beta 26 includes WoWSims Forever v1.0.32. Ret mechanics, item records, rotations, shared effects and protocols are unchanged from v1.0.31. Upstream changes affect the website talent picker and generated SIML names. The helper preserves personal settings and refreshes focused comparisons after signed automatic updates. Use /reload in game.
+GuildSim beta 27 works without GearMatic. Standalone results show Up to date when simulations match your capture. Import-only controls appear when the optional integration is available. Stale-result and item-coverage checks remain active. WoWSims v1.0.32 and the Ret model are unchanged.
 
 The repository also checks upstream daily and when its engine pin changes. A newer release opens or updates one maintenance issue; updating the bundled pin closes it. Engine changes are rebuilt and tested before they enter the signed GuildSim update channel. Guildmates do not need a compiler or a separate engine download.
 

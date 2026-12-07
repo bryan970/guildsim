@@ -26,7 +26,7 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.26'
+VERSION = '0.2.0-beta.27'
 ENGINE_VERSION = 'v1.0.32'
 ENGINE_COMMIT = '1df385390416ebf0b2ba40198831c7549ac9e09b'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
@@ -372,7 +372,7 @@ class App:
         ttk.Button(line,text='Import personal setup',command=self.migrate).pack(side='left',padx=8)
         ttk.Button(line,text='Guild review',command=self.open_guild_review).pack(side='left')
         ttk.Button(self.settings_frame,text='Quit helper',command=self.quit).pack(anchor='w',pady=(9,0))
-        ttk.Label(self.settings_frame,text='GearMatic must already be installed. Saved loadouts are preserved.',style='CardMuted.TLabel',wraplength=600).pack(anchor='w',pady=(8,0))
+        ttk.Label(self.settings_frame,text='GuildSim works on its own. GearMatic integration is optional when installed.',style='CardMuted.TLabel',wraplength=600).pack(anchor='w',pady=(8,0))
         self.window.protocol('WM_DELETE_WINDOW',self.close)
         try:verify_bundle();self.refresh()
         except Exception as exc:self.status.set(display_text(str(exc)))

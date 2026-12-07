@@ -3,11 +3,22 @@ if select(2,UnitClass("player"))~="PALADIN" then return end
 local _, ns = ...
 local gm = GearMatic
 local s2 = gm and gm.Scoring2
+function ns.SelectedWeightPayload()
+    return GuildSimBetaDB and GuildSimBetaDB.weightView=="target" and ns.targetWeights or ns.payload
+end
 if not s2 or not gm.Compat or not (gm.Compat.IsForever or gm.Compat.Flavor == "forever") then
-    ns.VerifyWeights = function() return false, "GearMatic compatibility API unavailable; scoring adapters were not installed." end
-    ns.Audit = function() print("Ret Sim audit: CHECK: GearMatic compatibility API unavailable.") end
+    ns.gearMaticIntegration = false
+    ns.VerifyWeights = function(explicit)
+        if ns.CheckPayload then return ns.CheckPayload(explicit or ns.SelectedWeightPayload()) end
+        return false, "No validated simulation results loaded."
+    end
+    ns.Audit = function()
+        local ok,why=ns.VerifyWeights()
+        print("Ret Sim: "..(ok and "Simulation results match your capture." or (why or "Update sims to refresh results.")))
+    end
     return
 end
+ns.gearMaticIntegration = true
 ns.policyIssues = {}
 local function imported(scale)
     return scale and scale.weights and next(scale.weights)

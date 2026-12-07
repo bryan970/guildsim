@@ -40,9 +40,9 @@ function ns.ProgressState()
     if ns.WeaponData then context, result = ns.WeaponData("equipped") end
     if weightsReady and context and covered(context, result) and (not ns.ItemsCovered or ns.ItemsCovered()) then
         local verified,why=true,nil
-        if ns.VerifyWeights then verified,why=ns.VerifyWeights(ns.payload) end
+        if ns.gearMaticIntegration and ns.VerifyWeights then verified,why=ns.VerifyWeights(ns.payload) end
         if not verified then return 2,"Results loaded — apply weights",why or "Click Apply loaded weights.","apply" end
-        return 3, "Up to date", "Ret weights, weapons, armor and jewelry results match your capture. Scoring was checked automatically.", "capture"
+        return 3, "Up to date", "Ret simulations, weapons, armor and jewelry results match your capture. Open Gear browser to compare upgrades.", "capture"
     end
     local requests=GuildSimBetaDB and GuildSimBetaDB.progressRequests
     if requests and requests[UnitGUID("player")] then
@@ -132,9 +132,7 @@ function ns.ShowProgress()
         end)
         local actions={
             {"Capture newer gear",function()ns.ReloadSimResults(true)end},
-            {"Use equipped weights",function()SlashCmdList.GUILDSIMRETBRIDGE("equipped");ns.ShowProgress()end},
-            {"Use farming weights",function()SlashCmdList.GUILDSIMRETBRIDGE("targetweights");ns.ShowProgress()end},
-            {"Check scoring",function()if ns.Audit then ns.Audit()end end},
+            {"Check results",function()if ns.Audit then ns.Audit()end end},
             {"Measure FPS / addons",function()ns.Performance()end},
             {"Refresh status",ns.ShowProgress},
             {"Weapon results",function()ns.ShowResults()end},
@@ -144,13 +142,17 @@ function ns.ShowProgress()
                 if ns.QueueItems(ns.lastInspectedItem)>0 then ns.ReloadSimResults(true) end
             end},
         }
+        if ns.gearMaticIntegration then
+            actions[#actions+1]={"Use equipped weights",function()SlashCmdList.GUILDSIMRETBRIDGE("equipped");ns.ShowProgress()end}
+            actions[#actions+1]={"Use farming weights",function()SlashCmdList.GUILDSIMRETBRIDGE("targetweights");ns.ShowProgress()end}
+        end
         for i,action in ipairs(actions) do
             local button=CreateFrame("Button",nil,window,"UIPanelButtonTemplate")
             button:SetPoint("TOPLEFT",22+((i-1)%3)*179,-247-math.floor((i-1)/3)*35);button:SetSize(168,27);button:SetText(action[1]);button:SetScript("OnClick",action[2]);button:Hide()
             window.extra[#window.extra+1]=button
         end
         local note=window:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");note:SetPoint("BOTTOMLEFT",22,22);note:SetWidth(526);note:SetJustifyH("LEFT")
-        note:SetText("Two clicks: Update sims, then Load results when the desktop helper is ready. Reloads wait for your click outside combat. Profiles and scoring checks are automatic.")
+        note:SetText("Update sims, then Load results when the desktop helper is ready. Reloads wait for your click outside combat. Gear comparisons use your full simulation results.")
         if UISpecialFrames then table.insert(UISpecialFrames,"GuildSimBetaProgressFrame") end
     end
     local step,title,detail,action=ns.ProgressState()
