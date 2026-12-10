@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": 280925,
+      "url": "https://www.wowhead.com/forever/item=280925"
+    },
+    {
+      "id": 280926,
+      "url": "https://www.wowhead.com/forever/item=280926"
+    },
+    {
+      "id": 280927,
+      "url": "https://www.wowhead.com/forever/item=280927"
+    },
+    {
+      "id": 280929,
+      "url": "https://www.wowhead.com/forever/item=280929"
+    }
+  ],
+  "method": "Exact current tooltips; 1% hit = 10 rating; 1% crit = 14 rating from pinned game stat conversions. Drop bosses unverified; no source invented. Official records take precedence when upstream adds an ID."
+}

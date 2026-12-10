@@ -1,0 +1,128 @@
+{
+  "items": [
+    {
+      "id": 280925,
+      "name": "Justice Gauntlets",
+      "icon": "inv_glove_plate_raidpaladinhyjalc60_d_01",
+      "type": 7,
+      "armorType": 4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "classAllowlist": [
+        2
+      ],
+      "setName": "Justice Battlegear",
+      "setId": 2106,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 47,
+          "stats": {
+            "0": 13,
+            "2": 16,
+            "3": 12,
+            "4": 14,
+            "5": 14,
+            "27": 461,
+            "35": 7,
+            "17": 10
+          },
+          "ilvl": 65
+        }
+      }
+    },
+    {
+      "id": 280926,
+      "name": "Justice Greaves",
+      "icon": "inv_boot_plate_raidpaladinhyjalc60_d_01",
+      "type": 10,
+      "armorType": 4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "classAllowlist": [
+        2
+      ],
+      "setName": "Justice Battlegear",
+      "setId": 2106,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 47,
+          "stats": {
+            "0": 16,
+            "2": 11,
+            "3": 10,
+            "4": 13,
+            "5": 13,
+            "27": 507,
+            "35": 7,
+            "18": 14
+          },
+          "ilvl": 65
+        }
+      }
+    },
+    {
+      "id": 280927,
+      "name": "Justice Leggings",
+      "icon": "inv_pant_plate_raidpaladinhyjalc60_d_01",
+      "type": 9,
+      "armorType": 4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "classAllowlist": [
+        2
+      ],
+      "setName": "Justice Battlegear",
+      "setId": 2106,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 47,
+          "stats": {
+            "0": 19,
+            "2": 20,
+            "3": 19,
+            "4": 9,
+            "5": 9,
+            "27": 646,
+            "35": 10,
+            "18": 14
+          },
+          "ilvl": 65
+        }
+      }
+    },
+    {
+      "id": 280929,
+      "name": "Justice Spaulders",
+      "icon": "inv_shoulder_plate_raidpaladinhyjalc60_d_01",
+      "type": 3,
+      "armorType": 4,
+      "reqLvl": 60,
+      "phase": 1,
+      "quality": 4,
+      "classAllowlist": [
+        2
+      ],
+      "setName": "Justice Battlegear",
+      "setId": 2106,
+      "scalingOptions": {
+        "0": {
+          "randPropPoints": 47,
+          "stats": {
+            "0": 16,
+            "2": 12,
+            "3": 12,
+            "4": 11,
+            "5": 11,
+            "27": 553,
+            "35": 7,
+            "17": 10
+          },
+          "ilvl": 65
+        }
+      }
+    }
+  ]
+}

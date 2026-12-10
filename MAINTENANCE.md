@@ -16,3 +16,5 @@ When an update exists:
 8. Verify the active version, startup handshake, engine provenance, focused result freshness and preserved personal choices. Record the model/helper diff and validation in this chat's outputs. The player still types /reload; never automate game input. No computer reboot is required.
 
 The hourly Codex automation runs locally while the computer and Codex are available. The helper starts with Windows and performs hourly package checks independently. A newer upstream release may briefly precede its tested package. An unsuccessful build must not activate.
+
+For the user-requested December 10 proc patch build, ENGINE_COMMIT is the actual merged source, while ENGINE_RELEASE_COMMIT is the unchanged stable v1.0.37 tag. When upgrading to a new stable release, update both pins (or remove the separate release pin if no patch remains), and retain the verified Justice overlay only for IDs still missing upstream. Regenerate both public database formats through engine/overlaydb before prepare_bundle.py.

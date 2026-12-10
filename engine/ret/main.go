@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	_ "guildsim/beta/overlays"
 	"os"
 	"path/filepath"
 	"runtime"

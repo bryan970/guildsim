@@ -1,6 +1,8 @@
 {
-  "upstream_commit": "8816da9d8da9ecdbbc35cb71cb567166486f68a8",
+  "upstream_commit": "362ce26ac4fd1389f65feac5bfdb630131fbfbd9",
   "release_tag": "v1.0.37",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.37",
-  "guildRelease": "0.2.0-beta.32"
+  "guildRelease": "0.2.0-beta.33",
+  "base_release_commit": "8816da9d8da9ecdbbc35cb71cb567166486f68a8",
+  "patchDescription": "User-requested merged Dec 10 proc fixes and four verified Justice item records"
 }

@@ -25,7 +25,8 @@ def run():
     sys.path.insert(0,str(HERE/'pipeline'))
     spec=importlib.util.spec_from_file_location('coverage_source',HERE/'pipeline/effect_coverage.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     missing=module.gaps(ENGINE)
-    data=json.loads((ENGINE/'assets/database/db.json').read_text(encoding='utf-8'))
+    public_database=DEST/'ret-engine/vendor/forever-master/assets/database'
+    data=json.loads((public_database/'db.json').read_text(encoding='utf-8'))
     npcs={i['id']:i['name'] for i in data.get('npcs',[])};zones={i['id']:i['name'] for i in data.get('zones',[])}
     professions={1:'Alchemy',2:'Blacksmithing',3:'Enchanting',4:'Engineering',8:'Leatherworking',11:'Tailoring'}
     items={}
@@ -53,7 +54,7 @@ def run():
     from weapon_sims import lua_value
     combined={}
     for name in ('db.json','leftover_db.json'):
-        combined.update({i['id']:i for i in json.loads((ENGINE/'assets/database'/name).read_text(encoding='utf-8'))['items']})
+        combined.update({i['id']:i for i in json.loads((public_database/name).read_text(encoding='utf-8'))['items']})
     catalog=browser_data.loot_catalog(combined,DEST/'ret-engine')
     engine_lua=DEST/'addons/GuildSimBeta/Engine.lua'
     with engine_lua.open('a',encoding='utf-8') as stream:

@@ -15,7 +15,7 @@ def check():
     if ref['type']!='commit'or not re.fullmatch('[0-9a-f]{40}',ref['sha']):raise ValueError('Upstream tag did not resolve to a commit')
     needed=tuple(map(int,tag[1:].split('.')))>tuple(map(int,h.ENGINE_VERSION[1:].split('.')))
     result={'guildSim':h.VERSION,'installedEngine':h.ENGINE_VERSION,'installedCommit':h.ENGINE_COMMIT,'latestEngine':tag,'latestCommit':ref['sha'],'updateNeeded':needed,'releaseUrl':release['html_url'],'releaseNotes':release.get('body','')}
-    if tag==h.ENGINE_VERSION and ref['sha']!=h.ENGINE_COMMIT:raise ValueError('Pinned upstream tag changed commit; investigate before replacing it')
+    if tag==h.ENGINE_VERSION and ref['sha']!=getattr(h,'ENGINE_RELEASE_COMMIT',h.ENGINE_COMMIT):raise ValueError('Pinned upstream tag changed commit; investigate before replacing it')
     published=public_json('https://api.github.com/repos/bryan970/guildsim/releases/latest')
     result['publishedGuildSim']=published['tag_name']
     result['packagePending']=published['tag_name']!='v'+h.VERSION
