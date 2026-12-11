@@ -1,9 +1,9 @@
 {
   "upstream_commit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d",
-  "release_tag": "v1.0.39",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.39",
-  "guildRelease": "0.2.0-beta.39",
-  "base_release_commit": "524da61e376d669762c0adaf0187fecbf178ca31",
-  "patchDescription": "Stable v1.0.39 at 524da61 plus merged Hunter presets #1532 and release scheduling #1534. No new Ret mechanics or item database changes beyond beta38.",
+  "release_tag": "v1.0.40",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.40",
+  "guildRelease": "0.2.0-beta.40",
+  "base_release_commit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d",
+  "patchDescription": "Stable v1.0.40 at the same exact official source already included in beta39. No new Ret mechanics or database changes.",
   "merged_commit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d"
 }
