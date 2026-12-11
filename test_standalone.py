@@ -4,6 +4,20 @@ from qa_lua import fixture
 
 
 class StandaloneTests(unittest.TestCase):
+    def test_encounter_conditions_preserve_explicit_values_and_reject_invalid_types(self):
+        import sys,copy
+        sys.path.insert(0,str(Path(__file__).parent/'pipeline'))
+        import fight_profiles
+        root=Path(__file__).parent/'bundle/ret-engine'
+        conditions={'zoneId':17185,'timeOfDay':12,'season':16,'inWater':False,'areaTypes':[8]}
+        profile={'key':'hyjal-night','target':{},'encounter':conditions}
+        request={'encounter':{'targets':[{'level':63}],'duration':180,'inWater':True}}
+        fight_profiles.apply(request,profile,root)
+        self.assertEqual(request['encounter'],dict(conditions,targets=[{'level':63}],duration=180))
+        for field,value in [('zoneId',True),('zoneId',-1),('timeOfDay',14),('season',11),('inWater',1),('areaTypes',[True]),('duration',300)]:
+            bad=copy.deepcopy(profile);bad['encounter']={field:value}
+            with self.subTest(field=field,value=value),self.assertRaises(ValueError):fight_profiles.validate(bad,root)
+
     def setUp(self):
         self.lua, self.ns = fixture()
         self.root = Path(__file__).parent / 'bundle/addons/GuildSimBeta'

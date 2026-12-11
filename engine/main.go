@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"guildsim/beta/conditions"
 	_ "guildsim/beta/overlays"
 
 	"os"
@@ -243,6 +244,13 @@ func main() {
 			}
 		}
 	}
+	var conditionScenario struct {
+		Encounter    json.RawMessage `json:"encounter"`
+		FightProfile json.RawMessage `json:"_fight_profile"`
+	}
+	if len(in.Scenario) > 0 {
+		must(json.Unmarshal(in.Scenario, &conditionScenario))
+	}
 	settings.Encounter.Duration = in.Duration
 	settings.Encounter.DurationVariation = 0
 	settings.Encounter.Targets = settings.Encounter.Targets[:1]
@@ -250,6 +258,7 @@ func main() {
 	target.MobType = proto.MobType(in.MobType)
 	target.CreatureFamily = proto.CreatureFamily(in.CreatureFamily)
 	target.ParryHaste = false
+	must(conditions.Apply(settings.Encounter, conditionScenario.Encounter, conditionScenario.FightProfile))
 
 	raid := core.SinglePlayerRaidProto(p, settings.PartyBuffs, settings.RaidBuffs, settings.Debuffs)
 

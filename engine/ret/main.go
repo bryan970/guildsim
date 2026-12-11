@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"guildsim/beta/conditions"
 	_ "guildsim/beta/overlays"
 	"os"
 	"path/filepath"
@@ -37,6 +38,8 @@ type Export struct {
 	} `json:"professions"`
 }
 type Scenario struct {
+	Encounter       json.RawMessage `json:"encounter"`
+	FightProfile    json.RawMessage `json:"_fight_profile"`
 	Name            string          `json:"name"`
 	Duration        float64         `json:"duration"`
 	TargetLevel     int32           `json:"target_level"`
@@ -225,6 +228,7 @@ func main() {
 	if equip.MainHand().ID == 0 || equip.MainHand().HandType != proto.HandType_HandTypeTwoHand {
 		panic("expected a two-handed main-hand weapon")
 	}
+	must(conditions.Apply(s.Encounter, sc.Encounter, sc.FightProfile))
 	s.Encounter.Duration = sc.Duration
 	s.Encounter.DurationVariation = 0
 	s.Encounter.Targets = s.Encounter.Targets[:1]

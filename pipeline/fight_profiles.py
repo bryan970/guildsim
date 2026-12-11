@@ -42,8 +42,13 @@ def validate(profile,root=BASE):
         if not enum or not isinstance(value,int) or isinstance(value,bool) or value not in known[enum].values():
             raise ValueError('Unsupported fight target override: '+field)
     for field,value in profile.get('encounter',{}).items():
-        if field!='areaTypes' or not isinstance(value,list) or any(not isinstance(v,int) or isinstance(v,bool) or v not in known['AreaType'].values() for v in value):
-            raise ValueError('Unsupported fight encounter override: '+field)
+        integer=isinstance(value,int) and not isinstance(value,bool)
+        valid=(field=='areaTypes' and isinstance(value,list) and all(isinstance(v,int) and not isinstance(v,bool) and v in known['AreaType'].values() for v in value))
+        valid=valid or (field=='zoneId' and integer and 0<=value<=2147483647)
+        valid=valid or (field=='timeOfDay' and integer and value in (0,11,12))
+        valid=valid or (field=='season' and integer and value in (0,14,15,16,17))
+        valid=valid or (field=='inWater' and isinstance(value,bool))
+        if not valid:raise ValueError('Unsupported fight encounter override: '+field)
     return copy.deepcopy(profile)
 
 

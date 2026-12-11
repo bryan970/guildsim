@@ -19,4 +19,6 @@ The hourly Codex automation runs locally while the computer and Codex are availa
 
 ENGINE_COMMIT identifies the actual source and ENGINE_MERGED_COMMIT the incorporated official master commit. ENGINE_RELEASE_COMMIT identifies the stable tag beneath those merged changes. Update each pin deliberately. A merged change requires inspection and a tested signed package even when the stable tag is unchanged. Open proposals never activate automatically.
 
-Beta35 incorporates official merged source 9774cb96397cddfccfc6b421bbf4c022c0110050, including database #1525 and Heroism #1527. The records originally verified from proposal #1522 are now official upstream records. Keep all of them on future updates. The overlay file is empty; regenerate both public formats through engine/overlaydb when applying a future overlay.
+Beta36 incorporates official merged source 1d4cfda507c6490d556ca3ab71c25913f69166a2, including database #1525 and Heroism #1527. The records originally verified from proposal #1522 are now official upstream records. Keep all of them on future updates. The overlay file is empty; regenerate both public formats through engine/overlaydb when applying a future overlay.
+
+Beta36: Official merged encounter conditions #1505: time, season, water, zone-specific Natural flasks and conditional item/set bonuses. Hunter #1530 included upstream, with Ret-only entrypoints. Protocol bindings must be regenerated. Unspecified encounter conditions remain unset, including zone; personal scenarios are preserved.
