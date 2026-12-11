@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "a47d05ecf73e844ff512b10ae48fb3c941a35349",
+  "upstream_commit": "524da61e376d669762c0adaf0187fecbf178ca31",
   "release_tag": "v1.0.38",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.38",
   "guildRelease": "0.2.0-beta.35",
   "base_release_commit": "694f13b3920baf8084ceea7947a86520f9c90bbe",
-  "patchDescription": "Official merged #1521 parses critical healing amount in the shared spell parser and uses it for Paladin Holy Power. Healing-only behavior. Ret-only entrypoints and all previous gear/models retained.",
-  "merged_commit": "a47d05ecf73e844ff512b10ae48fb3c941a35349"
+  "patchDescription": "Official merged #1533 fixes enchant recipe/source references and excludes unavailable ZG/Zandalar and SoD consumables. Ret-only entrypoints, verified gear and prior proc models retained.",
+  "merged_commit": "524da61e376d669762c0adaf0187fecbf178ca31"
 }
