@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "1d4cfda507c6490d556ca3ab71c25913f69166a2",
+  "upstream_commit": "a47d05ecf73e844ff512b10ae48fb3c941a35349",
   "release_tag": "v1.0.38",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.38",
   "guildRelease": "0.2.0-beta.35",
   "base_release_commit": "694f13b3920baf8084ceea7947a86520f9c90bbe",
-  "patchDescription": "Official merged encounter conditions #1505: time, season, water, zone-specific Natural flasks and conditional item/set bonuses. Hunter #1530 included upstream, with Ret-only entrypoints.",
-  "merged_commit": "1d4cfda507c6490d556ca3ab71c25913f69166a2"
+  "patchDescription": "Official merged #1521 parses critical healing amount in the shared spell parser and uses it for Paladin Holy Power. Healing-only behavior. Ret-only entrypoints and all previous gear/models retained.",
+  "merged_commit": "a47d05ecf73e844ff512b10ae48fb3c941a35349"
 }

@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `1d4cfda507c6490d556ca3ab71c25913f69166a2` (v1.0.38 plus official merged December 11 changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `a47d05ecf73e844ff512b10ae48fb3c941a35349` (v1.0.38 plus official merged December 11 changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,6 +43,6 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 1d4cfda507c6490d556ca3ab71c25913f69166a2. ENGINE_RELEASE_COMMIT remains the stable v1.0.38 tag, 694f13b3920baf8084ceea7947a86520f9c90bbe. Beta36 includes the merged December 11 item database and Heroism trigger fix. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are a47d05ecf73e844ff512b10ae48fb3c941a35349. ENGINE_RELEASE_COMMIT remains the stable v1.0.38 tag, 694f13b3920baf8084ceea7947a86520f9c90bbe. Beta37 includes the merged December 11 item database and Heroism trigger fix. No open proposal is included.
 
-Beta36: Official merged encounter conditions #1505: time, season, water, zone-specific Natural flasks and conditional item/set bonuses. Hunter #1530 included upstream, with Ret-only entrypoints. Protocol bindings must be regenerated. Unspecified encounter conditions remain unset, including zone; personal scenarios are preserved.
+Beta37 includes official merged #1521: the shared critical-healing parser and Paladin Holy Power use the same school-filtered healing modifier. No item database or proc-rate changes. Protocol files are identical to beta36, so generated bindings are retained. All prior encounter conditions, verified gear and personal settings remain supported.
