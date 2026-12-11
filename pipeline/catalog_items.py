@@ -158,7 +158,7 @@ def refresh(config,force=False,publish=True):
     state=BASE/'output/items.json'
     if state.exists() and not force:
         old=json.loads(state.read_text(encoding='utf-8'))
-        if old.get('catalogMode') and old.get('runId')==signature and old.get('complete') and (not publish or old.get('published')):
+        if old.get('catalogMode') and old.get('runId')==signature and old.get('complete') and old.get('engineCommit')==json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit'] and (not publish or old.get('published')):
             old.update(refresh_scope.reference_metadata(config))
             if old['sourceExport']!=record['data']:old['sourceExport']=record['data'];run.atomic(state,json.dumps(old))
             run.atomic(state,json.dumps(old))

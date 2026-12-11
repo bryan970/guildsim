@@ -114,6 +114,7 @@ def refresh_queued(config, force=False, publish=True):
     if state_path.exists() and not force:
         previous = json.loads(state_path.read_text(encoding='utf-8'))
         if (previous.get('runId') == fingerprint and previous.get('queueFingerprint') == queue_fingerprint
+                and previous.get('engineCommit') == json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit']
                 and previous.get('sourceExport') == record['data'] and (not publish or previous.get('published'))):
             text = 'local _, ns = ...\nns.itemResults = ' + lua_value(previous) + '\n'
             if publish:

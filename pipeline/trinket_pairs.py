@@ -139,7 +139,7 @@ def refresh_profile(config,publish=True):
     path=result_path(config)
     if path.exists():
         previous=json.loads(path.read_text(encoding='utf-8'))
-        if previous.get('runId')==signature and previous.get('complete'):
+        if previous.get('runId')==signature and previous.get('complete') and previous.get('engineCommit')==json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit']:
             previous['sourceExport']=record['data']
             previous.update(profileKey=profile['key'],targetLabel=profile['label'],fightProfile=profile,baseCombatModel=base_model)
             record_library(config,previous,profile,character,scenario)

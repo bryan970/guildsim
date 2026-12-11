@@ -102,7 +102,7 @@ def refresh(config,force=False,publish=True):
     state=BASE/'output/weapons.json'
     if state.exists() and not force:
         old=json.loads(state.read_text(encoding='utf-8'))
-        if old.get('runId')==fingerprint and (not publish or old.get('published',True)):
+        if old.get('runId')==fingerprint and old.get('engineCommit')==json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit'] and (not publish or old.get('published',True)):
             old.update(refresh_scope.reference_metadata(config))
             run.atomic(state,json.dumps(old))
             if old.get('sourceExport')!=record['data']:

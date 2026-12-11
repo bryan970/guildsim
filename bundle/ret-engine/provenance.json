@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "524da61e376d669762c0adaf0187fecbf178ca31",
-  "release_tag": "v1.0.38",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.38",
-  "guildRelease": "0.2.0-beta.35",
-  "base_release_commit": "694f13b3920baf8084ceea7947a86520f9c90bbe",
-  "patchDescription": "Official merged #1533 fixes enchant recipe/source references and excludes unavailable ZG/Zandalar and SoD consumables. Ret-only entrypoints, verified gear and prior proc models retained.",
-  "merged_commit": "524da61e376d669762c0adaf0187fecbf178ca31"
+  "upstream_commit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d",
+  "release_tag": "v1.0.39",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.39",
+  "guildRelease": "0.2.0-beta.39",
+  "base_release_commit": "524da61e376d669762c0adaf0187fecbf178ca31",
+  "patchDescription": "Stable v1.0.39 at 524da61 plus merged Hunter presets #1532 and release scheduling #1534. No new Ret mechanics or item database changes beyond beta38.",
+  "merged_commit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d"
 }

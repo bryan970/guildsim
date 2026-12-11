@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `524da61e376d669762c0adaf0187fecbf178ca31` (v1.0.38 plus official merged December 11 changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `82bf6533e16221e6f21d48943bfb9ce0f76f938d` (v1.0.39 plus official merged December 11 changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,8 +43,6 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 524da61e376d669762c0adaf0187fecbf178ca31. ENGINE_RELEASE_COMMIT remains the stable v1.0.38 tag, 694f13b3920baf8084ceea7947a86520f9c90bbe. Beta38 includes the merged December 11 item database and Heroism trigger fix. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 82bf6533e16221e6f21d48943bfb9ce0f76f938d. ENGINE_RELEASE_COMMIT remains the stable v1.0.39 tag, 524da61e376d669762c0adaf0187fecbf178ca31. Beta39 includes the merged December 11 item database and Heroism trigger fix. No open proposal is included.
 
-Beta38 includes official merged #1521: the shared critical-healing parser and Paladin Holy Power use the same school-filtered healing modifier. No item database or proc-rate changes. Protocol files are identical to beta36, so generated bindings are retained. All prior encounter conditions, verified gear and personal settings remain supported.
-
-Beta38 includes official merged #1533: enchant source references skip inaccessible scroll items, and unavailable ZG/Zandalar consumables and the SoD Ez-Thro Radiation Bomb leave the simulator. No gear item IDs or proc rates change. Protocols are byte-identical to beta37, so generated bindings are retained. Preserve the personal scenario and all prior verified gear.
+Beta39 syncs stable v1.0.39 (524da61e376d669762c0adaf0187fecbf178ca31) plus official merged source 82bf6533e16221e6f21d48943bfb9ce0f76f938d. The stable release contains the Ret models already shipped in beta38. New merged commits change Hunter presets and upstream release scheduling only. No new Ret mechanics, gear records, proc rates or protocols. Existing generated bindings and all personal settings are preserved.
