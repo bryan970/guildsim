@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "ae664d38332490feef0559be07502ca722ab9455",
-  "release_tag": "v1.0.37",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.37",
-  "guildRelease": "0.2.0-beta.34",
-  "base_release_commit": "8816da9d8da9ecdbbc35cb71cb567166486f68a8",
-  "patchDescription": "Merged tier and proc updates through 694f13b3920baf8084ceea7947a86520f9c90bbe; verified item database PR1522 ae664d38332490feef0559be07502ca722ab9455",
-  "merged_commit": "694f13b3920baf8084ceea7947a86520f9c90bbe"
+  "upstream_commit": "9774cb96397cddfccfc6b421bbf4c022c0110050",
+  "release_tag": "v1.0.38",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.38",
+  "guildRelease": "0.2.0-beta.35",
+  "base_release_commit": "694f13b3920baf8084ceea7947a86520f9c90bbe",
+  "patchDescription": "Official merged database #1525, Heroism damage-dealt trigger #1527 and other merged changes; all former PR1522 records retained upstream",
+  "merged_commit": "9774cb96397cddfccfc6b421bbf4c022c0110050"
 }

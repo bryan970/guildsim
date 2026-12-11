@@ -1,6 +1,5 @@
 {
-  "checked": "2026-12-10",
-  "status": "All former Justice records superseded by official upstream records; no active overlays",
-  "databaseSource": "https://github.com/wowsims/forever/pull/1522",
-  "sourceCommit": "ae664d38332490feef0559be07502ca722ab9455"
+  "checked": "2026-12-11",
+  "status": "All verified additions are in official upstream #1525; no active overlays",
+  "sourceCommit": "9774cb96397cddfccfc6b421bbf4c022c0110050"
 }
