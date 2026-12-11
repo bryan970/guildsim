@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `362ce26ac4fd1389f65feac5bfdb630131fbfbd9` (v1.0.37 plus the user-requested merged December 10 proc fixes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `ae664d38332490feef0559be07502ca722ab9455` (v1.0.37 plus merged December 10 models and user-requested verified database proposal #1522). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -44,3 +44,5 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 GuildSim overlays: `engine/overlays/justice.json` contains four exact, verified public Justice tooltips. All three native entry points import this package. Before `prepare_bundle.py`, run from engine: `go run ./overlaydb --root ../bundle/ret-engine/vendor/forever-master/assets/database`. This merges the same missing records into both public JSON and protobuf binary. Existing upstream records take precedence. The source of each record is in `engine/overlays/provenance.json`.
 
 `ENGINE_COMMIT` identifies the actual upstream source. `ENGINE_RELEASE_COMMIT` identifies the stable tag beneath the requested patches; update or remove that separate pin when changing the stable release.
+
+Beta34 tracks merged upstream changes against 694f13b3920baf8084ceea7947a86520f9c90bbe. The actual source also includes verified item additions in proposal #1522. The empty overlay file is retained for future missing records; Justice now comes from upstream.

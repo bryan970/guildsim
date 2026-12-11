@@ -22,9 +22,18 @@ def check():
     active=h.read_json(h.STATE/'active.json',{}).get('version')
     result['activeGuildSim']=active
     result['localActivationPending']=active is not None and active!=published['tag_name'].lstrip('v')
+    merged_base=getattr(h,'ENGINE_MERGED_COMMIT',h.ENGINE_COMMIT)
+    merged=public_json('https://api.github.com/repos/wowsims/forever/compare/'+merged_base+'...master?per_page=1')
+    if merged.get('status') not in ('identical','ahead','behind'):raise ValueError('Merged upstream history diverged; investigate before replacing it')
+    result.update(mergedUpdateNeeded=merged.get('status')=='ahead',mergedAhead=merged.get('ahead_by',0),mergedBase=merged_base,
+        mergedUrl='https://github.com/wowsims/forever/compare/'+merged_base+'...master')
+    result['updateNeeded']=needed or result['mergedUpdateNeeded']
     if needed:
         compare=public_json('https://api.github.com/repos/wowsims/forever/compare/'+h.ENGINE_VERSION+'...'+tag)
         result['changedFiles']=[row['filename']for row in compare['files']]
+        result['protocolChanged']=any(name.startswith('proto/')for name in result['changedFiles'])
+    elif result['mergedUpdateNeeded']:
+        result['changedFiles']=[row['filename']for row in merged.get('files',[])]
         result['protocolChanged']=any(name.startswith('proto/')for name in result['changedFiles'])
     return result
 

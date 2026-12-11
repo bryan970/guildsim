@@ -20,6 +20,7 @@ import helper as h
 MAX_DOWNLOAD=256*1024*1024
 MAX_EXPANDED=512*1024*1024
 UPSTREAM_URL='https://api.github.com/repos/wowsims/forever/releases/latest'
+UPSTREAM_COMPARE='https://api.github.com/repos/wowsims/forever/compare/'
 RESERVED={'con','prn','aux','nul'}|{'com'+str(i) for i in range(1,10)}|{'lpt'+str(i) for i in range(1,10)}
 VERSION=re.compile(r'^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?$')
 
@@ -43,10 +44,12 @@ def upstream_release(base=None,state=None,force=False,fetcher=None,now=None):
     base=base or h.BASE;state=state or h.STATE;now=time.time() if now is None else now
     path=state/'engine-release-check.json';previous=h.read_json(path,{})
     installed=h.read_json(base/'manifest.json',{}).get('engineVersion',h.ENGINE_VERSION)
+    merged_commit=getattr(h,'ENGINE_MERGED_COMMIT',h.ENGINE_COMMIT)
     if not force and now-previous.get('checkedAt',0)<3600:
         result=dict(previous,installed=installed)
         if result.get('latest'):
             result['newer']=version_key(result['latest'])>version_key(installed)
+        result['mergedNewer']=bool(result.get('mergedNewer') and result.get('installedMergedCommit')==merged_commit)
         return result
     try:
         data=json.loads((fetcher or fetch)(UPSTREAM_URL,256*1024))
@@ -56,6 +59,14 @@ def upstream_release(base=None,state=None,force=False,fetcher=None,now=None):
         url='https://github.com/wowsims/forever/releases/tag/'+tag
         newer=tuple(map(int,tag[1:].split('.')))>tuple(map(int,installed.lstrip('v').split('.')))
         result={'checkedAt':now,'installed':installed,'latest':tag,'newer':newer,'url':url,'status':'ok'}
+        head=json.loads((fetcher or fetch)('https://api.github.com/repos/wowsims/forever/git/ref/heads/master',256*1024))['object']['sha']
+        if not re.fullmatch('[0-9a-f]{40}',head):raise ValueError('Invalid merged upstream commit')
+        merged={'status':'identical','ahead_by':0} if head==merged_commit else json.loads((fetcher or fetch)(UPSTREAM_COMPARE+merged_commit+'...'+head+'?per_page=1',8*1024*1024))
+        if merged.get('status') not in ('identical','ahead','behind'):
+            raise ValueError('Upstream merged history diverged; manual review required')
+        result.update(installedMergedCommit=merged_commit,mergedCommit=head,
+            mergedNewer=merged.get('status')=='ahead',mergedAhead=merged.get('ahead_by',0),
+            mergedUrl='https://github.com/wowsims/forever/compare/'+merged_commit+'...master')
     except Exception:
         result=dict(previous,checkedAt=now,status='unavailable',installed=installed)
         if result.get('latest'):result['newer']=version_key(result['latest'])>version_key(installed)

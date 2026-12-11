@@ -26,9 +26,10 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.33'
+VERSION = '0.2.0-beta.34'
 ENGINE_VERSION = 'v1.0.37'
-ENGINE_COMMIT = '362ce26ac4fd1389f65feac5bfdb630131fbfbd9'
+ENGINE_COMMIT = 'ae664d38332490feef0559be07502ca722ab9455'
+ENGINE_MERGED_COMMIT = '694f13b3920baf8084ceea7947a86520f9c90bbe'
 ENGINE_RELEASE_COMMIT = '8816da9d8da9ecdbbc35cb71cb567166486f68a8'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
 STATE = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'GuildSimBeta'
@@ -580,6 +581,7 @@ class App:
         elif self.checking_update:self.update_note.set('Checking the latest Ret model and GuildSim release...')
         elif self.engine_info.get('status')=='unavailable':self.update_note.set('Update check unavailable. Your installed model is ready to use; we will retry.')
         elif self.engine_info.get('newer'):self.update_note.set('WoWSims '+self.engine_info['latest']+' is out. A compatible GuildSim package is not ready yet.')
+        elif self.engine_info.get('mergedNewer'):self.update_note.set('WoWSims has new merged changes. A tested GuildSim package is being prepared; your installed model remains active.')
         elif self.engine_info.get('status')=='ok':
             last=read_json(STATE/'last-update.json',{})
             self.update_note.set('Up to date. Installed '+VERSION+'; use /reload in WoW.' if last.get('version')==VERSION and last.get('reloadRequired') else ('Up to date. Tested updates install automatically when comparisons are idle.' if self.settings.get('auto_install_updates',False) else 'Up to date. Updates wait for you to select Install update.'))
@@ -591,6 +593,8 @@ class App:
             version=self.app_offer['metadata']['version'];kind='suite';body='GuildSim '+version+(' is ready and will install automatically when comparisons finish.' if self.settings.get('auto_install_updates',False) else ' is ready. Open GuildSim and select Install update.')
         elif self.engine_info.get('status')=='ok' and self.engine_info.get('newer'):
             version=self.engine_info['latest'];kind='engine';body='Ret model '+version+' is out. Open GuildSim for package availability and release notes.'
+        elif self.engine_info.get('status')=='ok' and self.engine_info.get('mergedNewer'):
+            version=self.engine_info['mergedCommit'];kind='engine-merged';body='WoWSims has new merged changes. GuildSim will install a tested signed package when available.'
         else:return
         if updates.notification_needed(kind,version):
             from notifications import desktop_notice
@@ -600,6 +604,7 @@ class App:
         import webbrowser
         url='https://github.com/bryan970/guildsim/releases/latest'
         if not self.app_offer and self.engine_info.get('newer'):url=self.engine_info['url']
+        elif not self.app_offer and self.engine_info.get('mergedNewer'):url=self.engine_info['mergedUrl']
         webbrowser.open(url)
 
     def trigger_update(self):

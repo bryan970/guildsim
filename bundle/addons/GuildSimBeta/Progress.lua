@@ -1,18 +1,16 @@
 if select(2,UnitClass("player"))~="PALADIN" then return end
 local _, ns = ...
 ns.SameCombatExport=ns.SameCombatExport or function(a,b)return type(a)=="string" and a==b end
-local window, capturedThisSession, pendingReload, reloadAttempt
-local function reloadHelp(reason)
-    if not pendingReload then return end
-    pendingReload=nil
-    local message="Reload did not complete. Type /reload in chat and press Enter. "..(reason or "")
+local window, capturedThisSession
+local function reloadHelp(capture)
+    local message=capture and "Capture ready. Type /reload in chat and press Enter to save it for the helper."
+        or "Type /reload in chat and press Enter to load the helper's saved results."
     print("|cffead36cRet Sim:|r "..message)
     if window then
-        window.title:SetText("Manual reload needed")
+        window.title:SetText("Type /reload")
         window.detail:SetText(message)
-        window.primary:SetText("Reload retry / manual help")
+        window.primary:SetText("Show /reload instructions")
     end
-    if ChatFrame_OpenChat then pcall(ChatFrame_OpenChat,"/reload") end
 end
 
 local function covered(context)
@@ -89,17 +87,7 @@ function ns.ReloadSimResults(capture)
     if capture then
         GuildSimBetaDB=GuildSimBetaDB or {};GuildSimBetaDB.planningEnabled=true;GuildSimBetaDB.weightView="equipped"
     end
-    reloadAttempt=(reloadAttempt or 0)+1;local attempt=reloadAttempt
-    pendingReload=true
-    local reload=(C_UI and C_UI.Reload) or ReloadUI
-    if not reload then reloadHelp("The client reload API is unavailable.");return false end
-    if C_Timer and C_Timer.After then
-        C_Timer.After(0.75,function()
-            if pendingReload and reloadAttempt==attempt then reloadHelp("The capture is kept in memory until you reload.") end
-        end)
-    end
-    local ok,err=pcall(reload)
-    if not ok then reloadHelp(tostring(err));return false end
+    reloadHelp(capture)
     return true
 end
 
@@ -170,12 +158,8 @@ function ns.CaptureProgress(sourceExport)
     ns.ShowProgress()
 end
 
-local events=CreateFrame("Frame");events:RegisterEvent("PLAYER_LOGIN");events:RegisterEvent("ADDON_ACTION_BLOCKED");events:RegisterEvent("ADDON_ACTION_FORBIDDEN")
-events:SetScript("OnEvent",function(_,event,addon)
-    if event=="ADDON_ACTION_BLOCKED" or event=="ADDON_ACTION_FORBIDDEN" then
-        if addon=="GuildSimBeta" then reloadHelp("WoW blocked the addon reload call.") end
-        return
-    end
+local events=CreateFrame("Frame");events:RegisterEvent("PLAYER_LOGIN")
+events:SetScript("OnEvent",function()
     C_Timer.After(6,function()
         if GuildSimBetaDB and GuildSimBetaDB.progressRequests and GuildSimBetaDB.progressRequests[UnitGUID("player")] then ns.ShowProgress() end
     end)
