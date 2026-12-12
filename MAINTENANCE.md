@@ -55,3 +55,6 @@ Beta49 incorporates official merged source 8fc7a0be09abc6fcd25379b3dfe5483a134f9
 
 
 Beta50 incorporates official merged source fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9 over beta49. Mage-only correction #1550 scales lower-rank Frostbolt Winter's Chill chance by cast time. Ret mechanics, item database, spells, procs and protocols remain unchanged. Preserve exhaustive viable catalog defaults, raid sources and all caches. Leave active comparisons uninterrupted; stage updates until idle.
+
+
+Beta51 compares all item swaps with the equipped slot's enchant applied to both items. Candidate enchants never change the gear ranking; paired slots use their own baseline enchant. Item cache namespaces and payload policy are versioned so old unequal-enchant results and snapshots cannot be reused as current. Tooltips disclose the assumption. Preserve weapon caches, all viable catalog coverage, personal setup and fishing exclusions. Armor comparisons run first. The user authorized stopping the old run and restarting with this correction.

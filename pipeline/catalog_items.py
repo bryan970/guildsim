@@ -21,7 +21,7 @@ SCREEN=100
 REFINE=1000
 FINAL=12500
 CHUNK=128
-REFINEMENT_VERSION=5
+REFINEMENT_VERSION=6
 
 
 def refinement_shortlist(native, jobs, per_slot=24, variants_per_item=2):
@@ -101,7 +101,7 @@ def payload_text(payload,target='itemResults'):
         for key,row in entries[start:start+500]:
             part[key]=[row['id'],row.get('randomSuffix',0),row.get('enchant',0),row['dps'],row['inventorySlot'],
                        row['replacedId'],row['iterations'],row['meanError95'],bool(row['provisional'] or effect_coverage.row_coverage(row,{'id':row['replacedId']},metadata['missingItemEffects'])),bool(row.get('uncertain')),
-                       row.get('pairedError95'),row.get('backend'),row.get('nativeDps'),row.get('comparisonBaselineDps'),bool(row['provisional']),row.get('alternatives',[])]
+                       row.get('pairedError95'),row.get('backend'),row.get('nativeDps'),row.get('comparisonBaselineDps'),bool(row['provisional']),row.get('alternatives',[]),row.get('comparisonEnchant',0)]
         text.append('do local function add() local rows='+lua_value(part)+';for k,v in pairs(rows) do p.compact[k]=v end end;add() end')
     errors=list(payload.get('errors',{}).items())
     for start in range(0,len(errors),500):
@@ -111,7 +111,7 @@ local v=p.compact[key];if not v then return nil end
 return {id=v[1],randomSuffix=v[2],enchant=v[3],name=p.names[v[1]] or p.names[tostring(v[1])],dps=v[4],
 delta=v[4]-p.baselineDps,percent=100*(v[4]/p.baselineDps-1),inventorySlot=v[5],
 replacedId=v[6],replacedName=p.names[v[6]] or p.names[tostring(v[6])] or "empty slot",iterations=v[7],meanError95=v[8],provisional=v[9],uncertain=v[10],
-pairedError95=v[11],backend=v[12],nativeDps=v[13],comparisonBaselineDps=v[14],procProvisional=v[15],alternatives=v[16]}
+pairedError95=v[11],backend=v[12],nativeDps=v[13],comparisonBaselineDps=v[14],procProvisional=v[15],alternatives=v[16],comparisonEnchant=v[17]}
 end})
 ''')
     return '\n'.join(text)
@@ -164,7 +164,7 @@ def refresh(config,force=False,publish=True):
     state=BASE/'output/items.json'
     if state.exists() and not force:
         old=json.loads(state.read_text(encoding='utf-8'))
-        if old.get('catalogMode') and old.get('runId')==signature and old.get('complete') and old.get('engineCommit')==json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit'] and (not publish or old.get('published')):
+        if old.get('enchantPolicy')==items.ENCHANT_POLICY and old.get('catalogMode') and old.get('runId')==signature and old.get('complete') and old.get('engineCommit')==json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit'] and (not publish or old.get('published')):
             old.update(refresh_scope.reference_metadata(config))
             if old['sourceExport']!=record['data']:old['sourceExport']=record['data'];run.atomic(state,json.dumps(old))
             run.atomic(state,json.dumps(old))
@@ -173,7 +173,7 @@ def refresh(config,force=False,publish=True):
                 dest=Path(config['bridge_directory'])/'ItemResults.lua'
                 if not dest.exists() or dest.read_text(encoding='utf-8-sig')!=text:run.atomic(dest,text)
             return False
-    work=BASE/'output/items'/model_hash[:16];work.mkdir(parents=True,exist_ok=True)
+    work=BASE/'output/items'/hashlib.sha256((model_hash+items.ENCHANT_POLICY).encode()).hexdigest()[:16];work.mkdir(parents=True,exist_ok=True)
     run.atomic(work/'character.json',json.dumps(run.native_character(character)));run.atomic(work/'scenario.json',json.dumps(sc))
     store=sqlite3.connect(work/'catalog.sqlite')
     try:
@@ -227,7 +227,7 @@ def refresh(config,force=False,publish=True):
             rows={};problems=dict(errors)
             for key,spec in specs.items():
                 choices=variants[key];options=[]
-                for slot,_,same in choices:
+                for slot,equipment,same in choices:
                     r=baseline if same else native.get(key+'@'+str(slot))
                     if not r:continue
                     if 'dps' not in r:problems[key]=r.get('error','Unsupported simulation');continue
@@ -236,7 +236,7 @@ def refresh(config,force=False,publish=True):
                     effective_dps=baseline['dps']+delta
                     difference_error=r.get('pairedError95',1.96*math.sqrt(r['stdev']**2/r['iterations']+baseline['stdev']**2/baseline['iterations']))
                     options.append(dict(spec,name=item['name'],dps=effective_dps,delta=delta,percent=100*delta/baseline['dps'],
-                        inventorySlot=WOW_SLOTS[slot],replacedId=old.get('id',0),replacedName=old_item.get('name','empty slot'),
+                        inventorySlot=WOW_SLOTS[slot],comparisonEnchant=equipment['items'][slot].get('enchant',0),replacedId=old.get('id',0),replacedName=old_item.get('name','empty slot'),
                         iterations=r['iterations'],meanError95=1.96*r['stdev']/math.sqrt(r['iterations']),
                         uncertain=abs(delta)<=difference_error,pairedError95=r.get('pairedError95'),backend=r.get('backend','wowsims-screen'),
                         nativeDps=r['dps'],comparisonBaselineDps=r.get('comparisonBaselineDps',baseline['dps']),
@@ -245,7 +245,7 @@ def refresh(config,force=False,publish=True):
                     best=max(options,key=lambda r:r['dps']);best['alternatives']=[dict(r) for r in options]
                     rows[key]=best
             payload={'guid':character['id'],'sourceExport':record['data'],'generated':int(time.time()),'runId':signature,'published':publish,
-                'catalogMode':True,'complete':complete,'iterations':FINAL,'screenIterations':SCREEN,'duration':sc['duration'],'targetLevel':sc['target_level'],
+                'enchantPolicy':items.ENCHANT_POLICY,'catalogMode':True,'complete':complete,'iterations':FINAL,'screenIterations':SCREEN,'duration':sc['duration'],'targetLevel':sc['target_level'],
                 'baselineDps':baseline['dps'],'items':rows,'errors':problems,'catalogVariants':len(specs),'completedVariants':len(rows),
                 'names':{i:item['name'] for i,item in db.items()},'engineCommit':json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit']}
             payload['scope']='quick' if quick else 'all';payload['modelIdentity']=identity

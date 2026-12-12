@@ -149,6 +149,7 @@ end
 function ns.ItemComparisonsFresh()
     local p=ns.itemResults
     if not p or p.guid~=UnitGUID("player") then return false,"Item sims have not been loaded for this character." end
+    if p.catalogMode and p.enchantPolicy~='equipped-slot-v1' then return false,"Enchant comparison rules changed. Update sims and load refreshed results." end
     if ns.engineCommit and p.engineCommit~=ns.engineCommit then return false,"Simulation engine updated. Click Update sims to refresh comparisons." end
     if time()-p.generated>7*86400 then return false,"Item simulations need refreshing." end
     if not ns.LiveSimExport or not (ns.SameCatalogExport or ns.SameCombatExport)(ns.LiveSimExport(),p.sourceExport,p) then return false,"Your combat gear or talents changed. Click Update sims in /guildsim." end
@@ -229,7 +230,7 @@ function ns.ItemComparison(link)
     if not fresh then return nil,why end
     local p=ns.itemResults;local k=key(id,suffix,enchant)
     if p.errors and p.errors[k] then return nil,p.errors[k] end
-    local row=p.items[k]
+    local row=p.items[k] or (p.enchantPolicy=='equipped-slot-v1' and p.items[key(id,suffix,0)])
     if not row then
         if p.scope=="quick" then return nil,"Not in current quick comparisons. Hovering collects this item; Update sims in /guildsim saves it for the next quick comparison.","missing" end
         if p.catalogMode then
@@ -247,7 +248,7 @@ function ns.ItemComparison(link)
     return {delta=row.delta,percent=row.percent,dps=row.dps,baselineDps=p.baselineDps,
         baselineName=row.replacedName,baselineId=row.replacedId,inventorySlot=row.inventorySlot,
         provisional=row.provisional or missing~=nil,procProvisional=row.procProvisional,missingEffects=missing,conditions=conditions,exportedLevel=60,meanError95=row.meanError95,
-        uncertain=row.uncertain,iterations=row.iterations,pairedError95=row.pairedError95,backend=row.backend,comparisonLabel=p.comparisonLabel}
+        uncertain=row.uncertain,iterations=row.iterations,pairedError95=row.pairedError95,backend=row.backend,comparisonLabel=p.comparisonLabel,enchantPolicy=p.enchantPolicy,comparisonEnchant=row.comparisonEnchant}
 end
 GuildSimBetaItems={Compare=ns.ItemComparison,Supported=ns.IsItemSimSupported,Eligibility=ns.ItemEligibility}
 function ns.SavedItemComparison(link)
@@ -333,6 +334,7 @@ local function tooltip(tip)
             if full then
                 if full.comparisonLabel then tip:AddLine(full.comparisonLabel.."; catalog DPS, not current trinket DPS.",0.7,0.85,1,true) end
                 tip:AddLine(string.format("%+.2f DPS (%+.2f%%) replacing %s",full.delta,full.percent,full.baselineName),full.delta>=0 and 0.3 or 1,full.delta>=0 and 1 or 0.4,0.5,true)
+                if full.enchantPolicy=='equipped-slot-v1' then tip:AddLine((full.comparisonEnchant or 0)>0 and "Equal enchants: equipped slot's enchant applied to both items." or "Equal enchants: neither item enchanted in this comparison.",0.7,0.85,1,true) end
                 if full.iterations then tip:AddLine(string.format("%d iterations; estimated mean DPS error ±%.2f",full.iterations,full.meanError95 or 0),0.7,0.7,0.7,true) end
                 if full.pairedError95 then tip:AddLine(string.format("WoWSims bulk: swap DPS error ±%.2f (95%%)",full.pairedError95),0.7,0.85,1,true) end
                 if full.uncertain then tip:AddLine("Difference is within estimated simulation sampling error.",1,0.75,0.3,true) end
@@ -368,7 +370,7 @@ function ns.ShowItemResults()
         if engine then lines[#lines+1]="WoWSims "..(engine.release_tag or "").." — "..string.sub(engine.upstream_commit or "",1,12) end
         if p.comparisonLabel then lines[#lines+1]=p.comparisonLabel..". Catalog DPS uses this pair rather than your currently worn trinkets." end
         lines[#lines+1]=string.format("Baseline %.2f DPS; %d iterations per set; %ds; boss level %d",p.baselineDps,p.iterations,p.duration,p.targetLevel)
-        lines[#lines+1]="Each comparison changes one item, using that item's captured enchant. Rings/trinkets test both legal slots."
+        lines[#lines+1]="Each comparison changes one item and applies the equipped slot's enchant to both items. Rings/trinkets test both legal slots with each slot's enchant."
         lines[#lines+1]="Close results may be statistical ties. Combined swaps need a new capture."
         local rows={}
         if p.compact then for key in pairs(p.compact) do rows[#rows+1]=p.items[key] end

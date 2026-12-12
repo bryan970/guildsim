@@ -79,7 +79,7 @@ def snapshot(kind):
 
 def matching(snapshot,character,payload):
     return snapshot and payload.get('combatModel') and snapshot.get('combatModel')==payload['combatModel'] and snapshot.get('modelIdentity')==run.model_identity(character,'current') and all(
-        snapshot.get(key)==payload.get(key) for key in ('engineCommit','duration','targetLevel'))
+        snapshot.get(key)==payload.get(key) for key in ('engineCommit','duration','targetLevel','enchantPolicy'))
 
 
 def merge_items(payload,character):

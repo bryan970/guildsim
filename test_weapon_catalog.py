@@ -47,13 +47,13 @@ class ItemSlotPayloadTests(unittest.TestCase):
         if os.environ.get('GUILDSIM_QA_LIBS'):sys.path.insert(0,os.environ['GUILDSIM_QA_LIBS'])
         from lupa.lua51 import LuaRuntime
         import catalog_items
-        first={'id':99,'randomSuffix':0,'enchant':0,'name':'Ring','dps':610,'delta':10,'inventorySlot':11,'replacedId':1,'iterations':12500,'meanError95':1,'provisional':False,'uncertain':False}
+        first={'id':99,'randomSuffix':0,'enchant':0,'name':'Ring','dps':610,'delta':10,'inventorySlot':11,'replacedId':1,'iterations':12500,'comparisonEnchant':7665,'meanError95':1,'provisional':False,'uncertain':False}
         second={**first,'dps':598,'delta':-2,'inventorySlot':12,'replacedId':2,'uncertain':True}
         payload={'items':{'99:0:0':{**first,'alternatives':[first,second]}},'names':{99:'Ring',1:'First',2:'Second'},'errors':{},'baselineDps':600}
         with patch.object(catalog_items,'database',return_value={}),patch('effect_coverage.catalog_metadata',return_value={'missingItemEffects':{}}),patch('browser_data.metadata',return_value={}),patch('browser_data.suffix_names',return_value={}):text=catalog_items.payload_text(payload)
         lua=LuaRuntime(unpack_returned_tuples=True);ns=lua.table();lua.execute(text,'GuildSimBeta',ns)
         row=ns['itemResults']['items']['99:0:0'].alternatives[2]
-        self.assertEqual(row.inventorySlot,12);self.assertEqual(row.delta,-2);self.assertEqual(row.iterations,12500);self.assertTrue(row.uncertain)
+        self.assertEqual(row.inventorySlot,12);self.assertEqual(row.delta,-2);self.assertEqual(row.iterations,12500);self.assertTrue(row.uncertain);self.assertEqual(row.comparisonEnchant,7665)
 
 
 class ExhaustiveCatalogTests(unittest.TestCase):
@@ -93,3 +93,68 @@ class ExhaustiveCatalogTests(unittest.TestCase):
             for name in ('weapon_sims','item_sims','trinket_pairs'):
                 modules[name].refresh.assert_called_once()
                 self.assertEqual(modules[name].refresh.call_args.args[0]['refresh_scope'],'all')
+
+
+class EqualEnchantTests(unittest.TestCase):
+    def test_new_item_and_captured_enchant_use_current_slot_enchant(self):
+        import item_sims,copy
+        gear={'items':[{} for _ in range(17)]};gear['items'][5]={'id':226970,'enchant':7665}
+        before=copy.deepcopy(gear);db={226970:{'id':226970,'type':6},278549:{'id':278549,'type':6}}
+        for enchant in (0,999):
+            spec={'id':278549,'enchant':enchant};choices=item_sims.choices_for(spec,db[278549],gear,db)
+            self.assertEqual(choices[0][1]['items'][5],{'id':278549,'randomSuffix':0,'enchant':7665})
+            self.assertFalse(choices[0][2]);self.assertEqual(gear,before)
+
+    def test_same_item_with_different_captured_enchant_is_unchanged(self):
+        import item_sims
+        gear={'items':[{} for _ in range(17)]};gear['items'][5]={'id':226970,'enchant':7665}
+        item={'id':226970,'type':6};choices=item_sims.choices_for({'id':226970},item,gear,{226970:item})
+        self.assertTrue(choices[0][2]);self.assertEqual(choices[0][1],gear)
+
+    def test_paired_slots_keep_their_own_enchants_in_both_replacement_orders(self):
+        import item_sims
+        gear={'items':[{} for _ in range(17)]};gear['items'][10]={'id':1,'enchant':100};gear['items'][11]={'id':2,'enchant':200}
+        item={'id':3,'type':11};choices=item_sims.choices_for({'id':3,'enchant':999},item,gear,{1:{'id':1},2:{'id':2},3:item})
+        self.assertEqual(len(choices),2)
+        for slot,equipment,_ in choices:
+            self.assertEqual(equipment['items'][slot]['enchant'],gear['items'][slot]['enchant'])
+            other=21-slot;self.assertEqual(equipment['items'][other],gear['items'][other])
+
+    def test_unenchanted_baseline_does_not_gain_candidate_enchant(self):
+        import item_sims
+        gear={'items':[{} for _ in range(17)]};gear['items'][0]={'id':1}
+        row=item_sims.choices_for({'id':2,'enchant':999},{'id':2,'type':1},gear,{1:{'id':1},2:{'id':2}})[0]
+        self.assertEqual(row[1]['items'][0]['enchant'],0)
+
+    def test_old_enchant_snapshot_is_never_merged_as_current(self):
+        import run
+        char={'id':'PUBLIC','name':'Public Fixture','class':'paladin','race':'Human','level':60,'gear':{'items':[]},'talents':''}
+        old={'combatModel':'same','modelIdentity':run.model_identity(char,'current'),'engineCommit':'same','duration':180,'targetLevel':63}
+        fresh=dict(old,enchantPolicy='equipped-slot-v1')
+        self.assertFalse(refresh_scope.matching(old,char,fresh))
+        self.assertTrue(refresh_scope.matching(dict(old,enchantPolicy='equipped-slot-v1'),char,fresh))
+
+
+    def test_addon_rejects_old_unequal_results_until_new_policy_is_loaded(self):
+        from qa_lua import fixture
+        lua,ns=fixture()
+        source=(Path(__file__).parent/'bundle/addons/GuildSimBeta/ItemViewer.lua').read_text(encoding='utf-8')
+        lua.execute(source,'GuildSimBeta',ns)
+        ns.itemResults=lua.table_from({'guid':'Player-TEST','generated':100,'catalogMode':True,'sourceExport':'export'},recursive=True)
+        self.assertFalse(ns.ItemComparisonsFresh()[0])
+        ns.itemResults.enchantPolicy='equipped-slot-v1'
+        ns.LiveSimExport=lua.eval('function()return "export"end')
+        ns.SameCombatExport=lua.eval('function()return true end')
+        self.assertTrue(ns.ItemComparisonsFresh())
+
+
+    def test_enchanted_hover_uses_equal_enchant_catalog_entry(self):
+        from qa_lua import fixture
+        lua,ns=fixture()
+        lua.execute((Path(__file__).parent/'bundle/addons/GuildSimBeta/ItemViewer.lua').read_text(encoding='utf-8'),'GuildSimBeta',ns)
+        ns.ItemEligibility=lua.eval('function()return true end')
+        ns.IsItemSimSupported=lua.eval('function()return true end')
+        ns.LiveSimExport=lua.eval('function()return "export"end')
+        ns.itemResults=lua.table_from({'guid':'Player-TEST','generated':100,'sourceExport':'export','catalogMode':True,'enchantPolicy':'equipped-slot-v1','baselineDps':600,'items':{'278549:0:0':{'id':278549,'name':'Bracers','delta':1,'percent':.1,'dps':601,'comparisonEnchant':7665,'replacedId':226970,'replacedName':'Soulforge','iterations':25000}}},recursive=True)
+        row=ns.ItemComparison('item:278549:7665:0:0:0:0:0:0')
+        self.assertEqual(row.delta,1);self.assertEqual(row.comparisonEnchant,7665)

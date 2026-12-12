@@ -2,8 +2,8 @@
   "upstream_commit": "fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9",
   "release_tag": "v1.0.44",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.44",
-  "guildRelease": "0.2.0-beta.50",
+  "guildRelease": "0.2.0-beta.51",
   "base_release_commit": "09ff1b358ce507215275f1a429d74ef9694b6c68",
-  "patchDescription": "Official merged mage-only lower-rank Frostbolt Winter's Chill correction #1550. Ret model and item database unchanged; exhaustive catalog defaults retained.",
+  "patchDescription": "Equal slot enchants for all item comparisons; invalidate unequal-enchant caches and snapshots, disclose assumptions and refresh armor first. Upstream Ret mechanics unchanged.",
   "merged_commit": "fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9"
 }

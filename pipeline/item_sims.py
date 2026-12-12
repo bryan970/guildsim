@@ -16,6 +16,7 @@ from weapon_sims import full_gear, lua_value, contexts
 
 BASE = runtime_root()
 ITERATIONS = 12500
+ENCHANT_POLICY = "equipped-slot-v1"
 SEEDS = [12927, 16705, 16724, 13162, 12103, 270126, 15867]
 SLOTS = {**{n: [n-1] for n in range(1, 11)}, 11: [10, 11], 12: [12, 13], 14: [16]}
 
@@ -59,16 +60,22 @@ def validate(spec, db, professions):
     return item, None
 
 
+def comparison_spec(spec, gear, slot):
+    # Compare gear with the same enchant in the slot being replaced.
+    return {'id':int(spec.get('id',0)), 'randomSuffix':int(spec.get('randomSuffix',0)),
+            'enchant':int(gear['items'][slot].get('enchant',0))}
+
+
 def choices_for(spec, item, gear, db):
     slots = SLOTS[item['type']]
     # An item already worn in either paired slot is the unchanged baseline.
     for slot in slots:
-        if item_key(gear['items'][slot]) == item_key(spec):
+        if item_key(gear['items'][slot]) == item_key(comparison_spec(spec,gear,slot)):
             return [(slot, copy.deepcopy(gear), True)]
     choices = []
     for slot in slots:
         equipment = copy.deepcopy(gear)
-        equipment['items'][slot] = {k: int(spec.get(k, 0)) for k in ('id', 'randomSuffix', 'enchant')}
+        equipment['items'][slot] = comparison_spec(spec,gear,slot)
         equipped = [db.get(x.get('id'), {}) for x in equipment['items'] if x.get('id')]
         if item.get('unique') and sum(x.get('id') == item['id'] for x in equipped) > 1:
             continue
@@ -106,7 +113,7 @@ def refresh_queued(config, force=False, publish=True):
                 errors[item_key(spec)] = problem
             continue
         candidates[item_key(spec)] = {k: int(spec.get(k, 0)) for k in ('id', 'randomSuffix', 'enchant')}
-    model = json.dumps([run.model_identity(character, 'current'), sc, ITERATIONS, 1], sort_keys=True).encode()
+    model = json.dumps([run.model_identity(character, 'current'), sc, ITERATIONS, ENCHANT_POLICY], sort_keys=True).encode()
     model += (BASE / 'retlocal.exe').read_bytes()
     fingerprint = hashlib.sha256(model).hexdigest()
     queue_fingerprint = hashlib.sha256(json.dumps([candidates, errors], sort_keys=True).encode()).hexdigest()
@@ -180,7 +187,7 @@ def refresh_queued(config, force=False, publish=True):
     rows = {}
     for key, spec in candidates.items():
         options = []
-        for slot, _, same in variants[key]:
+        for slot, equipment, same in variants[key]:
             result = baseline if same else cache[f'{key}@{slot}']
             if 'dps' not in result or not math.isfinite(result['dps']):
                 errors[key] = result.get('error', 'Item simulation failed')
@@ -192,15 +199,15 @@ def refresh_queued(config, force=False, publish=True):
             options.append(dict(spec, name=item['name'], dps=result['dps'], delta=result['dps']-baseline['dps'],
                                 percent=100*(result['dps']/baseline['dps']-1), inventorySlot=WOW_SLOTS[slot],
                                 replacedId=old.get('id', 0), replacedName=old_item.get('name', 'empty slot'),
-                                provisional=bool(provisional), secondsOom=result.get('secondsOom', 0),
+                                comparisonEnchant=equipment['items'][slot].get('enchant',0),provisional=bool(provisional), secondsOom=result.get('secondsOom', 0),
                                 meanError95=1.96*result['stdev']/math.sqrt(ITERATIONS)))
         # If one paired-slot run failed, don't claim the other is the best choice.
         if options and len(options) == len(variants[key]):
             best = max(options, key=lambda x: x['dps'])
-            best['alternatives'] = [{'inventorySlot': x['inventorySlot'], 'dps': x['dps'], 'replacedName': x['replacedName']} for x in options]
+            best['alternatives'] = [{'inventorySlot': x['inventorySlot'], 'dps': x['dps'], 'replacedName': x['replacedName'],'comparisonEnchant':x['comparisonEnchant']} for x in options]
             rows[key] = best
     payload = {'guid': character['id'], 'sourceExport': record['data'], 'generated': int(time.time()),
-               'runId': fingerprint, 'queueFingerprint': queue_fingerprint, 'published': publish,
+               'enchantPolicy':ENCHANT_POLICY, 'runId': fingerprint, 'queueFingerprint': queue_fingerprint, 'published': publish,
                'iterations': ITERATIONS, 'duration': sc['duration'], 'targetLevel': sc['target_level'],
                'baselineDps': baseline['dps'], 'items': rows, 'errors': errors, 'engineCommit': json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit']}
     text = 'local _, ns = ...\nns.itemResults = ' + lua_value(payload) + '\n'
