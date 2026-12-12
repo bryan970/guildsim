@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `09ff1b358ce507215275f1a429d74ef9694b6c68` (official stable v1.0.44). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `8fc7a0be09abc6fcd25379b3dfe5483a134f960a` (stable v1.0.44 plus merged mage UI correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are 09ff1b358ce507215275f1a429d74ef9694b6c68, the official stable v1.0.44 source. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 8fc7a0be09abc6fcd25379b3dfe5483a134f960a. ENGINE_RELEASE_COMMIT remains 09ff1b358ce507215275f1a429d74ef9694b6c68, the official stable v1.0.44 source. No open proposal is included.
 
 
 
@@ -69,3 +69,6 @@ Beta47 promotes the already incorporated source 09ff1b358ce507215275f1a429d74ef9
 
 
 Beta48: every sim request compares the entire viable Ret item and two-handed weapon catalog, including known current raid loot. No limited-run checkbox or second optional pass. Fishing gear and unusable items stay excluded; damage/mana stats, set pieces, trinkets, relics and effects stay eligible. All viable swaps receive final native paired comparisons; matching caches remain reusable. Raid source discovery is incomplete and is not a claim that all server loot has been revealed.
+
+
+Beta49 incorporates official merged source 8fc7a0be09abc6fcd25379b3dfe5483a134f960a over stable v1.0.44 (09ff1b358ce507215275f1a429d74ef9694b6c68). The sole source change is mage website hit-cap configuration (#1549). Ret mechanics, items, spells, procs and protocols are unchanged. Preserve exhaustive catalog defaults, current raid source metadata, personal settings and all reusable caches. An active catalog run must finish or be paused by the user before activation.

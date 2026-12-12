@@ -49,3 +49,6 @@ Beta47 promotes the already incorporated source 09ff1b358ce507215275f1a429d74ef9
 
 
 Beta48: every sim request compares the entire viable Ret item and two-handed weapon catalog, including known current raid loot. No limited-run checkbox or second optional pass. Fishing gear and unusable items stay excluded; damage/mana stats, set pieces, trinkets, relics and effects stay eligible. All viable swaps receive final native paired comparisons; matching caches remain reusable. Raid source discovery is incomplete and is not a claim that all server loot has been revealed.
+
+
+Beta49 incorporates official merged source 8fc7a0be09abc6fcd25379b3dfe5483a134f960a over stable v1.0.44 (09ff1b358ce507215275f1a429d74ef9694b6c68). The sole source change is mage website hit-cap configuration (#1549). Ret mechanics, items, spells, procs and protocols are unchanged. Preserve exhaustive catalog defaults, current raid source metadata, personal settings and all reusable caches. An active catalog run must finish or be paused by the user before activation.
