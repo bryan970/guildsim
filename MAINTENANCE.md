@@ -43,3 +43,6 @@ Beta45 promotes the already incorporated source c6df075807515fcb287321ed494fa28d
 
 
 Beta46 incorporates official merged source 09ff1b358ce507215275f1a429d74ef9694b6c68 over stable v1.0.43 (c6df075807515fcb287321ed494fa28d2f107108). Merged #1543 recounts 21 weapon proc rates including target-killing procs; #1545 corrects mana-regeneration row attribution; #1546 fixes no-defense-type proc-trigger damage to always hit without crits. Protocols are unchanged. Preserve verified gear and measured/observed labels. The helper says it is waiting for a tested package rather than claiming a build is running.
+
+
+Beta47 promotes the already incorporated source 09ff1b358ce507215275f1a429d74ef9694b6c68 to official stable v1.0.44. Stable, actual and merged source pins now agree. All 21 weapon rate corrections and core fixes shipped in beta46 are retained. No new source, protocol, gear, proc, rotation or native binary changes. Keep the corrected waiting-for-package message, personal settings and candidate caches.
