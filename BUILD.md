@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `82bf6533e16221e6f21d48943bfb9ce0f76f938d` (v1.0.40 plus official merged December 11 changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `d52dd5aa61a8e0c0cae9e9b5151ced901159592f` (v1.0.41 plus official merged December 11 changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,8 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 82bf6533e16221e6f21d48943bfb9ce0f76f938d. ENGINE_RELEASE_COMMIT is the stable v1.0.40 tag, 82bf6533e16221e6f21d48943bfb9ce0f76f938d. Beta40 includes the merged December 11 item database and Heroism trigger fix. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are d52dd5aa61a8e0c0cae9e9b5151ced901159592f. ENGINE_RELEASE_COMMIT is the stable v1.0.41 tag, aef130751fa51322d9c94d91d5f6dfd7e8b6067e. Beta41 includes the merged December 11 item database and Heroism trigger fix. No open proposal is included.
 
 
-Beta40 syncs stable WoWSims v1.0.40 at 82bf6533e16221e6f21d48943bfb9ce0f76f938d. Actual and merged source are unchanged from beta39. The new tag contains the Hunter presets and upstream scheduling changes already incorporated. No new Ret models, item data, proc rates, protocols or rotation changes. Existing source, generated bindings, caches and personal choices are retained.
+
+Beta41 includes stable v1.0.41 (aef130751fa51322d9c94d91d5f6dfd7e8b6067e) and official merged source d52dd5aa61a8e0c0cae9e9b5151ced901159592f. Raid-log weapon rates #1536 model Rotcleaver at measured 2 PPM and Abysswalker at measured 1.5 PPM. Other newly observed rates retain uncertainty labels. Merged hotfix #1535 updates spell data through push 115019. Protocol files are identical to beta40 and existing bindings are retained. Preserve all verified gear and personal settings.

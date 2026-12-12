@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d",
-  "release_tag": "v1.0.40",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.40",
-  "guildRelease": "0.2.0-beta.40",
-  "base_release_commit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d",
-  "patchDescription": "Stable v1.0.40 at the same exact official source already included in beta39. No new Ret mechanics or database changes.",
-  "merged_commit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d"
+  "upstream_commit": "d52dd5aa61a8e0c0cae9e9b5151ced901159592f",
+  "release_tag": "v1.0.41",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.41",
+  "guildRelease": "0.2.0-beta.41",
+  "base_release_commit": "aef130751fa51322d9c94d91d5f6dfd7e8b6067e",
+  "patchDescription": "Official raid weapon rate measurements #1536 and merged spell hotfix data #1535 through push 115019. No open proposals.",
+  "merged_commit": "d52dd5aa61a8e0c0cae9e9b5151ced901159592f"
 }

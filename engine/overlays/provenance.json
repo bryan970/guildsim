@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-11",
-  "status": "All verified additions remain in official upstream; no active overlays",
-  "sourceCommit": "82bf6533e16221e6f21d48943bfb9ce0f76f938d"
+  "checked": "2026-12-12",
+  "sourceCommit": "d52dd5aa61a8e0c0cae9e9b5151ced901159592f",
+  "status": "All verified gear remains in official upstream. No active overlays."
 }
