@@ -1,9 +1,9 @@
 {
   "upstream_commit": "775eed4e42d7f4cad5012328000edf189446cee8",
-  "release_tag": "v1.0.41",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.41",
-  "guildRelease": "0.2.0-beta.42",
-  "base_release_commit": "aef130751fa51322d9c94d91d5f6dfd7e8b6067e",
-  "patchDescription": "Official merged web CSV file naming #1539 and generated spell-name aliases #1540. Item database, mechanics and protocols unchanged. No open proposals.",
+  "release_tag": "v1.0.42",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.42",
+  "guildRelease": "0.2.0-beta.43",
+  "base_release_commit": "775eed4e42d7f4cad5012328000edf189446cee8",
+  "patchDescription": "Official stable v1.0.42 tags the exact source already included in beta42. No gear or model changes.",
   "merged_commit": "775eed4e42d7f4cad5012328000edf189446cee8"
 }

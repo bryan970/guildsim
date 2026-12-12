@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.42**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.43**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.41, commit `775eed4e42d7f4cad5012328000edf189446cee8`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.42, commit `775eed4e42d7f4cad5012328000edf189446cee8`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -94,7 +94,10 @@ Weapon upgrades default to confirmed results. When a weapon proc rate is provisi
 
 
 
-Beta41 includes stable v1.0.41 (aef130751fa51322d9c94d91d5f6dfd7e8b6067e) and official merged source 775eed4e42d7f4cad5012328000edf189446cee8. Raid-log weapon rates #1536 model Rotcleaver at measured 2 PPM and Abysswalker at measured 1.5 PPM. Other newly observed rates retain uncertainty labels. Merged hotfix #1535 updates spell data through push 115019. Protocol files are identical to beta40 and existing bindings are retained. Preserve all verified gear and personal settings.
+Beta41 includes stable v1.0.41 (aef130751fa51322d9c94d91d5f6dfd7e8b6067e) and official merged source d52dd5aa61a8e0c0cae9e9b5151ced901159592f. Raid-log weapon rates #1536 model Rotcleaver at measured 2 PPM and Abysswalker at measured 1.5 PPM. Other newly observed rates retain uncertainty labels. Merged hotfix #1535 updates spell data through push 115019. Protocol files are identical to beta40 and existing bindings are retained. Preserve all verified gear and personal settings.
 
 
 Beta42 incorporates official merged source 775eed4e42d7f4cad5012328000edf189446cee8. Changes since beta41 are web CSV file naming and generated spell-name aliases (Hexcalibur, Rotcleaver, Skyshatter and Yjnraathma). Item records, spell data, proc mechanics and protocols are identical to beta41. This release refreshes source provenance; it makes no DPS or gear changes. Keep cached simulations and rebuild published payloads with the current provenance.
+
+
+Beta43 promotes the already incorporated source 775eed4e42d7f4cad5012328000edf189446cee8 to its new official stable tag v1.0.42. ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT now all identify that commit. No source, protocol, gear or model changes from beta42; no new proc evidence. Refreshed the helper label, package metadata and public provenance. Preserve all existing settings and caches.

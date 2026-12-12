@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `775eed4e42d7f4cad5012328000edf189446cee8` (v1.0.41 plus official merged December 11 changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `775eed4e42d7f4cad5012328000edf189446cee8` (official stable v1.0.42). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,11 +43,14 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 775eed4e42d7f4cad5012328000edf189446cee8. ENGINE_RELEASE_COMMIT is the stable v1.0.41 tag, aef130751fa51322d9c94d91d5f6dfd7e8b6067e. Beta41 includes the merged December 11 item database and Heroism trigger fix. No open proposal is included.
+ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are 775eed4e42d7f4cad5012328000edf189446cee8, the official stable v1.0.42 source. No open proposal is included.
 
 
 
-Beta41 includes stable v1.0.41 (aef130751fa51322d9c94d91d5f6dfd7e8b6067e) and official merged source 775eed4e42d7f4cad5012328000edf189446cee8. Raid-log weapon rates #1536 model Rotcleaver at measured 2 PPM and Abysswalker at measured 1.5 PPM. Other newly observed rates retain uncertainty labels. Merged hotfix #1535 updates spell data through push 115019. Protocol files are identical to beta40 and existing bindings are retained. Preserve all verified gear and personal settings.
+Beta41 includes stable v1.0.41 (aef130751fa51322d9c94d91d5f6dfd7e8b6067e) and official merged source d52dd5aa61a8e0c0cae9e9b5151ced901159592f. Raid-log weapon rates #1536 model Rotcleaver at measured 2 PPM and Abysswalker at measured 1.5 PPM. Other newly observed rates retain uncertainty labels. Merged hotfix #1535 updates spell data through push 115019. Protocol files are identical to beta40 and existing bindings are retained. Preserve all verified gear and personal settings.
 
 
 Beta42 incorporates official merged source 775eed4e42d7f4cad5012328000edf189446cee8. Changes since beta41 are web CSV file naming and generated spell-name aliases (Hexcalibur, Rotcleaver, Skyshatter and Yjnraathma). Item records, spell data, proc mechanics and protocols are identical to beta41. This release refreshes source provenance; it makes no DPS or gear changes. Keep cached simulations and rebuild published payloads with the current provenance.
+
+
+Beta43 promotes the already incorporated source 775eed4e42d7f4cad5012328000edf189446cee8 to its new official stable tag v1.0.42. ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT now all identify that commit. No source, protocol, gear or model changes from beta42; no new proc evidence. Refreshed the helper label, package metadata and public provenance. Preserve all existing settings and caches.
