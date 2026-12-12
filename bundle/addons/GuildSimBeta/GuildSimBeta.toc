@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: GuildSim Beta
 ## Notes: Native Retribution Paladin simulations, gear catalogs, optional GearMatic integration, weapon enchants, trinket pairs and encounter library.
-## Version: 0.2.0-beta.41
+## Version: 0.2.0-beta.42
 ## Dependencies: WowSimsExporter
 ## OptionalDeps: GearMatic, RetSimBridge
 ## SavedVariables: GuildSimBetaDB

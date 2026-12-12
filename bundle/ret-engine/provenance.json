@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "d52dd5aa61a8e0c0cae9e9b5151ced901159592f",
+  "upstream_commit": "775eed4e42d7f4cad5012328000edf189446cee8",
   "release_tag": "v1.0.41",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.41",
-  "guildRelease": "0.2.0-beta.41",
+  "guildRelease": "0.2.0-beta.42",
   "base_release_commit": "aef130751fa51322d9c94d91d5f6dfd7e8b6067e",
-  "patchDescription": "Official raid weapon rate measurements #1536 and merged spell hotfix data #1535 through push 115019. No open proposals.",
-  "merged_commit": "d52dd5aa61a8e0c0cae9e9b5151ced901159592f"
+  "patchDescription": "Official merged web CSV file naming #1539 and generated spell-name aliases #1540. Item database, mechanics and protocols unchanged. No open proposals.",
+  "merged_commit": "775eed4e42d7f4cad5012328000edf189446cee8"
 }

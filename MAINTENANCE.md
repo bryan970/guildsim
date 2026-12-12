@@ -19,7 +19,7 @@ The hourly Codex automation runs locally while the computer and Codex are availa
 
 ENGINE_COMMIT identifies the actual source and ENGINE_MERGED_COMMIT the incorporated official master commit. ENGINE_RELEASE_COMMIT identifies the stable tag beneath those merged changes. Update each pin deliberately. A merged change requires inspection and a tested signed package even when the stable tag is unchanged. Open proposals never activate automatically.
 
-Beta41 incorporates official merged source d52dd5aa61a8e0c0cae9e9b5151ced901159592f, including database #1525 and Heroism #1527. The records originally verified from proposal #1522 are now official upstream records. Keep all of them on future updates. The overlay file is empty; regenerate both public formats through engine/overlaydb when applying a future overlay.
+Beta41 incorporates official merged source 775eed4e42d7f4cad5012328000edf189446cee8, including database #1525 and Heroism #1527. The records originally verified from proposal #1522 are now official upstream records. Keep all of them on future updates. The overlay file is empty; regenerate both public formats through engine/overlaydb when applying a future overlay.
 
 
 Refresh every provenance field on a release: upstream_commit, merged_commit, release_tag, release_url, base_release_commit and guildRelease. The stable release commit can differ from the merged source commit. Compare protocol bytes against the actual prior source snapshot before deciding whether to regenerate bindings.
@@ -27,4 +27,7 @@ Refresh every provenance field on a release: upstream_commit, merged_commit, rel
 When a new source revision builds byte-identical native engines, old per-candidate simulations remain reusable. Rebuild published comparison payloads with current engine provenance. Their engineCommit must match the installed addon, or the addon correctly marks them stale. Include cached upgrades in the frozen public workflow checks.
 
 
-Beta41 includes stable v1.0.41 (aef130751fa51322d9c94d91d5f6dfd7e8b6067e) and official merged source d52dd5aa61a8e0c0cae9e9b5151ced901159592f. Raid-log weapon rates #1536 model Rotcleaver at measured 2 PPM and Abysswalker at measured 1.5 PPM. Other newly observed rates retain uncertainty labels. Merged hotfix #1535 updates spell data through push 115019. Protocol files are identical to beta40 and existing bindings are retained. Preserve all verified gear and personal settings.
+Beta41 includes stable v1.0.41 (aef130751fa51322d9c94d91d5f6dfd7e8b6067e) and official merged source 775eed4e42d7f4cad5012328000edf189446cee8. Raid-log weapon rates #1536 model Rotcleaver at measured 2 PPM and Abysswalker at measured 1.5 PPM. Other newly observed rates retain uncertainty labels. Merged hotfix #1535 updates spell data through push 115019. Protocol files are identical to beta40 and existing bindings are retained. Preserve all verified gear and personal settings.
+
+
+Beta42 incorporates official merged source 775eed4e42d7f4cad5012328000edf189446cee8. Changes since beta41 are web CSV file naming and generated spell-name aliases (Hexcalibur, Rotcleaver, Skyshatter and Yjnraathma). Item records, spell data, proc mechanics and protocols are identical to beta41. This release refreshes source provenance; it makes no DPS or gear changes. Keep cached simulations and rebuild published payloads with the current provenance.
