@@ -37,3 +37,6 @@ Beta43 promotes the already incorporated source 775eed4e42d7f4cad5012328000edf18
 
 
 Beta44 incorporates official merged source c6df075807515fcb287321ed494fa28d2f107108 over stable v1.0.42 (775eed4e42d7f4cad5012328000edf189446cee8). Merged #1541 fixes duplicate equipped rings/trinkets and suffix matching in the WoWSims website batch picker. GuildSim does not use that picker. No item, spell, proc, protocol or Ret rotation changes. Preserve GuildSim selected-slot comparisons and candidate caches; refresh result provenance for the new source pin.
+
+
+Beta45 promotes the already incorporated source c6df075807515fcb287321ed494fa28d2f107108 to official stable v1.0.43. Stable, actual and merged source pins now agree. No source, protocol, gear, proc, rotation or native binary changes from beta44. Refresh labels and signed metadata; keep all personal settings, selected-slot comparisons and cached candidate results.

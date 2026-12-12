@@ -1,9 +1,9 @@
 {
   "upstream_commit": "c6df075807515fcb287321ed494fa28d2f107108",
-  "release_tag": "v1.0.42",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.42",
-  "guildRelease": "0.2.0-beta.44",
-  "base_release_commit": "775eed4e42d7f4cad5012328000edf189446cee8",
-  "patchDescription": "Official merged web bulk-picker duplicate worn-ring/trinket and suffix fix #1541. No native mechanics, gear or protocol changes.",
+  "release_tag": "v1.0.43",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.43",
+  "guildRelease": "0.2.0-beta.45",
+  "base_release_commit": "c6df075807515fcb287321ed494fa28d2f107108",
+  "patchDescription": "Official stable v1.0.43 tags the exact source already included in beta44. No gear or model changes.",
   "merged_commit": "c6df075807515fcb287321ed494fa28d2f107108"
 }
