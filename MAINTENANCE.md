@@ -58,3 +58,6 @@ Beta50 incorporates official merged source fbf9bda9bc6c5f487b6dcd3ea24664e384c70
 
 
 Beta51 compares all item swaps with the equipped slot's enchant applied to both items. Candidate enchants never change the gear ranking; paired slots use their own baseline enchant. Item cache namespaces and payload policy are versioned so old unequal-enchant results and snapshots cannot be reused as current. Tooltips disclose the assumption. Preserve weapon caches, all viable catalog coverage, personal setup and fishing exclusions. Armor comparisons run first. The user authorized stopping the old run and restarting with this correction.
+
+
+Beta52 promotes already incorporated source fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9 to official stable v1.0.45. Stable, actual and merged source pins agree. No source, protocol, item, proc, Ret model or native binary changes. Preserve beta51 equal-slot-enchant handling, cache namespaces, tooltip disclosures and the active full-catalog run. Stage until idle; do not interrupt comparisons for this label refresh.

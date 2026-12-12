@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9` (stable v1.0.44 plus merged mage Frostbolt-rank correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9` (official stable v1.0.45). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9. ENGINE_RELEASE_COMMIT remains 09ff1b358ce507215275f1a429d74ef9694b6c68, the official stable v1.0.44 source. No open proposal is included.
+ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9, the official stable v1.0.45 source. No open proposal is included.
 
 
 
@@ -78,3 +78,6 @@ Beta50 incorporates official merged source fbf9bda9bc6c5f487b6dcd3ea24664e384c70
 
 
 Beta51 compares all item swaps with the equipped slot's enchant applied to both items. Candidate enchants never change the gear ranking; paired slots use their own baseline enchant. Item cache namespaces and payload policy are versioned so old unequal-enchant results and snapshots cannot be reused as current. Tooltips disclose the assumption. Preserve weapon caches, all viable catalog coverage, personal setup and fishing exclusions. Armor comparisons run first. The user authorized stopping the old run and restarting with this correction.
+
+
+Beta52 promotes already incorporated source fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9 to official stable v1.0.45. Stable, actual and merged source pins agree. No source, protocol, item, proc, Ret model or native binary changes. Preserve beta51 equal-slot-enchant handling, cache namespaces, tooltip disclosures and the active full-catalog run. Stage until idle; do not interrupt comparisons for this label refresh.
