@@ -2,8 +2,8 @@
   "upstream_commit": "09ff1b358ce507215275f1a429d74ef9694b6c68",
   "release_tag": "v1.0.44",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.44",
-  "guildRelease": "0.2.0-beta.47",
+  "guildRelease": "0.2.0-beta.48",
   "base_release_commit": "09ff1b358ce507215275f1a429d74ef9694b6c68",
-  "patchDescription": "Official stable v1.0.44 tags the exact source already included in beta46. Retains 21 weapon proc corrections and core fixes; no new model changes.",
+  "patchDescription": "All normal sim requests compare the complete viable Ret catalog; every viable swap gets final native bulk precision. Adds current raid loot source metadata. No upstream model change.",
   "merged_commit": "09ff1b358ce507215275f1a429d74ef9694b6c68"
 }

@@ -1,0 +1,1167 @@
+{
+  "checked": "2026-12-12",
+  "source": "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
+  "note": "Known reported drops, not proof of exhaustive boss discovery. Item stats and effects come from the pinned WoWSims database.",
+  "items": {
+    "278206": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278212": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278215": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278509": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278207": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278210": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278213": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278205": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278496": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278204": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278513": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278203": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278211": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278214": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278519": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278208": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278209": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278202": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "18202": {
+      "zoneId": 16597,
+      "otherName": "Bandalar"
+    },
+    "278247": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "279484": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278237": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278271": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278270": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278236": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278251": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "279486": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278250": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "279485": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278239": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278497": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278240": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "272403": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278248": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278511": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278238": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278253": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278217": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278216": {
+      "zoneId": 16597,
+      "otherName": "Ancient of Decay"
+    },
+    "278258": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278263": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278526": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278539": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278259": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278255": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278257": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278264": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278256": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "279489": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278268": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278520": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278267": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278254": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278266": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278498": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278269": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278218": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278260": {
+      "zoneId": 16597,
+      "otherName": "Time-Lost Battalion"
+    },
+    "278280": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278273": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278546": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278298": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278297": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278275": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278296": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278537": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278277": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278272": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278295": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278294": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278274": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278547": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "18203": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278220": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278219": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278278": {
+      "zoneId": 16597,
+      "otherName": "Sylvestris Dusksong"
+    },
+    "278417": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278421": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278425": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278514": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278420": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278422": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278508": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278413": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278510": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278418": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278416": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278424": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278414": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278503": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278426": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278419": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278227": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278226": {
+      "zoneId": 16597,
+      "otherName": "Old Gloomlurker"
+    },
+    "278432": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278504": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278441": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278442": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278431": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278434": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278435": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278545": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278430": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278438": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278428": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "279491": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278436": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "279492": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278439": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278433": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "280206": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278228": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "278440": {
+      "zoneId": 16597,
+      "otherName": "Gharalis the Abyssal"
+    },
+    "279030": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "279029": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "279028": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278450": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278453": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278449": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278505": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278445": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278474": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278463": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278229": {
+      "zoneId": 16597,
+      "otherName": "Kathris the Haunted"
+    },
+    "278302": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278524": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278538": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278299": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278307": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278500": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278300": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278310": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278308": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278303": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278309": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278306": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278301": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278311": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278304": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278221": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278305": {
+      "zoneId": 16597,
+      "otherName": "Anara Chillwind"
+    },
+    "278318": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278313": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278315": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278312": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278317": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278541": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278314": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278542": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278322": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278320": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278319": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278501": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278480": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278316": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "278222": {
+      "zoneId": 16597,
+      "otherName": "Elder Minderel"
+    },
+    "279042": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "279041": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "279040": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "278451": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "278410": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "278412": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "278502": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "278390": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "278389": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "278411": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "278224": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "16665": {
+      "zoneId": 16597,
+      "otherName": "Tracker Stillwind"
+    },
+    "279490": {
+      "zoneId": 16597,
+      "otherName": "Council of Thorns"
+    },
+    "278457": {
+      "zoneId": 16597,
+      "otherName": "Council of Thorns"
+    },
+    "279488": {
+      "zoneId": 16597,
+      "otherName": "Council of Thorns"
+    },
+    "278443": {
+      "zoneId": 16597,
+      "otherName": "Council of Thorns"
+    },
+    "278455": {
+      "zoneId": 16597,
+      "otherName": "Council of Thorns"
+    },
+    "278456": {
+      "zoneId": 16597,
+      "otherName": "Council of Thorns"
+    },
+    "278506": {
+      "zoneId": 16597,
+      "otherName": "Council of Thorns"
+    },
+    "278475": {
+      "zoneId": 16597,
+      "otherName": "Nythus the Dreambound"
+    },
+    "278394": {
+      "zoneId": 16597,
+      "otherName": "Nythus the Dreambound"
+    },
+    "278429": {
+      "zoneId": 16597,
+      "otherName": "Nythus the Dreambound"
+    },
+    "278473": {
+      "zoneId": 16597,
+      "otherName": "Nythus the Dreambound"
+    },
+    "278464": {
+      "zoneId": 16597,
+      "otherName": "Nythus the Dreambound"
+    },
+    "278395": {
+      "zoneId": 16597,
+      "otherName": "Nythus the Dreambound"
+    },
+    "278461": {
+      "zoneId": 16597,
+      "otherName": "Nythus the Dreambound"
+    },
+    "278405": {
+      "zoneId": 16597,
+      "otherName": "Nythus the Dreambound"
+    },
+    "279026": {
+      "zoneId": 16597,
+      "otherName": "The Wild King"
+    },
+    "279025": {
+      "zoneId": 16597,
+      "otherName": "The Wild King"
+    },
+    "279024": {
+      "zoneId": 16597,
+      "otherName": "The Wild King"
+    },
+    "278488": {
+      "zoneId": 16597,
+      "otherName": "The Wild King"
+    },
+    "280213": {
+      "zoneId": 16597,
+      "otherName": "The Wild King"
+    },
+    "278477": {
+      "zoneId": 16597,
+      "otherName": "The Wild King"
+    },
+    "279515": {
+      "zoneId": 16597,
+      "otherName": "Raid Trash"
+    },
+    "279514": {
+      "zoneId": 16597,
+      "otherName": "Raid Trash"
+    },
+    "279517": {
+      "zoneId": 16597,
+      "otherName": "Raid Trash"
+    },
+    "279516": {
+      "zoneId": 16597,
+      "otherName": "Raid Trash"
+    },
+    "279518": {
+      "zoneId": 16597,
+      "otherName": "Raid Trash"
+    },
+    "279513": {
+      "zoneId": 16597,
+      "otherName": "Raid Trash"
+    },
+    "278615": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "278607": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "18204": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "278657": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "279493": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "278616": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "278611": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "278656": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "278555": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "278666": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "277172": {
+      "zoneId": 16871,
+      "otherName": "Chillhowl"
+    },
+    "278960": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278959": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278962": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278947": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "279497": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278958": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278961": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278669": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278668": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278963": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "277175": {
+      "zoneId": 16871,
+      "otherName": "Elder Tangleclaw"
+    },
+    "278936": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278660": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278942": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278935": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278938": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278659": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278934": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "279496": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278939": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278664": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "277174": {
+      "zoneId": 16871,
+      "otherName": "Khalith the Dreadspinner"
+    },
+    "278929": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278933": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278931": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278928": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "279495": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278932": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278930": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278927": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278661": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278667": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "277178": {
+      "zoneId": 16871,
+      "otherName": "Well of Sorrow"
+    },
+    "278914": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "278662": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "279494": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "278918": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "278663": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "278920": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "278919": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "278921": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "278614": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "278658": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "277179": {
+      "zoneId": 16871,
+      "otherName": "Amethrax"
+    },
+    "279511": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279512": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "278992": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "17683": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "17414": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "22393": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279298": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279319": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279301": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279311": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279310": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279308": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "12717": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279322": {
+      "zoneId": 16871,
+      "otherName": "Raid Trash"
+    },
+    "279033": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "279032": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "279031": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "18205": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "278550": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "17078": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "279047": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "278549": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "278552": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "278548": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "278553": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "18813": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "17064": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "17068": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "228162": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "228166": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "278551": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "17075": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "17067": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "228165": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "22890": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "22891": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "21106": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "18423": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "18705": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    },
+    "17966": {
+      "zoneId": 2159,
+      "otherName": "Onyxia"
+    }
+  }
+}

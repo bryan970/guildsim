@@ -22,6 +22,12 @@ def database():
     for name in ['db.json','leftover_db.json']:
         for item in json.loads((BASE/'vendor/forever-master/assets/database'/name).read_text(encoding='utf-8'))['items']:
             if not is_fishing_gear(item):items[item['id']]=item
+    routes=BASE/'raid-loot-sources.json'
+    if routes.exists():
+        for ident,source in json.loads(routes.read_text(encoding='utf-8')).get('items',{}).items():
+            item=items.get(int(ident))
+            if item is not None and not item.get('sources'):
+                item['sources']=[{'drop':source}]
     return items
 
 def main():

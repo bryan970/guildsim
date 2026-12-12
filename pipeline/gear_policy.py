@@ -32,3 +32,26 @@ function ns.IsFishingGear(link,name)
     return name:find("%f[%a]fishing%f[%A]")~=nil or name:find("%f[%a]angler%f[%A]")~=nil or name:find("%f[%a]anglin%f[%A]")~=nil
 end
 """
+
+
+RET_STATS=frozenset({0,1,3,5,9,13,14,17,18,19,20,21,30,31,37})
+
+def viable_ret(item,suffix=0,suffixes=None):
+    """Exclude only gear with no represented Ret damage/mana benefit.
+
+    Unknown effects, sets and relics stay eligible rather than guessing their value.
+    This is a candidate filter, never an EP ranking or a minimum item-level cutoff.
+    """
+    if is_fishing_gear(item):return False
+    if item.get('type') in (12,14) or item.get('setName') or item.get('setId'):return True
+    if item.get('itemEffects') or item.get('procRate'):return True
+    scales=item.get('scalingOptions',{})
+    for scale in scales.values():
+        stats=scale.get('stats',{})
+        if any(float(stats.get(str(k),stats.get(k,0)) or 0)>0 for k in RET_STATS):return True
+        if scale.get('mobTypeStats'):return True
+        if scale.get('weaponDamageMax',0)>0:return True
+    values=(suffixes or {}).get(int(suffix),{}).get('stats',[])
+    if any(v>0 for k,v in enumerate(values) if k in RET_STATS):return True
+    # Missing stats are unknown, not evidence that an effect item is useless.
+    return not scales

@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.47**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.48**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -113,3 +113,6 @@ Beta46 incorporates official merged source 09ff1b358ce507215275f1a429d74ef9694b6
 
 
 Beta47 promotes the already incorporated source 09ff1b358ce507215275f1a429d74ef9694b6c68 to official stable v1.0.44. Stable, actual and merged source pins now agree. All 21 weapon rate corrections and core fixes shipped in beta46 are retained. No new source, protocol, gear, proc, rotation or native binary changes. Keep the corrected waiting-for-package message, personal settings and candidate caches.
+
+
+Beta48: every sim request compares the entire viable Ret item and two-handed weapon catalog, including known current raid loot. No limited-run checkbox or second optional pass. Fishing gear and unusable items stay excluded; damage/mana stats, set pieces, trinkets, relics and effects stay eligible. All viable swaps receive final native paired comparisons; matching caches remain reusable. Raid source discovery is incomplete and is not a claim that all server loot has been revealed.

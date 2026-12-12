@@ -78,7 +78,7 @@ def decode_result(raw, jobs):
     return rows
 
 
-def refine(config, character, scenario, jobs, work, before_batch=None):
+def refine(config, character, scenario, jobs, work, before_batch=None, after_batch=None):
     result = json.loads((BASE / 'output/result.json').read_text(encoding='utf-8'))
     identity = backend_identity(config)
     rows = {}
@@ -108,5 +108,6 @@ def refine(config, character, scenario, jobs, work, before_batch=None):
             decoded = decode_result(json.loads(pending.read_text(encoding='utf-8')), chunk)
             pending.replace(output)
         rows.update(decoded)
+        if after_batch:after_batch(decoded)
         print(f'WoWSims native bulk: {offset + len(chunk)}/{len(jobs)} final comparisons cached.', flush=True)
     return rows

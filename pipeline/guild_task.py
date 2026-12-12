@@ -6,6 +6,8 @@ from pathlib import Path
 def execute(workspace,full=False,target=False):
     os.environ['GUILDSIM_WORKSPACE']=str(Path(workspace).resolve())
     config=json.loads((Path(workspace)/'config.json').read_text(encoding='utf-8'))
+    # Every entry point, including old installed configurations, uses the whole viable catalog.
+    config.update(refresh_scope='all',item_catalog_mode='all',auto_full_catalog=False)
     os.environ['GUILDSIM_RACE']=config['character_race']
     import run,sim_progress,weapon_sims,item_sims,trinket_pairs,target_weights,refresh_scope
     import addon_maintenance
@@ -16,8 +18,5 @@ def execute(workspace,full=False,target=False):
     item_sims.refresh(config)
     trinket_pairs.refresh(config)
     target_weights.refresh()
-    if full:
-        complete=dict(config,refresh_scope='all')
-        weapon_sims.refresh(complete);item_sims.refresh(complete);trinket_pairs.refresh(complete)
     sim_progress.update('Ready to reload','All results saved. Use /reload to load them.',state='ready')
     return 0

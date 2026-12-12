@@ -66,3 +66,6 @@ Beta46 incorporates official merged source 09ff1b358ce507215275f1a429d74ef9694b6
 
 
 Beta47 promotes the already incorporated source 09ff1b358ce507215275f1a429d74ef9694b6c68 to official stable v1.0.44. Stable, actual and merged source pins now agree. All 21 weapon rate corrections and core fixes shipped in beta46 are retained. No new source, protocol, gear, proc, rotation or native binary changes. Keep the corrected waiting-for-package message, personal settings and candidate caches.
+
+
+Beta48: every sim request compares the entire viable Ret item and two-handed weapon catalog, including known current raid loot. No limited-run checkbox or second optional pass. Fishing gear and unusable items stay excluded; damage/mana stats, set pieces, trinkets, relics and effects stay eligible. All viable swaps receive final native paired comparisons; matching caches remain reusable. Raid source discovery is incomplete and is not a claim that all server loot has been revealed.

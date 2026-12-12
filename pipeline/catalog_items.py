@@ -21,7 +21,7 @@ SCREEN=100
 REFINE=1000
 FINAL=12500
 CHUNK=128
-REFINEMENT_VERSION=4
+REFINEMENT_VERSION=5
 
 
 def refinement_shortlist(native, jobs, per_slot=24, variants_per_item=2):
@@ -44,6 +44,9 @@ def refinement_shortlist(native, jobs, per_slot=24, variants_per_item=2):
 
 
 def candidates(db,professions):
+    from gear_policy import viable_ret
+    path=BASE/'vendor/forever-master/assets/database/db.json'
+    suffixes={r['id']:r for r in json.loads(path.read_text(encoding='utf-8')).get('randomSuffixes',[])} if path.exists() else {}
     specs={};excluded={}
     for item_id,item in db.items():
         if item.get('type') not in items.SLOTS:continue
@@ -51,8 +54,11 @@ def candidates(db,professions):
         for option in item.get('randomSuffixOptions') or [0]:
             suffix=option.get('id',0) if isinstance(option,dict) else option
             spec={'id':item_id,'randomSuffix':suffix,'enchant':0}
-            if item.get('phase',1)!=1:
+            live_raid=source_zones(item)&{2159,16597,16871}
+            if item.get('phase',1)!=1 and not live_raid:
                 excluded[items.item_key(spec)]='Outside the current verified Forever phase catalog';continue
+            if not viable_ret(item,suffix,suffixes):
+                excluded[items.item_key(spec)]='No represented Ret damage, mana, set or item-effect benefit';continue
             _,why=items.validate(spec,db,professions)
             if why:excluded[str(item_id)+':'+str(suffix)+':0']=why
             else:specs[items.item_key(spec)]=spec
@@ -256,14 +262,14 @@ def refresh(config,force=False,publish=True):
         labels=sorted(jobs,key=lambda label:catalog_order(label,db,priority_zones))
         priority=[label for label in labels if label!='baseline' and source_zones(db[int(label.split(':')[0])])&priority_zones] if not quick else []
         if priority:
-            compute(priority,REFINE,'Equipment catalog - priority dungeon loot')
+            compute(priority,REFINE,'Equipment catalog - priority raid and dungeon loot')
             publish_rows()
         for offset in range(0,len(labels),2048):
             changed=compute(labels[offset:offset+2048],REFINE if quick else SCREEN,'Quick comparisons - equipped, bags and farming targets' if quick else 'Equipment catalog — every compatible item',offset,len(labels))
             if changed or offset==0:publish_rows()
-        near=refinement_shortlist(native,jobs)
-        print(f'Streamlined refinement: {len(near)} item-slot candidates; every catalog variant retains its screening result.',flush=True)
-        compute(near,REFINE,'Equipment catalog — refine possible upgrades')
+        near=refinement_shortlist(native,jobs) if quick else [label for label in labels if label!='baseline']
+        print(f'Final precision: {len(near)} viable item-slot comparisons selected.',flush=True)
+        if quick or backend=='legacy':compute(near,REFINE,'Equipment catalog — refine possible upgrades')
         publish_rows()
         best={}
         for key,choices in variants.items():
@@ -280,18 +286,24 @@ def refresh(config,force=False,publish=True):
             for score,label in ranked:
                 row=native[label];error=1.96*math.sqrt(row['stdev']**2/row['iterations']+baseline['stdev']**2/baseline['iterations'])
                 if score>error:finalists.add(label)
+        if not quick:finalists=set(jobs)
         if backend!='legacy':
             def check_capture():
                 _,latest=run.latest(config)
                 if run.model_identity(latest,'current')!=identity:
                     from catalog_weapons import SupersededCapture
                     raise SupersededCapture('Combat gear changed; native bulk chunks preserved for this setup.')
-            selected=[{'label':label,'equipment':jobs[label]} for label in sorted(finalists) if label!='baseline' and not (quick and native[label].get('backend')=='wowsims-bulk')]
+            selected=[{'label':label,'equipment':jobs[label]} for label in sorted(finalists,key=lambda label:catalog_order(label,db,priority_zones)) if label!='baseline' and not (quick and native[label].get('backend')=='wowsims-bulk')]
             bulk_config=dict(config,bulk_chunk_size=1) if quick else config
-            for label,row in bulk_bridge.refine(bulk_config,character,sc,selected,work,check_capture).items():
-                native[label]=row
-                store.execute('INSERT OR REPLACE INTO results VALUES (?,?,?)',(label,row['iterations'],json.dumps(row)))
-            store.commit()
+            last_publish=[time.monotonic()]
+            def save_batch(rows):
+                for label,row in rows.items():
+                    native[label]=row
+                    store.execute('INSERT OR REPLACE INTO results VALUES (?,?,?)',(label,row['iterations'],json.dumps(row)))
+                store.commit()
+                if time.monotonic()-last_publish[0]>=30:
+                    publish_rows();last_publish[0]=time.monotonic()
+            bulk_bridge.refine(bulk_config,character,sc,selected,work,check_capture,after_batch=save_batch)
         else:
             compute(sorted(finalists),FINAL,'Equipment catalog — final slot leaders')
         payload=publish_rows(True);store.close()

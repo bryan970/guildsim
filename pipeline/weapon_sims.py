@@ -27,7 +27,7 @@ def catalog_specs(db):
         if (item.get('handType')!=4 or item.get('weaponType') not in (1,4,6,9)
             or (item.get('classAllowlist') and 2 not in item['classAllowlist'])
             or item.get('reqLvl',0)>60 or not usable_faction(item.get('factionRestriction',0))):continue
-        if item.get('phase',1)!=1 and item_id not in verified:continue
+        if item.get('phase',1)!=1 and item_id not in verified and not any(s.get('drop',{}).get('zoneId') in (2159,16597,16871) for s in item.get('sources',[])):continue
         for suffix in item.get('randomSuffixOptions') or [0]:
             out.append({'id':item_id,'randomSuffix':suffix.get('id',0) if isinstance(suffix,dict) else suffix})
     return out

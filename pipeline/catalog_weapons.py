@@ -97,7 +97,7 @@ def refresh(config,force=False,publish=True):
     catalog_hash=hashlib.sha256(json.dumps(choices,sort_keys=True).encode()).hexdigest()
     engine_hash=hashlib.sha256((BASE/'retlocal.exe').read_bytes()).hexdigest()
     backend=bulk_bridge.backend_identity(config)
-    identity=[run.model_identity(character,'current'),scenario,catalog_hash,engine_hash,w.SCREEN_ITERATIONS,w.REFINE_ITERATIONS,2,config.get('mount_trinket_ids',[]),backend,quick,3]
+    identity=[run.model_identity(character,'current'),scenario,catalog_hash,engine_hash,w.SCREEN_ITERATIONS,w.REFINE_ITERATIONS,2,config.get('mount_trinket_ids',[]),backend,quick,4]
     fingerprint=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
     state=BASE/'output/weapons.json'
     if state.exists() and not force:
@@ -155,7 +155,7 @@ def refresh(config,force=False,publish=True):
         if backend!='legacy' and not quick:
             leaders=sorted((label for label,row in results.items() if row.get('dps',0)>0),key=lambda label:results[label]['dps'],reverse=True)[:10]
             final_labels=set(leaders) | {label for label,spec in context_choices.items() if spec['id'] in w.SEEDS or spec['id'] in (12583,12969,13163)}
-            final_labels.discard(basekey)
+            final_labels=set(context_choices)-{basekey}
             def check_capture():
                 _,latest=run.latest(config)
                 if run.model_identity(latest,'current')!=current_config['_captureIdentity']:

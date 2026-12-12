@@ -54,3 +54,42 @@ class ItemSlotPayloadTests(unittest.TestCase):
         lua=LuaRuntime(unpack_returned_tuples=True);ns=lua.table();lua.execute(text,'GuildSimBeta',ns)
         row=ns['itemResults']['items']['99:0:0'].alternatives[2]
         self.assertEqual(row.inventorySlot,12);self.assertEqual(row.delta,-2);self.assertEqual(row.iterations,12500);self.assertTrue(row.uncertain)
+
+
+class ExhaustiveCatalogTests(unittest.TestCase):
+    def test_viability_keeps_offense_sets_effects_and_rejects_fishing(self):
+        from gear_policy import viable_ret
+        def gear(stats,**kw):return dict(type=6,scalingOptions={'0':{'stats':stats}},**kw)
+        self.assertTrue(viable_ret(gear({'0':1})))
+        self.assertTrue(viable_ret(gear({'3':10})))
+        self.assertFalse(viable_ret(gear({'2':10,'35':20})))
+        self.assertTrue(viable_ret(gear({'2':10},setName='Soulforge Armor')))
+        self.assertTrue(viable_ret(gear({},itemEffects=[{'buffId':1}])))
+        self.assertTrue(viable_ret(gear({},),7,{7:{'stats':[2]}}))
+        self.assertFalse(viable_ret(gear({'0':50},name='Lucky Fishing Hat')))
+
+    def test_current_raid_sources_and_onyxia_bracers_enter_full_catalog(self):
+        import catalog_items,build_prebis,browser_data
+        root=Path(__file__).parent/'bundle/ret-engine'
+        with patch.object(build_prebis,'BASE',root),patch.object(catalog_items,'BASE',root):
+            db=build_prebis.database();specs,_=catalog_items.candidates(db,{3,9})
+        self.assertIn('278549:0:0',specs)
+        bracers=db[278549]
+        self.assertEqual(bracers['scalingOptions']['0']['stats']['0'],22)
+        self.assertEqual(bracers['sources'][0]['drop']['zoneId'],2159)
+        self.assertEqual(browser_data.availability(bracers,set())[0],'available')
+        shown=browser_data.metadata(db,root)
+        self.assertIn('Onyxia',shown[278549][4])
+
+    def test_normal_task_promotes_legacy_quick_config_once_without_optional_second_pass(self):
+        import guild_task,tempfile,sys,json
+        from unittest.mock import Mock
+        modules={n:Mock() for n in ('run','sim_progress','weapon_sims','item_sims','trinket_pairs','target_weights','refresh_scope','addon_maintenance')}
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'config.json').write_text(json.dumps({'character_race':'Human','refresh_scope':'quick'}))
+            import os
+            with patch.dict(sys.modules,modules),patch.dict(os.environ,{}):
+                self.assertEqual(guild_task.execute(root,full=False),0)
+            for name in ('weapon_sims','item_sims','trinket_pairs'):
+                modules[name].refresh.assert_called_once()
+                self.assertEqual(modules[name].refresh.call_args.args[0]['refresh_scope'],'all')

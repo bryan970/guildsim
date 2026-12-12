@@ -17,10 +17,12 @@ class RetOnlyTests(unittest.TestCase):
         toc=(h.BASE/'addons/GuildSimBeta/GuildSimBeta.toc').read_text()
         self.assertNotIn('GuildSim.lua',toc);self.assertNotIn('TankSettings.lua',toc)
         self.assertFalse((h.BASE/'addons/GuildSimBeta/GuildSim.lua').exists())
-    def test_ret_bootstrap_disables_automatic_full_catalog(self):
+    def test_ret_bootstrap_uses_full_catalog_without_a_second_scheduled_run(self):
         import test_ret_runtime
         case=test_ret_runtime.RuntimeTests();case.setUp()
         try:
             work=r.bootstrap(case.entry,case.settings,h.BASE,case.state)
-            self.assertFalse(h.read_json(work/'config.json')['auto_full_catalog'])
+            config=h.read_json(work/'config.json')
+            self.assertEqual(config['refresh_scope'],'all')
+            self.assertFalse(config['auto_full_catalog'])
         finally:case.tearDown()
