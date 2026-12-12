@@ -40,3 +40,6 @@ Beta44 incorporates official merged source c6df075807515fcb287321ed494fa28d2f107
 
 
 Beta45 promotes the already incorporated source c6df075807515fcb287321ed494fa28d2f107108 to official stable v1.0.43. Stable, actual and merged source pins now agree. No source, protocol, gear, proc, rotation or native binary changes from beta44. Refresh labels and signed metadata; keep all personal settings, selected-slot comparisons and cached candidate results.
+
+
+Beta46 incorporates official merged source 09ff1b358ce507215275f1a429d74ef9694b6c68 over stable v1.0.43 (c6df075807515fcb287321ed494fa28d2f107108). Merged #1543 recounts 21 weapon proc rates including target-killing procs; #1545 corrects mana-regeneration row attribution; #1546 fixes no-defense-type proc-trigger damage to always hit without crits. Protocols are unchanged. Preserve verified gear and measured/observed labels. The helper says it is waiting for a tested package rather than claiming a build is running.

@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "c6df075807515fcb287321ed494fa28d2f107108",
+  "upstream_commit": "09ff1b358ce507215275f1a429d74ef9694b6c68",
   "release_tag": "v1.0.43",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.43",
-  "guildRelease": "0.2.0-beta.45",
+  "guildRelease": "0.2.0-beta.46",
   "base_release_commit": "c6df075807515fcb287321ed494fa28d2f107108",
-  "patchDescription": "Official stable v1.0.43 tags the exact source already included in beta44. No gear or model changes.",
-  "merged_commit": "c6df075807515fcb287321ed494fa28d2f107108"
+  "patchDescription": "Official merged 21 weapon proc recount #1543, mana reporting fix #1545 and proc-trigger damage hit-table correction #1546. No open proposals.",
+  "merged_commit": "09ff1b358ce507215275f1a429d74ef9694b6c68"
 }

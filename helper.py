@@ -26,10 +26,10 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.45'
+VERSION = '0.2.0-beta.46'
 ENGINE_VERSION = 'v1.0.43'
-ENGINE_COMMIT = 'c6df075807515fcb287321ed494fa28d2f107108'
-ENGINE_MERGED_COMMIT = 'c6df075807515fcb287321ed494fa28d2f107108'
+ENGINE_COMMIT = '09ff1b358ce507215275f1a429d74ef9694b6c68'
+ENGINE_MERGED_COMMIT = '09ff1b358ce507215275f1a429d74ef9694b6c68'
 ENGINE_RELEASE_COMMIT = 'c6df075807515fcb287321ed494fa28d2f107108'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
 STATE = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'GuildSimBeta'
@@ -581,7 +581,7 @@ class App:
         elif self.checking_update:self.update_note.set('Checking the latest Ret model and GuildSim release...')
         elif self.engine_info.get('status')=='unavailable':self.update_note.set('Update check unavailable. Your installed model is ready to use; we will retry.')
         elif self.engine_info.get('newer'):self.update_note.set('WoWSims '+self.engine_info['latest']+' is out. A compatible GuildSim package is not ready yet.')
-        elif self.engine_info.get('mergedNewer'):self.update_note.set('WoWSims has new merged changes. A tested GuildSim package is being prepared; your installed model remains active.')
+        elif self.engine_info.get('mergedNewer'):self.update_note.set('WoWSims has new merged changes. Waiting for a tested GuildSim package; your installed model is ready to use.')
         elif self.engine_info.get('status')=='ok':
             last=read_json(STATE/'last-update.json',{})
             self.update_note.set('Up to date. Installed '+VERSION+'; use /reload in WoW.' if last.get('version')==VERSION and last.get('reloadRequired') else ('Up to date. Tested updates install automatically when comparisons are idle.' if self.settings.get('auto_install_updates',False) else 'Up to date. Updates wait for you to select Install update.'))

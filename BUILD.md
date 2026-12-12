@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `c6df075807515fcb287321ed494fa28d2f107108` (official stable v1.0.43). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `09ff1b358ce507215275f1a429d74ef9694b6c68` (v1.0.43 plus official merged proc and core fixes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are c6df075807515fcb287321ed494fa28d2f107108, the official stable v1.0.43 source. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 09ff1b358ce507215275f1a429d74ef9694b6c68. ENGINE_RELEASE_COMMIT is c6df075807515fcb287321ed494fa28d2f107108, the official stable v1.0.43 source. No open proposal is included.
 
 
 
@@ -60,3 +60,6 @@ Beta44 incorporates official merged source c6df075807515fcb287321ed494fa28d2f107
 
 
 Beta45 promotes the already incorporated source c6df075807515fcb287321ed494fa28d2f107108 to official stable v1.0.43. Stable, actual and merged source pins now agree. No source, protocol, gear, proc, rotation or native binary changes from beta44. Refresh labels and signed metadata; keep all personal settings, selected-slot comparisons and cached candidate results.
+
+
+Beta46 incorporates official merged source 09ff1b358ce507215275f1a429d74ef9694b6c68 over stable v1.0.43 (c6df075807515fcb287321ed494fa28d2f107108). Merged #1543 recounts 21 weapon proc rates including target-killing procs; #1545 corrects mana-regeneration row attribution; #1546 fixes no-defense-type proc-trigger damage to always hit without crits. Protocols are unchanged. Preserve verified gear and measured/observed labels. The helper says it is waiting for a tested package rather than claiming a build is running.
