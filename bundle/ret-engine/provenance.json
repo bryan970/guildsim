@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "8fc7a0be09abc6fcd25379b3dfe5483a134f960a",
+  "upstream_commit": "fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9",
   "release_tag": "v1.0.44",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.44",
-  "guildRelease": "0.2.0-beta.49",
+  "guildRelease": "0.2.0-beta.50",
   "base_release_commit": "09ff1b358ce507215275f1a429d74ef9694b6c68",
-  "patchDescription": "Official merged mage UI hit-cap correction #1549. Ret mechanics, item records, procs and protocols unchanged; retains exhaustive viable catalog defaults.",
-  "merged_commit": "8fc7a0be09abc6fcd25379b3dfe5483a134f960a"
+  "patchDescription": "Official merged mage-only lower-rank Frostbolt Winter's Chill correction #1550. Ret model and item database unchanged; exhaustive catalog defaults retained.",
+  "merged_commit": "fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9"
 }
