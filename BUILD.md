@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `9f3117c49f5d12b734d5ed379c665fb838663cc1` (stable v1.0.46 plus merged spell-roll correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `953866f6f16ee4bddaa25630d6eb3829848cf175` (stable v1.0.46 plus merged item-rate correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 9f3117c49f5d12b734d5ed379c665fb838663cc1. ENGINE_RELEASE_COMMIT remains b493565a7fd2627997bb742643b360eb11ef4d6d, the official stable v1.0.46 source. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 953866f6f16ee4bddaa25630d6eb3829848cf175. ENGINE_RELEASE_COMMIT remains b493565a7fd2627997bb742643b360eb11ef4d6d, the official stable v1.0.46 source. No open proposal is included.
 
 
 
@@ -90,3 +90,6 @@ Beta54 promotes the already incorporated source b493565a7fd2627997bb742643b360eb
 
 
 Beta55 incorporates official merged source 9f3117c49f5d12b734d5ed379c665fb838663cc1 over stable v1.0.46. Spell-school hits now roll base and bonus power independently, with rounded base rolls and separate rolls per area target. Ret Judgements, Exorcism, Hammer of Wrath and shared item damage use the corrected model. Item database, proc rates and protocols are unchanged; existing generated bindings retained. Some Paladin damage-spread evidence remains open upstream. Preserve observed-rate labels, equal enchants, exhaustive catalogue coverage and all personal settings. Stage until idle; do not interrupt active comparisons.
+
+
+Beta56 incorporates official merged source 953866f6f16ee4bddaa25630d6eb3829848cf175 over beta55 and stable v1.0.46. Deathbringer changes from assumed 1 PPM to observed 2 PPM, with its uncertainty label retained. This one-handed axe remains excluded from the Ret two-handed catalogue. No new gear IDs or protocols. Retains the beta55 spell-roll correction and all previous verified gear, equal enchants, full viable catalogue coverage, settings and caches. Stage until idle without interrupting active comparisons.

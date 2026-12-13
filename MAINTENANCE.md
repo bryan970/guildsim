@@ -70,3 +70,6 @@ Beta54 promotes the already incorporated source b493565a7fd2627997bb742643b360eb
 
 
 Beta55 incorporates official merged source 9f3117c49f5d12b734d5ed379c665fb838663cc1 over stable v1.0.46. Spell-school hits now roll base and bonus power independently, with rounded base rolls and separate rolls per area target. Ret Judgements, Exorcism, Hammer of Wrath and shared item damage use the corrected model. Item database, proc rates and protocols are unchanged; existing generated bindings retained. Some Paladin damage-spread evidence remains open upstream. Preserve observed-rate labels, equal enchants, exhaustive catalogue coverage and all personal settings. Stage until idle; do not interrupt active comparisons.
+
+
+Beta56 incorporates official merged source 953866f6f16ee4bddaa25630d6eb3829848cf175 over beta55 and stable v1.0.46. Deathbringer changes from assumed 1 PPM to observed 2 PPM, with its uncertainty label retained. This one-handed axe remains excluded from the Ret two-handed catalogue. No new gear IDs or protocols. Retains the beta55 spell-roll correction and all previous verified gear, equal enchants, full viable catalogue coverage, settings and caches. Stage until idle without interrupting active comparisons.
