@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `aedc2989f8d03515f6d7200dd56c0d093452cf47` (stable v1.0.48 plus merged database input metadata). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `72db81e866a6b309fe67fdd910b01fd91b480102` (stable v1.0.51 plus official merged encounter updates). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are aedc2989f8d03515f6d7200dd56c0d093452cf47. ENGINE_RELEASE_COMMIT remains 86fff891b75870d453de9d05cc3de18552f4dd4d, the official stable v1.0.48 source. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 72db81e866a6b309fe67fdd910b01fd91b480102. ENGINE_RELEASE_COMMIT remains 142a769c2f8f01f8647fe8384af83efdae5a968f, the official stable v1.0.51 source. No open proposal is included.
 
 
 
@@ -99,3 +99,8 @@ Beta57 incorporates official merged source 5bb3c7237b5ddb832b63d5a63fc9817455062
 
 
 Beta58 incorporates official merged source aedc2989f8d03515f6d7200dd56c0d093452cf47 over stable v1.0.48 at 86fff891b75870d453de9d05cc3de18552f4dd4d. New changes only affect the upstream website stop/results tour and spell-store build input metadata. Generated item/spell databases, native mechanics and protocols are unchanged. Preserve verified gear, equal slot enchants, exhaustive catalogue, observed uncertainty, personal setup and reusable caches. Stage until idle without interrupting active simulations.
+
+
+Beta59 incorporates official merged source 72db81e866a6b309fe67fdd910b01fd91b480102 over stable v1.0.51 at 142a769c2f8f01f8647fe8384af83efdae5a968f. Official queue, RNG, metric and Paladin seal optimizations reduce allocations. Measured boss tuning and an Onyxia first-ground-phase encounter are included. Holy preset changes add no Holy engine to this Ret-only suite. No item additions or proc-rate changes. Regenerate protobuf bindings for additive target and preset fields. Preserve personal scenarios, equal enchants, exhaustive catalogue, uncertainty labels and reusable caches. Stage until idle without interrupting active comparisons.
+
+Beta59 includes official #1558, which corrects the Holy healing snapshot after the measured raid-target changes. The previously failing gate must pass before publication. No local expected results or mechanics are edited.
