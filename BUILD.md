@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `5bb3c7237b5ddb832b63d5a63fc9817455062b92` (stable v1.0.47 plus merged regen optimizations). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `aedc2989f8d03515f6d7200dd56c0d093452cf47` (stable v1.0.48 plus merged database input metadata). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 5bb3c7237b5ddb832b63d5a63fc9817455062b92. ENGINE_RELEASE_COMMIT remains 953866f6f16ee4bddaa25630d6eb3829848cf175, the official stable v1.0.47 source. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are aedc2989f8d03515f6d7200dd56c0d093452cf47. ENGINE_RELEASE_COMMIT remains 86fff891b75870d453de9d05cc3de18552f4dd4d, the official stable v1.0.48 source. No open proposal is included.
 
 
 
@@ -96,3 +96,6 @@ Beta56 incorporates official merged source 953866f6f16ee4bddaa25630d6eb3829848cf
 
 
 Beta57 incorporates official merged source 5bb3c7237b5ddb832b63d5a63fc9817455062b92 over stable v1.0.47. Mana and energy regeneration use lazy tick credits, auras expire at their exact times, and dot actions/aura reads run with fewer allocations. Mana accounting includes channel and maximum-mana transitions. No new gear IDs, proc rates or protocol definitions. Retain existing bindings, observed uncertainty, equal enchants, exhaustive catalogue coverage, personal setup and caches. Stage until idle without interrupting active simulations.
+
+
+Beta58 incorporates official merged source aedc2989f8d03515f6d7200dd56c0d093452cf47 over stable v1.0.48 at 86fff891b75870d453de9d05cc3de18552f4dd4d. New changes only affect the upstream website stop/results tour and spell-store build input metadata. Generated item/spell databases, native mechanics and protocols are unchanged. Preserve verified gear, equal slot enchants, exhaustive catalogue, observed uncertainty, personal setup and reusable caches. Stage until idle without interrupting active simulations.

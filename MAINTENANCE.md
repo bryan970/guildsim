@@ -76,3 +76,6 @@ Beta56 incorporates official merged source 953866f6f16ee4bddaa25630d6eb3829848cf
 
 
 Beta57 incorporates official merged source 5bb3c7237b5ddb832b63d5a63fc9817455062b92 over stable v1.0.47. Mana and energy regeneration use lazy tick credits, auras expire at their exact times, and dot actions/aura reads run with fewer allocations. Mana accounting includes channel and maximum-mana transitions. No new gear IDs, proc rates or protocol definitions. Retain existing bindings, observed uncertainty, equal enchants, exhaustive catalogue coverage, personal setup and caches. Stage until idle without interrupting active simulations.
+
+
+Beta58 incorporates official merged source aedc2989f8d03515f6d7200dd56c0d093452cf47 over stable v1.0.48 at 86fff891b75870d453de9d05cc3de18552f4dd4d. New changes only affect the upstream website stop/results tour and spell-store build input metadata. Generated item/spell databases, native mechanics and protocols are unchanged. Preserve verified gear, equal slot enchants, exhaustive catalogue, observed uncertainty, personal setup and reusable caches. Stage until idle without interrupting active simulations.
