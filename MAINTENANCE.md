@@ -64,3 +64,6 @@ Beta52 promotes already incorporated source fbf9bda9bc6c5f487b6dcd3ea24664e384c7
 
 
 Beta53 incorporates official merged source b493565a7fd2627997bb742643b360eb11ef4d6d over stable v1.0.45. Prism of Duality now has an observed 2.8 cast-time PPM harmful-spell proc, equal Nature/Arcane selection and triple damage against Elf targets. Soulrip Staff uses observed 2.1 PPM but is not Paladin gear. Elf creature family added; regenerate protobuf bindings. No new gear IDs. Preserve observed-rate uncertainty, equal slot enchants, exhaustive catalogue, settings and valid caches. Stage until idle without interrupting the active run.
+
+
+Beta54 promotes the already incorporated source b493565a7fd2627997bb742643b360eb11ef4d6d to official stable v1.0.46. Stable, actual and merged source pins agree. No source, protocol, item, proc, Ret model or native binary changes from beta53. Retain observed Prism/Soulrip rates, Elf support, equal slot enchants, full viable catalogue coverage and reusable caches. Stage until idle without interrupting active comparisons.
