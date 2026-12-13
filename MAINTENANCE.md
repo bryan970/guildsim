@@ -67,3 +67,6 @@ Beta53 incorporates official merged source b493565a7fd2627997bb742643b360eb11ef4
 
 
 Beta54 promotes the already incorporated source b493565a7fd2627997bb742643b360eb11ef4d6d to official stable v1.0.46. Stable, actual and merged source pins agree. No source, protocol, item, proc, Ret model or native binary changes from beta53. Retain observed Prism/Soulrip rates, Elf support, equal slot enchants, full viable catalogue coverage and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta55 incorporates official merged source 9f3117c49f5d12b734d5ed379c665fb838663cc1 over stable v1.0.46. Spell-school hits now roll base and bonus power independently, with rounded base rolls and separate rolls per area target. Ret Judgements, Exorcism, Hammer of Wrath and shared item damage use the corrected model. Item database, proc rates and protocols are unchanged; existing generated bindings retained. Some Paladin damage-spread evidence remains open upstream. Preserve observed-rate labels, equal enchants, exhaustive catalogue coverage and all personal settings. Stage until idle; do not interrupt active comparisons.
