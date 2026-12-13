@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9",
+  "upstream_commit": "b493565a7fd2627997bb742643b360eb11ef4d6d",
   "release_tag": "v1.0.45",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.45",
-  "guildRelease": "0.2.0-beta.52",
+  "guildRelease": "0.2.0-beta.53",
   "base_release_commit": "fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9",
-  "patchDescription": "Promote already incorporated source to official stable v1.0.45. No Ret mechanics or native binary changes; retain beta51 equal-slot-enchant and exhaustive catalogue policies.",
-  "merged_commit": "fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9"
+  "patchDescription": "Beta53 incorporates official merged source b493565a7fd2627997bb742643b360eb11ef4d6d over stable v1.0.45. Prism of Duality now has an observed 2.8 cast-time PPM harmful-spell proc, equal Nature/Arcane selection and triple damage against Elf targets. Soulrip Staff uses observed 2.1 PPM but is not Paladin gear. Elf creature family added; regenerate protobuf bindings. No new gear IDs. Preserve observed-rate uncertainty, equal slot enchants, exhaustive catalogue, settings and valid caches. Stage until idle without interrupting the active run.",
+  "merged_commit": "b493565a7fd2627997bb742643b360eb11ef4d6d"
 }

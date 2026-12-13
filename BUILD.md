@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9` (official stable v1.0.45). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `b493565a7fd2627997bb742643b360eb11ef4d6d` (stable v1.0.45 plus merged item proc models). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9, the official stable v1.0.45 source. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are b493565a7fd2627997bb742643b360eb11ef4d6d. ENGINE_RELEASE_COMMIT remains fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9, the official stable v1.0.45 source. No open proposal is included.
 
 
 
@@ -81,3 +81,6 @@ Beta51 compares all item swaps with the equipped slot's enchant applied to both 
 
 
 Beta52 promotes already incorporated source fbf9bda9bc6c5f487b6dcd3ea24664e384c703d9 to official stable v1.0.45. Stable, actual and merged source pins agree. No source, protocol, item, proc, Ret model or native binary changes. Preserve beta51 equal-slot-enchant handling, cache namespaces, tooltip disclosures and the active full-catalog run. Stage until idle; do not interrupt comparisons for this label refresh.
+
+
+Beta53 incorporates official merged source b493565a7fd2627997bb742643b360eb11ef4d6d over stable v1.0.45. Prism of Duality now has an observed 2.8 cast-time PPM harmful-spell proc, equal Nature/Arcane selection and triple damage against Elf targets. Soulrip Staff uses observed 2.1 PPM but is not Paladin gear. Elf creature family added; regenerate protobuf bindings. No new gear IDs. Preserve observed-rate uncertainty, equal slot enchants, exhaustive catalogue, settings and valid caches. Stage until idle without interrupting the active run.
