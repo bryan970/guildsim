@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "cda92b2e9852fd057c79b1168334e43a9cd30902",
+  "upstream_commit": "adeb59d91b252d45bb1488750665573a1c717adc",
   "release_tag": "v1.0.56",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.56",
-  "guildRelease": "0.2.0-beta.70",
+  "guildRelease": "0.2.0-beta.71",
   "base_release_commit": "d739cb8e3429afdbf10bb7274eca918ec5fa8b6d",
-  "patchDescription": "Beta70 incorporates official merged Juju Flurry changes at cda92b2e9852fd057c79b1168334e43a9cd30902 over stable v1.0.56. Weapon damage helpers apply the faster, lighter swing adjustment consistently, including Seal of the Crusader. Juju Flurry is available without changing personal consumables. The reviewed PR1582 hotfix is merged without conflicts and all 362 corrected item records are preserved exactly. Three spell effects and the importer correction remain. Bindings are retained after byte-identical protocol checks. Preserve equal enchants, exhaustive catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting the active raid catalogue rerun.",
-  "merged_commit": "cda92b2e9852fd057c79b1168334e43a9cd30902",
+  "patchDescription": "Beta71 incorporates official merged source adeb59d91b252d45bb1488750665573a1c717adc over stable v1.0.56. Raid hotfix #1582 is merged upstream. The complete database and generated combat spell data are identical to beta70, preserving all 362 corrected raid items. The importer handles identical cache records using the later file position. Website changes clarify mana event labels and prevent clipped timeline tooltips. No Ret model, item stat, proc rate or protocol changes from beta70. Keep existing bindings, equal enchants, exhaustive catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "adeb59d91b252d45bb1488750665573a1c717adc",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -15,6 +15,8 @@
     "raidItemPush": 114977,
     "baseCommit": "d739cb8e3429afdbf10bb7274eca918ec5fa8b6d",
     "mergeTool": "engine/overlays/apply_raid_hotfix.py",
-    "manifest": "engine/overlays/raid-hotfix-1582-files.json"
+    "manifest": "engine/overlays/raid-hotfix-1582-files.json",
+    "status": "Merged upstream",
+    "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   }
 }
