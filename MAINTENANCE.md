@@ -96,3 +96,6 @@ Beta62 incorporates official merged source 5d7df500f41698fb7bee6680962767cc1cd22
 
 
 Beta63 incorporates official merged source 8adde720f85d9f22c6a02b4e79b1950440d2e24d over stable v1.0.52. The upstream website importer names an unreadable profession in its error message. GuildSim does not use that website importer. No item, proc, native model or protocol changes. Retain verified gear, equal slot enchants, exhaustive catalogue, uncertainty labels, personal scenarios and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta64 promotes already incorporated official source 8adde720f85d9f22c6a02b4e79b1950440d2e24d to stable v1.0.53. Actual, merged and stable source pins agree. No item, proc, protocol or native model changes from beta63. Retain Bracers of the Unmade King and verified proc data, equal slot enchants, full viable catalogue, uncertainty labels, personal scenarios and caches. Stage until idle without interrupting comparisons.
