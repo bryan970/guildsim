@@ -1,6 +1,8 @@
 {
   "checked": "2026-12-14",
-  "sourceCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "mergedCommit": "d739cb8e3429afdbf10bb7274eca918ec5fa8b6d",
-  "status": "All prior verified gear retained. Reviewed user-authorized PR1582 data is incorporated in actual source; preserve until upstream supersedes it."
+  "sourceCommit": "cda92b2e9852fd057c79b1168334e43a9cd30902",
+  "mergedCommit": "cda92b2e9852fd057c79b1168334e43a9cd30902",
+  "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
+  "hotfixBaseCommit": "d739cb8e3429afdbf10bb7274eca918ec5fa8b6d",
+  "status": "PR1582 retained by conflict-rejecting merge. All prior verified gear retained."
 }

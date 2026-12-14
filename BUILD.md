@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `ec42bd7a3d745f0c1d15307345b7112d498dc1e3` (stable v1.0.56 plus reviewed raid hotfix #1582). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `cda92b2e9852fd057c79b1168334e43a9cd30902` (stable v1.0.56 plus merged Juju Flurry changes and reviewed raid hotfix #1582). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT is ec42bd7a3d745f0c1d15307345b7112d498dc1e3. ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are d739cb8e3429afdbf10bb7274eca918ec5fa8b6d, the official stable v1.0.56 source. Reviewed proposal #1582 supplies the requested verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are cda92b2e9852fd057c79b1168334e43a9cd30902. ENGINE_RELEASE_COMMIT remains d739cb8e3429afdbf10bb7274eca918ec5fa8b6d, the official stable v1.0.56 source. Reviewed proposal #1582 supplies the requested verified raid hotfix data.
 
 
 
@@ -134,3 +134,9 @@ Beta68 incorporates official stable v1.0.55 at 3e9640d89ed44931b70a16ec22a73e011
 
 
 Beta69 includes stable v1.0.56 and the user-requested, reviewed raid item hotfix from proposal #1582 at ec42bd7a3d745f0c1d15307345b7112d498dc1e3. Corrected hotfix ordering prevents stale synthetic cache rows from overwriting newer server data. The database changes 362 existing items, including 287 item-level increases, five weapon speeds and three spell effects. No new item IDs. Regenerate protobuf bindings for the additive raid-filter field. Stable and merged pins remain d739cb8e3429afdbf10bb7274eca918ec5fa8b6d. Keep measured and observed proc labels, equal slot enchants, exhaustive viable catalogue, personal choices and cached history. The user authorized stopping the obsolete run and restarting with corrected stats.
+
+
+Before building, preserve PR1582 with `python engine/overlays/apply_raid_hotfix.py --base <d739cb8-source> --hotfix <ec42bd7-source> --target engine/upstream --manifest engine/overlays/raid-hotfix-1582-files.json`. The merge rejects conflicting rows or text. Run `go run -tags=with_db ./overlaydb --root upstream/assets/database` from engine to rebuild both database formats. This retains encounters, current consumables and verified raid item stats.
+
+
+Beta70 incorporates official merged Juju Flurry changes at cda92b2e9852fd057c79b1168334e43a9cd30902 over stable v1.0.56. Weapon damage helpers apply the faster, lighter swing adjustment consistently, including Seal of the Crusader. Juju Flurry is available without changing personal consumables. The reviewed PR1582 hotfix is merged without conflicts and all 362 corrected item records are preserved exactly. Three spell effects and the importer correction remain. Bindings are retained after byte-identical protocol checks. Preserve equal enchants, exhaustive catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting the active raid catalogue rerun.

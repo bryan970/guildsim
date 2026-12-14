@@ -34,7 +34,7 @@ def run():
     shutil.copytree(HERE/'.github',source/'.github',dirs_exist_ok=True)
     shutil.copy2(HERE/'engine/main.go',source/'engine/main.go')
     for folder in ('ret','bulk','launcher','setup','trust','signrelease','overlays','overlaydb','conditions'):
-        shutil.copytree(HERE/'engine'/folder,source/'engine'/folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('payload.zip','update.json','update.json.sig'))
+        shutil.copytree(HERE/'engine'/folder,source/'engine'/folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('payload.zip','update.json','update.json.sig','__pycache__','*.pyc'))
     shutil.copytree(HERE/'pipeline',source/'pipeline',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copy2(HERE/'README.md',RELEASE/'README.md')
     shutil.copy2(HERE/'BUILD.md',source/'BUILD.md')
@@ -61,7 +61,7 @@ def run():
         if p.exists():shutil.copy2(p,licenses/(label+'.txt'))
     boot=HERE.parent/'guild-build-venv/Lib/site-packages/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt'
     if boot.exists():shutil.copy2(boot,licenses/'PyInstaller.txt')
-    (licenses/'NOTICE.txt').write_text('Bundled components\n\nWoWSims Forever v1.0.56 plus reviewed raid hotfix #1582 (MIT), commit ec42bd7a3d745f0c1d15307345b7112d498dc1e3.\nWowSimsExporter v3.2.11 (MIT); embedded libraries retain notices in addon/Libs.\nCPython 3.13.3 (PSF and included third-party licenses).\nTcl/Tk 8.6.15 (notices included in Python.txt and Tk.txt).\nOpenSSL 3.0.16 (Apache 2.0 terms included in Python.txt).\nGo 1.27.4 runtime (BSD). Google Protobuf v1.36.12 (BSD).\nPyInstaller 6.22.3 bootloader (GPL with distribution exception; PyInstaller.txt).\n',encoding='utf-8')
+    (licenses/'NOTICE.txt').write_text('Bundled components\n\nWoWSims Forever v1.0.56 plus reviewed raid hotfix #1582 (MIT), commit cda92b2e9852fd057c79b1168334e43a9cd30902.\nWowSimsExporter v3.2.11 (MIT); embedded libraries retain notices in addon/Libs.\nCPython 3.13.3 (PSF and included third-party licenses).\nTcl/Tk 8.6.15 (notices included in Python.txt and Tk.txt).\nOpenSSL 3.0.16 (Apache 2.0 terms included in Python.txt).\nGo 1.27.4 runtime (BSD). Google Protobuf v1.36.12 (BSD).\nPyInstaller 6.22.3 bootloader (GPL with distribution exception; PyInstaller.txt).\n',encoding='utf-8')
     sums=RELEASE/'SHA256SUMS.txt'
     sums.unlink(missing_ok=True)
     manifest(RELEASE)
