@@ -105,3 +105,6 @@ Beta65 incorporates official merged source fe8d17ea5a0b20e7a240739cdeaef6c820d7e
 
 
 Beta66 incorporates official stable v1.0.54 at 0f8644400191e196ec8321157007daa18a5b5746. Raid loot sources are added for 216 existing items. Phase metadata changes for 21 items. No new item IDs, item stats, proc rates, native mechanics or protocols changed from beta65. Ring of Feral Hunger gains its Barrow Deeps trash source. Retain observed proc uncertainty, verified gear, equal slot enchants, exhaustive catalogue coverage, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta67 incorporates official merged source 9b898b2f5ac957217d5ae44e20585bb05aceca0b over stable v1.0.54. Weapon Spell Power has current raid formula sources. Four Dust to Dust off-hand and shield enchants become phase 1. Unavailable Molten Core drop routes are removed. Eskhandars Right Claw gains its Hyjal source. No new gear IDs, item stats, proc rates, native mechanics or protocols changed. Preserve verified gear, equal slot enchants, exhaustive catalogue, observed uncertainty, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

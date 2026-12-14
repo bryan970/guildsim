@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.66**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.67**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to official stable v1.0.54, commit `0f8644400191e196ec8321157007daa18a5b5746`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.54 plus official merged updates, commit `9b898b2f5ac957217d5ae44e20585bb05aceca0b`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -172,3 +172,6 @@ Beta65 incorporates official merged source fe8d17ea5a0b20e7a240739cdeaef6c820d7e
 
 
 Beta66 incorporates official stable v1.0.54 at 0f8644400191e196ec8321157007daa18a5b5746. Raid loot sources are added for 216 existing items. Phase metadata changes for 21 items. No new item IDs, item stats, proc rates, native mechanics or protocols changed from beta65. Ring of Feral Hunger gains its Barrow Deeps trash source. Retain observed proc uncertainty, verified gear, equal slot enchants, exhaustive catalogue coverage, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta67 incorporates official merged source 9b898b2f5ac957217d5ae44e20585bb05aceca0b over stable v1.0.54. Weapon Spell Power has current raid formula sources. Four Dust to Dust off-hand and shield enchants become phase 1. Unavailable Molten Core drop routes are removed. Eskhandars Right Claw gains its Hyjal source. No new gear IDs, item stats, proc rates, native mechanics or protocols changed. Preserve verified gear, equal slot enchants, exhaustive catalogue, observed uncertainty, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
