@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `9b898b2f5ac957217d5ae44e20585bb05aceca0b` (stable v1.0.54 plus official merged source corrections). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `3e9640d89ed44931b70a16ec22a73e01122b3093` (official stable v1.0.55). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 9b898b2f5ac957217d5ae44e20585bb05aceca0b. ENGINE_RELEASE_COMMIT remains 0f8644400191e196ec8321157007daa18a5b5746, the official stable v1.0.54 source. No open proposal is included.
+ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are 3e9640d89ed44931b70a16ec22a73e01122b3093, the official stable v1.0.55 source. No open proposal is included.
 
 
 
@@ -128,3 +128,6 @@ Beta66 incorporates official stable v1.0.54 at 0f8644400191e196ec8321157007daa18
 
 
 Beta67 incorporates official merged source 9b898b2f5ac957217d5ae44e20585bb05aceca0b over stable v1.0.54. Weapon Spell Power has current raid formula sources. Four Dust to Dust off-hand and shield enchants become phase 1. Unavailable Molten Core drop routes are removed. Eskhandars Right Claw gains its Hyjal source. No new gear IDs, item stats, proc rates, native mechanics or protocols changed. Preserve verified gear, equal slot enchants, exhaustive catalogue, observed uncertainty, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta68 incorporates official stable v1.0.55 at 3e9640d89ed44931b70a16ec22a73e01122b3093. The weapon-rate recount includes Paladin logs and promotes ten rates to measured. Destiny changes from observed 1.05 to measured 1 PPM. Hexcalibur changes to measured 2 PPM and Treants Bane to measured 2.05 PPM. Windreaper gains an observed 2 PPM model. Other uncertain rates keep their labels. Warrior preset changes remain outside this Ret-only suite. No new item IDs or protocols. Preserve verified gear, equal slot enchants, exhaustive catalogue, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

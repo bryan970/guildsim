@@ -108,3 +108,6 @@ Beta66 incorporates official stable v1.0.54 at 0f8644400191e196ec8321157007daa18
 
 
 Beta67 incorporates official merged source 9b898b2f5ac957217d5ae44e20585bb05aceca0b over stable v1.0.54. Weapon Spell Power has current raid formula sources. Four Dust to Dust off-hand and shield enchants become phase 1. Unavailable Molten Core drop routes are removed. Eskhandars Right Claw gains its Hyjal source. No new gear IDs, item stats, proc rates, native mechanics or protocols changed. Preserve verified gear, equal slot enchants, exhaustive catalogue, observed uncertainty, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta68 incorporates official stable v1.0.55 at 3e9640d89ed44931b70a16ec22a73e01122b3093. The weapon-rate recount includes Paladin logs and promotes ten rates to measured. Destiny changes from observed 1.05 to measured 1 PPM. Hexcalibur changes to measured 2 PPM and Treants Bane to measured 2.05 PPM. Windreaper gains an observed 2 PPM model. Other uncertain rates keep their labels. Warrior preset changes remain outside this Ret-only suite. No new item IDs or protocols. Preserve verified gear, equal slot enchants, exhaustive catalogue, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
