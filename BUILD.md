@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `8adde720f85d9f22c6a02b4e79b1950440d2e24d` (official stable v1.0.53). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `fe8d17ea5a0b20e7a240739cdeaef6c820d7e201` (stable v1.0.53 plus official merged Splitter model). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 8adde720f85d9f22c6a02b4e79b1950440d2e24d. ENGINE_RELEASE_COMMIT is also 8adde720f85d9f22c6a02b4e79b1950440d2e24d, the official stable v1.0.53 source. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are fe8d17ea5a0b20e7a240739cdeaef6c820d7e201. ENGINE_RELEASE_COMMIT remains 8adde720f85d9f22c6a02b4e79b1950440d2e24d, the official stable v1.0.53 source. No open proposal is included.
 
 
 
@@ -119,3 +119,6 @@ Beta63 incorporates official merged source 8adde720f85d9f22c6a02b4e79b1950440d2e
 
 
 Beta64 promotes already incorporated official source 8adde720f85d9f22c6a02b4e79b1950440d2e24d to stable v1.0.53. Actual, merged and stable source pins agree. No item, proc, protocol or native model changes from beta63. Retain Bracers of the Unmade King and verified proc data, equal slot enchants, full viable catalogue, uncertainty labels, personal scenarios and caches. Stage until idle without interrupting comparisons.
+
+
+Beta65 incorporates official merged source fe8d17ea5a0b20e7a240739cdeaef6c820d7e201 over stable v1.0.53. Amalgamation Splitter gains an observed 2.1 PPM Split proc and triple damage when applied from the front. The rate remains provisional because it comes from two Paladin wearers. This one-handed axe stays excluded from the Ret two-handed catalogue. No new item IDs or protocols. Preserve all verified gear, equal slot enchants, full viable catalogue, uncertainty labels, scenarios and caches. Stage until idle without interrupting active comparisons.

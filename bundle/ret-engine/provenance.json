@@ -1,9 +1,9 @@
 {
-  "upstream_commit": "8adde720f85d9f22c6a02b4e79b1950440d2e24d",
+  "upstream_commit": "fe8d17ea5a0b20e7a240739cdeaef6c820d7e201",
   "release_tag": "v1.0.53",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.53",
-  "guildRelease": "0.2.0-beta.64",
+  "guildRelease": "0.2.0-beta.65",
   "base_release_commit": "8adde720f85d9f22c6a02b4e79b1950440d2e24d",
-  "patchDescription": "Beta64 promotes already incorporated official source 8adde720f85d9f22c6a02b4e79b1950440d2e24d to stable v1.0.53. Actual, merged and stable source pins agree. No item, proc, protocol or native model changes from beta63. Retain Bracers of the Unmade King and verified proc data, equal slot enchants, full viable catalogue, uncertainty labels, personal scenarios and caches. Stage until idle without interrupting comparisons.",
-  "merged_commit": "8adde720f85d9f22c6a02b4e79b1950440d2e24d"
+  "patchDescription": "Beta65 incorporates official merged source fe8d17ea5a0b20e7a240739cdeaef6c820d7e201 over stable v1.0.53. Amalgamation Splitter gains an observed 2.1 PPM Split proc and triple damage when applied from the front. The rate remains provisional because it comes from two Paladin wearers. This one-handed axe stays excluded from the Ret two-handed catalogue. No new item IDs or protocols. Preserve all verified gear, equal slot enchants, full viable catalogue, uncertainty labels, scenarios and caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "fe8d17ea5a0b20e7a240739cdeaef6c820d7e201"
 }
