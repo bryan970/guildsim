@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `72db81e866a6b309fe67fdd910b01fd91b480102` (official stable v1.0.52). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `7d4feebe8ba59cde6238bdca65862ac61e91dfed` (stable v1.0.52 plus official merged database hotfix). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 72db81e866a6b309fe67fdd910b01fd91b480102. ENGINE_RELEASE_COMMIT is also 72db81e866a6b309fe67fdd910b01fd91b480102, the official stable v1.0.52 source. No open proposal is included.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 7d4feebe8ba59cde6238bdca65862ac61e91dfed. ENGINE_RELEASE_COMMIT remains 72db81e866a6b309fe67fdd910b01fd91b480102, the official stable v1.0.52 source. No open proposal is included.
 
 
 
@@ -107,3 +107,6 @@ Beta59 includes official #1558, which corrects the Holy healing snapshot after t
 
 
 Beta60 promotes already incorporated official source 72db81e866a6b309fe67fdd910b01fd91b480102 to stable v1.0.52. Stable, actual and merged pins agree. No source, protocol, item, proc-rate or native model changes from beta59. Preserve measured encounter changes, Ret performance improvements, equal enchants, full viable catalogue, personal scenarios and caches. Stage until idle without interrupting comparisons.
+
+
+Beta61 incorporates official merged database hotfix 7d4feebe8ba59cde6238bdca65862ac61e91dfed over stable v1.0.52 at 72db81e866a6b309fe67fdd910b01fd91b480102. Adds Bracers of the Unmade King (280208), including the official stats and final native catalogue eligibility. No existing item stats, proc rates, mechanics or protocols changed; Ring of Feral Hunger is unchanged. Preserve equal slot enchants, exhaustive catalogue, personal scenarios and reusable caches. Stage until idle without interrupting active comparisons.

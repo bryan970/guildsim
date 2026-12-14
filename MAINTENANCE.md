@@ -87,3 +87,6 @@ Beta59 includes official #1558, which corrects the Holy healing snapshot after t
 
 
 Beta60 promotes already incorporated official source 72db81e866a6b309fe67fdd910b01fd91b480102 to stable v1.0.52. Stable, actual and merged pins agree. No source, protocol, item, proc-rate or native model changes from beta59. Preserve measured encounter changes, Ret performance improvements, equal enchants, full viable catalogue, personal scenarios and caches. Stage until idle without interrupting comparisons.
+
+
+Beta61 incorporates official merged database hotfix 7d4feebe8ba59cde6238bdca65862ac61e91dfed over stable v1.0.52 at 72db81e866a6b309fe67fdd910b01fd91b480102. Adds Bracers of the Unmade King (280208), including the official stats and final native catalogue eligibility. No existing item stats, proc rates, mechanics or protocols changed; Ring of Feral Hunger is unchanged. Preserve equal slot enchants, exhaustive catalogue, personal scenarios and reusable caches. Stage until idle without interrupting active comparisons.
