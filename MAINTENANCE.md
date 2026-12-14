@@ -90,3 +90,6 @@ Beta60 promotes already incorporated official source 72db81e866a6b309fe67fdd910b
 
 
 Beta61 incorporates official merged database hotfix 7d4feebe8ba59cde6238bdca65862ac61e91dfed over stable v1.0.52 at 72db81e866a6b309fe67fdd910b01fd91b480102. Adds Bracers of the Unmade King (280208), including the official stats and final native catalogue eligibility. No existing item stats, proc rates, mechanics or protocols changed; Ring of Feral Hunger is unchanged. Preserve equal slot enchants, exhaustive catalogue, personal scenarios and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta62 incorporates official merged source 5d7df500f41698fb7bee6680962767cc1cd222f2 over stable v1.0.52. Quel Serrars Sanctuary uses measured 2 PPM and includes 13 Defense. The Defense skill parse supplies Blade of the Basilisk and defensive foods. These one-handed weapons stay excluded from the Ret two-handed catalogue. Mage raid presets are unrelated. No new gear IDs or protocols. Retain Bracers of the Unmade King, equal slot enchants, exhaustive catalogue, personal scenarios and caches. Stage until idle without interrupting active comparisons.
