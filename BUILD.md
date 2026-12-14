@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `3e9640d89ed44931b70a16ec22a73e01122b3093` (official stable v1.0.55). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `ec42bd7a3d745f0c1d15307345b7112d498dc1e3` (stable v1.0.56 plus reviewed raid hotfix #1582). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are 3e9640d89ed44931b70a16ec22a73e01122b3093, the official stable v1.0.55 source. No open proposal is included.
+ENGINE_COMMIT is ec42bd7a3d745f0c1d15307345b7112d498dc1e3. ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are d739cb8e3429afdbf10bb7274eca918ec5fa8b6d, the official stable v1.0.56 source. Reviewed proposal #1582 supplies the requested verified raid hotfix data.
 
 
 
@@ -131,3 +131,6 @@ Beta67 incorporates official merged source 9b898b2f5ac957217d5ae44e20585bb05acec
 
 
 Beta68 incorporates official stable v1.0.55 at 3e9640d89ed44931b70a16ec22a73e01122b3093. The weapon-rate recount includes Paladin logs and promotes ten rates to measured. Destiny changes from observed 1.05 to measured 1 PPM. Hexcalibur changes to measured 2 PPM and Treants Bane to measured 2.05 PPM. Windreaper gains an observed 2 PPM model. Other uncertain rates keep their labels. Warrior preset changes remain outside this Ret-only suite. No new item IDs or protocols. Preserve verified gear, equal slot enchants, exhaustive catalogue, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta69 includes stable v1.0.56 and the user-requested, reviewed raid item hotfix from proposal #1582 at ec42bd7a3d745f0c1d15307345b7112d498dc1e3. Corrected hotfix ordering prevents stale synthetic cache rows from overwriting newer server data. The database changes 362 existing items, including 287 item-level increases, five weapon speeds and three spell effects. No new item IDs. Regenerate protobuf bindings for the additive raid-filter field. Stable and merged pins remain d739cb8e3429afdbf10bb7274eca918ec5fa8b6d. Keep measured and observed proc labels, equal slot enchants, exhaustive viable catalogue, personal choices and cached history. The user authorized stopping the obsolete run and restarting with corrected stats.

@@ -75,7 +75,7 @@ class ExhaustiveCatalogTests(unittest.TestCase):
             db=build_prebis.database();specs,_=catalog_items.candidates(db,{3,9})
         self.assertIn('278549:0:0',specs)
         bracers=db[278549]
-        self.assertEqual(bracers['scalingOptions']['0']['stats']['0'],22)
+        self.assertEqual(bracers['scalingOptions']['0']['stats']['0'],23)
         self.assertEqual(bracers['sources'][0]['drop']['zoneId'],2159)
         self.assertEqual(browser_data.availability(bracers,set())[0],'available')
         shown=browser_data.metadata(db,root)

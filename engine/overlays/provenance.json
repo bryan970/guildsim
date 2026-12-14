@@ -1,5 +1,6 @@
 {
   "checked": "2026-12-14",
-  "sourceCommit": "3e9640d89ed44931b70a16ec22a73e01122b3093",
-  "status": "All verified gear remains official upstream. No active overlays."
+  "sourceCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
+  "mergedCommit": "d739cb8e3429afdbf10bb7274eca918ec5fa8b6d",
+  "status": "All prior verified gear retained. Reviewed user-authorized PR1582 data is incorporated in actual source; preserve until upstream supersedes it."
 }
