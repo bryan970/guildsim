@@ -93,3 +93,6 @@ Beta61 incorporates official merged database hotfix 7d4feebe8ba59cde6238bdca6586
 
 
 Beta62 incorporates official merged source 5d7df500f41698fb7bee6680962767cc1cd222f2 over stable v1.0.52. Quel Serrars Sanctuary uses measured 2 PPM and includes 13 Defense. The Defense skill parse supplies Blade of the Basilisk and defensive foods. These one-handed weapons stay excluded from the Ret two-handed catalogue. Mage raid presets are unrelated. No new gear IDs or protocols. Retain Bracers of the Unmade King, equal slot enchants, exhaustive catalogue, personal scenarios and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta63 incorporates official merged source 8adde720f85d9f22c6a02b4e79b1950440d2e24d over stable v1.0.52. The upstream website importer names an unreadable profession in its error message. GuildSim does not use that website importer. No item, proc, native model or protocol changes. Retain verified gear, equal slot enchants, exhaustive catalogue, uncertainty labels, personal scenarios and caches. Stage until idle without interrupting active comparisons.
