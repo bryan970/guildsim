@@ -102,3 +102,6 @@ Beta64 promotes already incorporated official source 8adde720f85d9f22c6a02b4e79b
 
 
 Beta65 incorporates official merged source fe8d17ea5a0b20e7a240739cdeaef6c820d7e201 over stable v1.0.53. Amalgamation Splitter gains an observed 2.1 PPM Split proc and triple damage when applied from the front. The rate remains provisional because it comes from two Paladin wearers. This one-handed axe stays excluded from the Ret two-handed catalogue. No new item IDs or protocols. Preserve all verified gear, equal slot enchants, full viable catalogue, uncertainty labels, scenarios and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta66 incorporates official stable v1.0.54 at 0f8644400191e196ec8321157007daa18a5b5746. Raid loot sources are added for 216 existing items. Phase metadata changes for 21 items. No new item IDs, item stats, proc rates, native mechanics or protocols changed from beta65. Ring of Feral Hunger gains its Barrow Deeps trash source. Retain observed proc uncertainty, verified gear, equal slot enchants, exhaustive catalogue coverage, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
