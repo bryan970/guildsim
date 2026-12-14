@@ -122,3 +122,6 @@ Beta70 incorporates official merged Juju Flurry changes at cda92b2e9852fd057c79b
 
 
 Beta71 incorporates official merged source adeb59d91b252d45bb1488750665573a1c717adc over stable v1.0.56. Raid hotfix #1582 is merged upstream. The complete database and generated combat spell data are identical to beta70, preserving all 362 corrected raid items. The importer handles identical cache records using the later file position. Website changes clarify mana event labels and prevent clipped timeline tooltips. No Ret model, item stat, proc rate or protocol changes from beta70. Keep existing bindings, equal enchants, exhaustive catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta72 incorporates official stable v1.0.57 at 18192025abbbbe83425f7c38a23772078621490f. Stable, actual and merged source pins agree. The database refresh changes only spell-store build inputs and SIML spell-name aliases from beta71. Item records, generated spell data, native mechanics, proc rates and protocols are unchanged. All 362 raid item corrections remain included. Preserve existing bindings, equal enchants, full viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

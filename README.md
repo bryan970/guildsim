@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.71**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.72**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.56 plus reviewed raid hotfix #1582, commit `adeb59d91b252d45bb1488750665573a1c717adc`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.57 plus reviewed raid hotfix #1582, commit `18192025abbbbe83425f7c38a23772078621490f`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -187,3 +187,6 @@ Beta70 incorporates official merged Juju Flurry changes at cda92b2e9852fd057c79b
 
 
 Beta71 incorporates official merged source adeb59d91b252d45bb1488750665573a1c717adc over stable v1.0.56. Raid hotfix #1582 is merged upstream. The complete database and generated combat spell data are identical to beta70, preserving all 362 corrected raid items. The importer handles identical cache records using the later file position. Website changes clarify mana event labels and prevent clipped timeline tooltips. No Ret model, item stat, proc rate or protocol changes from beta70. Keep existing bindings, equal enchants, exhaustive catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta72 incorporates official stable v1.0.57 at 18192025abbbbe83425f7c38a23772078621490f. Stable, actual and merged source pins agree. The database refresh changes only spell-store build inputs and SIML spell-name aliases from beta71. Item records, generated spell data, native mechanics, proc rates and protocols are unchanged. All 362 raid item corrections remain included. Preserve existing bindings, equal enchants, full viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
