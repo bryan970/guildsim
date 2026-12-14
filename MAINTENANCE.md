@@ -84,3 +84,6 @@ Beta58 incorporates official merged source aedc2989f8d03515f6d7200dd56c0d093452c
 Beta59 incorporates official merged source 72db81e866a6b309fe67fdd910b01fd91b480102 over stable v1.0.51 at 142a769c2f8f01f8647fe8384af83efdae5a968f. Official queue, RNG, metric and Paladin seal optimizations reduce allocations. Measured boss tuning and an Onyxia first-ground-phase encounter are included. Holy preset changes add no Holy engine to this Ret-only suite. No item additions or proc-rate changes. Regenerate protobuf bindings for additive target and preset fields. Preserve personal scenarios, equal enchants, exhaustive catalogue, uncertainty labels and reusable caches. Stage until idle without interrupting active comparisons.
 
 Beta59 includes official #1558, which corrects the Holy healing snapshot after the measured raid-target changes. The previously failing gate must pass before publication. No local expected results or mechanics are edited.
+
+
+Beta60 promotes already incorporated official source 72db81e866a6b309fe67fdd910b01fd91b480102 to stable v1.0.52. Stable, actual and merged pins agree. No source, protocol, item, proc-rate or native model changes from beta59. Preserve measured encounter changes, Ret performance improvements, equal enchants, full viable catalogue, personal scenarios and caches. Stage until idle without interrupting comparisons.
