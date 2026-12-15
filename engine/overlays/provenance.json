@@ -1,7 +1,7 @@
 {
-  "checked": "2026-12-14",
-  "sourceCommit": "18192025abbbbe83425f7c38a23772078621490f",
-  "mergedCommit": "18192025abbbbe83425f7c38a23772078621490f",
+  "checked": "2026-12-15",
+  "sourceCommit": "e52b44f22d984586386a595eb6a9f9f71d0ed0bb",
+  "mergedCommit": "e52b44f22d984586386a595eb6a9f9f71d0ed0bb",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified raid hotfix data is official upstream in stable v1.0.57."
+  "status": "All verified raid hotfix data remains official upstream. Equipment records are unchanged."
 }

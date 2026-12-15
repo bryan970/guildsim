@@ -125,3 +125,6 @@ Beta71 incorporates official merged source adeb59d91b252d45bb1488750665573a1c717
 
 
 Beta72 incorporates official stable v1.0.57 at 18192025abbbbe83425f7c38a23772078621490f. Stable, actual and merged source pins agree. The database refresh changes only spell-store build inputs and SIML spell-name aliases from beta71. Item records, generated spell data, native mechanics, proc rates and protocols are unchanged. All 362 raid item corrections remain included. Preserve existing bindings, equal enchants, full viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta73 incorporates official merged source e52b44f22d984586386a595eb6a9f9f71d0ed0bb over stable v1.0.57. Upstream adds game-file tooltips and exports character damage/healing multipliers and starting form for tooltip display. Regenerate bindings for additive PlayerStats fields and DoneMultipliers. Equipment records and generated combat spell data are unchanged, preserving all 362 raid item corrections. The Needler comment changes from 38 to 39 without changing its proc implementation. Warrior stance reporting is outside this Ret-only suite. Preserve equal enchants, full viable catalogue, observed uncertainty, personal setup and caches. Stage until idle without interrupting active comparisons.
