@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "e52b44f22d984586386a595eb6a9f9f71d0ed0bb",
-  "release_tag": "v1.0.57",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.57",
-  "guildRelease": "0.2.0-beta.73",
-  "base_release_commit": "18192025abbbbe83425f7c38a23772078621490f",
-  "patchDescription": "Beta73 incorporates official merged source e52b44f22d984586386a595eb6a9f9f71d0ed0bb over stable v1.0.57. Upstream adds game-file tooltips and exports character damage/healing multipliers and starting form for tooltip display. Regenerate bindings for additive PlayerStats fields and DoneMultipliers. Equipment records and generated combat spell data are unchanged, preserving all 362 raid item corrections. The Needler comment changes from 38 to 39 without changing its proc implementation. Warrior stance reporting is outside this Ret-only suite. Preserve equal enchants, full viable catalogue, observed uncertainty, personal setup and caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "e52b44f22d984586386a595eb6a9f9f71d0ed0bb",
+  "upstream_commit": "710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a",
+  "release_tag": "v1.0.58",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.58",
+  "guildRelease": "0.2.0-beta.74",
+  "base_release_commit": "e52b44f22d984586386a595eb6a9f9f71d0ed0bb",
+  "patchDescription": "Beta74 promotes the previously incorporated tooltip/stat reporting source to official stable v1.0.58 at e52b44f22d984586386a595eb6a9f9f71d0ed0bb. Actual and merged source advance to 710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a for Elemental Shaman preset changes. Those presets are outside the Ret-only suite. No item, spell, proc, Ret model or protocol changes from beta73. Keep existing generated bindings and all 362 corrected raid items. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",

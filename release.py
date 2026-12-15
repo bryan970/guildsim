@@ -61,7 +61,7 @@ def run():
         if p.exists():shutil.copy2(p,licenses/(label+'.txt'))
     boot=HERE.parent/'guild-build-venv/Lib/site-packages/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt'
     if boot.exists():shutil.copy2(boot,licenses/'PyInstaller.txt')
-    (licenses/'NOTICE.txt').write_text('Bundled components\n\nWoWSims Forever v1.0.56 plus reviewed raid hotfix #1582 (MIT), commit e52b44f22d984586386a595eb6a9f9f71d0ed0bb.\nWowSimsExporter v3.2.11 (MIT); embedded libraries retain notices in addon/Libs.\nCPython 3.13.3 (PSF and included third-party licenses).\nTcl/Tk 8.6.15 (notices included in Python.txt and Tk.txt).\nOpenSSL 3.0.16 (Apache 2.0 terms included in Python.txt).\nGo 1.27.4 runtime (BSD). Google Protobuf v1.36.12 (BSD).\nPyInstaller 6.22.3 bootloader (GPL with distribution exception; PyInstaller.txt).\n',encoding='utf-8')
+    (licenses/'NOTICE.txt').write_text('Bundled components\n\nWoWSims Forever v1.0.56 plus reviewed raid hotfix #1582 (MIT), commit 710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a.\nWowSimsExporter v3.2.11 (MIT); embedded libraries retain notices in addon/Libs.\nCPython 3.13.3 (PSF and included third-party licenses).\nTcl/Tk 8.6.15 (notices included in Python.txt and Tk.txt).\nOpenSSL 3.0.16 (Apache 2.0 terms included in Python.txt).\nGo 1.27.4 runtime (BSD). Google Protobuf v1.36.12 (BSD).\nPyInstaller 6.22.3 bootloader (GPL with distribution exception; PyInstaller.txt).\n',encoding='utf-8')
     sums=RELEASE/'SHA256SUMS.txt'
     sums.unlink(missing_ok=True)
     manifest(RELEASE)
