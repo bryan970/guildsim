@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "0413794df13ccefc801c7fd2b789ecb720919c76",
-  "mergedCommit": "0413794df13ccefc801c7fd2b789ecb720919c76",
+  "sourceCommit": "cb84aeb9ad0e71902ae6dff1c62866937c628a99",
+  "mergedCommit": "cb84aeb9ad0e71902ae6dff1c62866937c628a99",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear retained. Six creature-specific stat mappings restored and 24 Hyjal loot routes added."
+  "status": "All verified gear, six creature-specific stat corrections and 24 Hyjal loot routes retained. Equipment records unchanged from beta81."
 }

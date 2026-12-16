@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "0413794df13ccefc801c7fd2b789ecb720919c76",
+  "upstream_commit": "cb84aeb9ad0e71902ae6dff1c62866937c628a99",
   "release_tag": "v1.0.73",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.73",
-  "guildRelease": "0.2.0-beta.81",
+  "guildRelease": "0.2.0-beta.82",
   "base_release_commit": "0413794df13ccefc801c7fd2b789ecb720919c76",
-  "patchDescription": "Beta81 promotes the already incorporated official source 0413794df13ccefc801c7fd2b789ecb720919c76 to stable v1.0.73. Actual, merged and stable source pins agree. No new source, protocol, item, proc or combat model changes from beta80. Retain all six creature-specific stat corrections, 24 Hyjal loot routes and nine optional camp buff models. Keep existing bindings, identical database encodings, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "0413794df13ccefc801c7fd2b789ecb720919c76",
+  "patchDescription": "Beta82 incorporates official merged source cb84aeb9ad0e71902ae6dff1c62866937c628a99 over stable v1.0.73. Oil of Immolation gains its periodic damage model: five 50 Fire ticks, three seconds apart, within five yards over 15 seconds. It uses category 79 rather than the potion timer and is reused after its aura expires. Cloak of Fire and Thunderbrew Boot Flask stop ticking damage when out of range. The consumable database adds Oil of Immolation and marks 47 existing damage consumables. Regenerate bindings for the additive Consumable.damages field. Equipment stats, gear IDs and proc rates are unchanged. Personal consumables stay unchanged. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "cb84aeb9ad0e71902ae6dff1c62866937c628a99",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
