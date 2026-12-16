@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.90**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.91**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -244,3 +244,6 @@ Beta89 incorporates official merged #1649 at 18adf0206d2ca7a171cc87e9410fb8b82c6
 
 
 Beta90 includes stable v1.0.78 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 and official merged source 9c01b568b634df751c4a1dd911eedc00355416cb. Merged #1652 changes the upstream website unit test pools, setup and tooltip test assertions. GuildSim does not use that website test runner. Combat source, item databases, proc rates and protocols are unchanged from beta89. Keep existing bindings and native database encodings. Preserve all verified gear, combined stable and merged checks, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta91 incorporates official merged source 2068e40f1e8e2443d5dcbc74f59ced201dc078c0 over stable v1.0.78. Merged #1651 corrects the upstream website casts tooltip Hit percentage to exclude blocked hits and crushing blows when those have separate rows. GuildSim does not use that website results tooltip. Combat source, item databases, proc rates and protocols are unchanged from beta90. Keep existing bindings and native database encodings. Preserve all verified gear, combined stable and merged checks, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
