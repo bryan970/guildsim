@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "b28de95e069b936ef47803a2a24d80c511d351cd",
-  "mergedCommit": "b28de95e069b936ef47803a2a24d80c511d351cd",
+  "sourceCommit": "0824b6242e9acf24a82e699af9dca27fc18d09b9",
+  "mergedCommit": "0824b6242e9acf24a82e699af9dca27fc18d09b9",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified raid and PvP hotfix data retained. Equipment records unchanged from beta77."
+  "status": "All verified raid and PvP hotfix data retained. Seven new equipment IDs included. Existing item records unchanged from beta78."
 }

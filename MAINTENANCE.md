@@ -143,3 +143,6 @@ Beta77 incorporates official merged source f322b79d78c280f448d63476a98e7f3980ab4
 
 
 Beta78 incorporates official stable v1.0.71 at b28de95e069b936ef47803a2a24d80c511d351cd. Actual, merged and stable source pins agree. The only source change adds download guidance to upstream release notes. Equipment records, combat spell data, proc rates and protocols are unchanged from beta77. Keep existing bindings and all verified raid and PvP hotfix records. Preserve equal enchants, exhaustive viable catalogue, category equip limits, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta79 incorporates official merged source 0824b6242e9acf24a82e699af9dca27fc18d09b9 over stable v1.0.71. The database adds seven equipment IDs without changing existing stats. New items include Drazhuul, Harvester of Empires, Mantle of Desire and five other pieces. Core DoT extensions respect duration caps and deal a full tick at an extended end between ticks. New Druid and Shaman relic handling stays outside the Ret-only engine. No Ret proc rate or protocol changes. Keep existing bindings and all verified raid and PvP hotfix records. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
