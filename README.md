@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.77**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.87**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -232,3 +232,6 @@ Beta85 includes stable v1.0.75 and official merged source 30719d894e2140f8041bc0
 
 
 Beta86 promotes the already incorporated source 30719d894e2140f8041bc0dbc976c8dfafbecade to official stable v1.0.76. Actual, merged and stable source pins agree. No new source, protocol, gear, item-stat, proc-rate or combat model changes from beta85. Retain Gathering Flame standing-still bonuses, the observed Ironforge Greathammer proc, updated QuestieDB and Onyxia loot routes. Preserve all verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta87 incorporates official merged source a9131cb9ac840a32c3e6036a3c257de3a538fa70 over stable v1.0.76. Elemental Sharpening Stone gives its melee crit to both hands, with two stones stacking. Ranged and spell crit stay unchanged. A single stone on a Ret two-hander still gives two percent melee crit. Weapon swaps remove and restore the relevant aura. Official database regeneration changes tooltip metadata and SIML aliases only. Main and leftover databases, gear IDs, item stats, proc rates and protocols are identical to beta86. Retain existing bindings and database encodings. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal consumables, setup and reusable caches. Stage until idle without interrupting active comparisons.

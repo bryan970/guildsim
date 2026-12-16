@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "30719d894e2140f8041bc0dbc976c8dfafbecade",
-  "mergedCommit": "30719d894e2140f8041bc0dbc976c8dfafbecade",
+  "sourceCommit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
+  "mergedCommit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear and stats retained. Official stable v1.0.76 contains the previously integrated item effects and loot sources."
+  "status": "All verified gear and stats retained. Official temporary enchant melee crit scope correction included."
 }

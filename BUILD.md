@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `30719d894e2140f8041bc0dbc976c8dfafbecade` (stable v1.0.76). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `a9131cb9ac840a32c3e6036a3c257de3a538fa70` (stable v1.0.76 plus official merged imbue scope changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 30719d894e2140f8041bc0dbc976c8dfafbecade. ENGINE_RELEASE_COMMIT remains 30719d894e2140f8041bc0dbc976c8dfafbecade, the official stable v1.0.76 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are a9131cb9ac840a32c3e6036a3c257de3a538fa70. ENGINE_RELEASE_COMMIT remains 30719d894e2140f8041bc0dbc976c8dfafbecade, the official stable v1.0.76 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -188,3 +188,6 @@ Beta85 includes stable v1.0.75 and official merged source 30719d894e2140f8041bc0
 
 
 Beta86 promotes the already incorporated source 30719d894e2140f8041bc0dbc976c8dfafbecade to official stable v1.0.76. Actual, merged and stable source pins agree. No new source, protocol, gear, item-stat, proc-rate or combat model changes from beta85. Retain Gathering Flame standing-still bonuses, the observed Ironforge Greathammer proc, updated QuestieDB and Onyxia loot routes. Preserve all verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta87 incorporates official merged source a9131cb9ac840a32c3e6036a3c257de3a538fa70 over stable v1.0.76. Elemental Sharpening Stone gives its melee crit to both hands, with two stones stacking. Ranged and spell crit stay unchanged. A single stone on a Ret two-hander still gives two percent melee crit. Weapon swaps remove and restore the relevant aura. Official database regeneration changes tooltip metadata and SIML aliases only. Main and leftover databases, gear IDs, item stats, proc rates and protocols are identical to beta86. Retain existing bindings and database encodings. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal consumables, setup and reusable caches. Stage until idle without interrupting active comparisons.
