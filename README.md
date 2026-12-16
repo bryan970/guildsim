@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.72 plus reviewed raid hotfix #1582, commit `0413794df13ccefc801c7fd2b789ecb720919c76`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.73 plus reviewed raid hotfix #1582, commit `0413794df13ccefc801c7fd2b789ecb720919c76`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -214,3 +214,6 @@ Beta79 incorporates official merged source 0824b6242e9acf24a82e699af9dca27fc18d0
 
 
 Beta80 incorporates stable v1.0.72 at fb9076952af54f5320414483e85e49fc091680fe and official merged source 0413794df13ccefc801c7fd2b789ecb720919c76. Hyjal loot routes cover 24 existing items across eight bosses. Creature-specific stats are restored on six items: spell damage against Beasts and attack power against Giants. Nine optional camp buffs use the stronger effect when paired with an equivalent raid buff. Personal buff choices stay unchanged. Regenerate bindings for additive RaidBuffs fields. Warrior rotation and CI cache changes stay outside the Ret-only suite. No new gear IDs or proc rates. Preserve all prior verified gear, equal enchants, full viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta81 promotes the already incorporated official source 0413794df13ccefc801c7fd2b789ecb720919c76 to stable v1.0.73. Actual, merged and stable source pins agree. No new source, protocol, item, proc or combat model changes from beta80. Retain all six creature-specific stat corrections, 24 Hyjal loot routes and nine optional camp buff models. Keep existing bindings, identical database encodings, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
