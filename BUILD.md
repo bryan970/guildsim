@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `91da52dadbb1f20782331d737e4e748df5d854c1` (stable v1.0.74 plus official merged raid proc updates). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `30719d894e2140f8041bc0dbc976c8dfafbecade` (stable v1.0.75 plus official merged item effects and loot sources). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 91da52dadbb1f20782331d737e4e748df5d854c1. ENGINE_RELEASE_COMMIT remains cb84aeb9ad0e71902ae6dff1c62866937c628a99, the official stable v1.0.74 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 30719d894e2140f8041bc0dbc976c8dfafbecade. ENGINE_RELEASE_COMMIT remains e41d725b63f5c021d006c71b5e5b1b18d91482ca, the official stable v1.0.75 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -182,3 +182,6 @@ Beta83 includes official stable v1.0.74 at cb84aeb9ad0e71902ae6dff1c62866937c628
 
 
 Beta84 incorporates official merged raid-proc recount #1641 at 91da52dadbb1f20782331d737e4e748df5d854c1 over stable v1.0.74. Hexcalibur changes from measured 2 to 2.1 PPM after correcting for its live weapon speed. Six existing weapon proc rates are revised, and Matron's Call gains an observed 3.75 cast-time PPM healing proc with an Onyxia Whelpling model. Secare'alas moves to measured 2.9 PPM. Rumination retriggers only missed white swings from its own hand. Rumination, Matron's Call and the other revised one-handed weapons stay excluded from the Ret two-handed catalogue. Hexcalibur remains eligible. Destiny stays measured 1 PPM, Rotcleaver 2 PPM and Abysswalker 1.5 PPM. No new gear IDs, item stat or protocol changes. Keep existing bindings, observed-rate uncertainty, verified gear, equal enchants, exhaustive viable catalogue, personal setup and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta85 includes stable v1.0.75 and official merged source 30719d894e2140f8041bc0dbc976c8dfafbecade. Legwraps of Gathering Flame gain their doubled healing and spell damage while standing still. Movement removes the extra half, which returns after five seconds without movement. Ironforge Greathammer gains its existing observed 2.95 PPM Firebolt model. Aura uptime excludes prepull intervals. QuestieDB 1.1.15 refreshes sources for 136 existing main items, including nine Onyxia drops and Bracers of Royal Authority. Two Hakkari capes move to phase 1. Four Dust to Dust enchant sources gain quest metadata. Tooltips use computed sell prices and current spell penetration wording. Warrior presets stay outside the Ret suite. No new gear IDs, base item stats, proc-rate or protocol changes. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.
