@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.74 plus reviewed raid hotfix #1582, commit `b977137a610c4c9a469630cf5353463027b66c7b`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.74 plus reviewed raid hotfix #1582, commit `91da52dadbb1f20782331d737e4e748df5d854c1`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -223,3 +223,6 @@ Beta82 incorporates official merged source cb84aeb9ad0e71902ae6dff1c62866937c628
 
 
 Beta83 includes official stable v1.0.74 at cb84aeb9ad0e71902ae6dff1c62866937c628a99 and merged source b977137a610c4c9a469630cf5353463027b66c7b. The new merge groups Bogling Root with Physical Damage elixirs in the upstream website picker using counts_with_elixirs. Combat models, item records, consumable records, proc rates and protocols are unchanged from beta82. Retain existing bindings, Oil of Immolation support, creature-specific stats, Hyjal loot routes and all verified gear. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta84 incorporates official merged raid-proc recount #1641 at 91da52dadbb1f20782331d737e4e748df5d854c1 over stable v1.0.74. Hexcalibur changes from measured 2 to 2.1 PPM after correcting for its live weapon speed. Six existing weapon proc rates are revised, and Matron's Call gains an observed 3.75 cast-time PPM healing proc with an Onyxia Whelpling model. Secare'alas moves to measured 2.9 PPM. Rumination retriggers only missed white swings from its own hand. Rumination, Matron's Call and the other revised one-handed weapons stay excluded from the Ret two-handed catalogue. Hexcalibur remains eligible. Destiny stays measured 1 PPM, Rotcleaver 2 PPM and Abysswalker 1.5 PPM. No new gear IDs, item stat or protocol changes. Keep existing bindings, observed-rate uncertainty, verified gear, equal enchants, exhaustive viable catalogue, personal setup and caches. Stage until idle without interrupting active comparisons.

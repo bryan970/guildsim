@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "b977137a610c4c9a469630cf5353463027b66c7b",
-  "mergedCommit": "b977137a610c4c9a469630cf5353463027b66c7b",
+  "sourceCommit": "91da52dadbb1f20782331d737e4e748df5d854c1",
+  "mergedCommit": "91da52dadbb1f20782331d737e4e748df5d854c1",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear, creature-specific stats and Hyjal loot routes retained. Equipment and consumable records unchanged from beta82."
+  "status": "All verified gear, item stats and loot routes retained. Official raid weapon proc-rate revisions included. Observed labels retained."
 }
