@@ -1,10 +1,10 @@
 {
   "upstream_commit": "30719d894e2140f8041bc0dbc976c8dfafbecade",
-  "release_tag": "v1.0.75",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.75",
-  "guildRelease": "0.2.0-beta.85",
-  "base_release_commit": "e41d725b63f5c021d006c71b5e5b1b18d91482ca",
-  "patchDescription": "Beta85 includes stable v1.0.75 and official merged source 30719d894e2140f8041bc0dbc976c8dfafbecade. Legwraps of Gathering Flame gain their doubled healing and spell damage while standing still. Movement removes the extra half, which returns after five seconds without movement. Ironforge Greathammer gains its existing observed 2.95 PPM Firebolt model. Aura uptime excludes prepull intervals. QuestieDB 1.1.15 refreshes sources for 136 existing main items, including nine Onyxia drops and Bracers of Royal Authority. Two Hakkari capes move to phase 1. Four Dust to Dust enchant sources gain quest metadata. Tooltips use computed sell prices and current spell penetration wording. Warrior presets stay outside the Ret suite. No new gear IDs, base item stats, proc-rate or protocol changes. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.",
+  "release_tag": "v1.0.76",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.76",
+  "guildRelease": "0.2.0-beta.86",
+  "base_release_commit": "30719d894e2140f8041bc0dbc976c8dfafbecade",
+  "patchDescription": "Beta86 promotes the already incorporated source 30719d894e2140f8041bc0dbc976c8dfafbecade to official stable v1.0.76. Actual, merged and stable source pins agree. No new source, protocol, gear, item-stat, proc-rate or combat model changes from beta85. Retain Gathering Flame standing-still bonuses, the observed Ironforge Greathammer proc, updated QuestieDB and Onyxia loot routes. Preserve all verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
   "merged_commit": "30719d894e2140f8041bc0dbc976c8dfafbecade",
   "verifiedProposal": {
     "number": 1582,

@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.75 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.76 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -229,3 +229,6 @@ Beta84 incorporates official merged raid-proc recount #1641 at 91da52dadbb1f2078
 
 
 Beta85 includes stable v1.0.75 and official merged source 30719d894e2140f8041bc0dbc976c8dfafbecade. Legwraps of Gathering Flame gain their doubled healing and spell damage while standing still. Movement removes the extra half, which returns after five seconds without movement. Ironforge Greathammer gains its existing observed 2.95 PPM Firebolt model. Aura uptime excludes prepull intervals. QuestieDB 1.1.15 refreshes sources for 136 existing main items, including nine Onyxia drops and Bracers of Royal Authority. Two Hakkari capes move to phase 1. Four Dust to Dust enchant sources gain quest metadata. Tooltips use computed sell prices and current spell penetration wording. Warrior presets stay outside the Ret suite. No new gear IDs, base item stats, proc-rate or protocol changes. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta86 promotes the already incorporated source 30719d894e2140f8041bc0dbc976c8dfafbecade to official stable v1.0.76. Actual, merged and stable source pins agree. No new source, protocol, gear, item-stat, proc-rate or combat model changes from beta85. Retain Gathering Flame standing-still bonuses, the observed Ironforge Greathammer proc, updated QuestieDB and Onyxia loot routes. Preserve all verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
