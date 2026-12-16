@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
-  "mergedCommit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
+  "sourceCommit": "8d9d574f441010c9319b9912fdf9b198a5ddff22",
+  "mergedCommit": "8d9d574f441010c9319b9912fdf9b198a5ddff22",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear and stats retained. Official temporary enchant melee crit scope correction included."
+  "status": "All verified gear, stats and proc rates retained. Official Druid form proc guard included."
 }

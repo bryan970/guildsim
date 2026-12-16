@@ -28,12 +28,13 @@ def check():
     result.update(mergedUpdateNeeded=merged.get('status')=='ahead',mergedAhead=merged.get('ahead_by',0),mergedBase=merged_base,
         mergedUrl='https://github.com/wowsims/forever/compare/'+merged_base+'...master')
     result['updateNeeded']=needed or result['mergedUpdateNeeded']
+    result['mergedChangedFiles']=[row['filename']for row in merged.get('files',[])]if result['mergedUpdateNeeded']else []
+    result['releaseChangedFiles']=[]
     if needed:
         compare=public_json('https://api.github.com/repos/wowsims/forever/compare/'+h.ENGINE_VERSION+'...'+tag)
-        result['changedFiles']=[row['filename']for row in compare['files']]
-        result['protocolChanged']=any(name.startswith('proto/')for name in result['changedFiles'])
-    elif result['mergedUpdateNeeded']:
-        result['changedFiles']=[row['filename']for row in merged.get('files',[])]
+        result['releaseChangedFiles']=[row['filename']for row in compare['files']]
+    if needed or result['mergedUpdateNeeded']:
+        result['changedFiles']=list(dict.fromkeys(result['releaseChangedFiles']+result['mergedChangedFiles']))
         result['protocolChanged']=any(name.startswith('proto/')for name in result['changedFiles'])
     return result
 

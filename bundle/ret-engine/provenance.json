@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
-  "release_tag": "v1.0.76",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.76",
-  "guildRelease": "0.2.0-beta.87",
-  "base_release_commit": "30719d894e2140f8041bc0dbc976c8dfafbecade",
-  "patchDescription": "Beta87 incorporates official merged source a9131cb9ac840a32c3e6036a3c257de3a538fa70 over stable v1.0.76. Elemental Sharpening Stone gives its melee crit to both hands, with two stones stacking. Ranged and spell crit stay unchanged. A single stone on a Ret two-hander still gives two percent melee crit. Weapon swaps remove and restore the relevant aura. Official database regeneration changes tooltip metadata and SIML aliases only. Main and leftover databases, gear IDs, item stats, proc rates and protocols are identical to beta86. Retain existing bindings and database encodings. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal consumables, setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
+  "upstream_commit": "8d9d574f441010c9319b9912fdf9b198a5ddff22",
+  "release_tag": "v1.0.77",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.77",
+  "guildRelease": "0.2.0-beta.88",
+  "base_release_commit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
+  "patchDescription": "Beta88 includes stable v1.0.77 and official merged source 8d9d574f441010c9319b9912fdf9b198a5ddff22. Merged #1640 prevents weapon procs and combat enchants from firing on Druid form specials and their Windfury hits. White swings remain eligible. Equip procs and Recovery retain their own rules. The new guard requires FeralCombatEnabled, so Paladin attacks keep their existing proc rules. Blackhand Doomsaw evidence gains a ruling reference without changing its rate. Main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. The maintenance checker combines stable and merged file changes when both arrive together, including protocol detection. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "8d9d574f441010c9319b9912fdf9b198a5ddff22",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
