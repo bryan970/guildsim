@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.89**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.90**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.77 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.78 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -241,3 +241,6 @@ Beta88 includes stable v1.0.77 and official merged source 8d9d574f441010c9319b99
 
 
 Beta89 incorporates official merged #1649 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 over stable v1.0.77. Spell data groups use game build 1.60.1.71427 and hotfix push 115123. Seven groups change their build metadata without changing spell records. Warrior Enrage gains its crit damage rank values and three-second replacement rule. Mind Control and Subjugate Demon gain label 7691. Other class implementations remain excluded from the Ret engine. Paladin spell records, main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. Keep existing bindings and database encodings. Preserve combined stable and merged checks, verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta90 includes stable v1.0.78 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 and official merged source 9c01b568b634df751c4a1dd911eedc00355416cb. Merged #1652 changes the upstream website unit test pools, setup and tooltip test assertions. GuildSim does not use that website test runner. Combat source, item databases, proc rates and protocols are unchanged from beta89. Keep existing bindings and native database encodings. Preserve all verified gear, combined stable and merged checks, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

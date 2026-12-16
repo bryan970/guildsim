@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
-  "mergedCommit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
+  "sourceCommit": "9c01b568b634df751c4a1dd911eedc00355416cb",
+  "mergedCommit": "9c01b568b634df751c4a1dd911eedc00355416cb",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear, stats and proc rates retained. Official full spell-data refresh included. Ret spell records unchanged."
+  "status": "All verified gear and stats retained. Official stable v1.0.78 and merged website test configuration included."
 }

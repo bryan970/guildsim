@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
-  "release_tag": "v1.0.77",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.77",
-  "guildRelease": "0.2.0-beta.89",
-  "base_release_commit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
-  "patchDescription": "Beta89 incorporates official merged #1649 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 over stable v1.0.77. Spell data groups use game build 1.60.1.71427 and hotfix push 115123. Seven groups change their build metadata without changing spell records. Warrior Enrage gains its crit damage rank values and three-second replacement rule. Mind Control and Subjugate Demon gain label 7691. Other class implementations remain excluded from the Ret engine. Paladin spell records, main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. Keep existing bindings and database encodings. Preserve combined stable and merged checks, verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
+  "upstream_commit": "9c01b568b634df751c4a1dd911eedc00355416cb",
+  "release_tag": "v1.0.78",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.78",
+  "guildRelease": "0.2.0-beta.90",
+  "base_release_commit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
+  "patchDescription": "Beta90 includes stable v1.0.78 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 and official merged source 9c01b568b634df751c4a1dd911eedc00355416cb. Merged #1652 changes the upstream website unit test pools, setup and tooltip test assertions. GuildSim does not use that website test runner. Combat source, item databases, proc rates and protocols are unchanged from beta89. Keep existing bindings and native database encodings. Preserve all verified gear, combined stable and merged checks, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "9c01b568b634df751c4a1dd911eedc00355416cb",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
