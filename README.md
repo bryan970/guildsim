@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.70 plus reviewed raid hotfix #1582, commit `f322b79d78c280f448d63476a98e7f3980ab4cbe`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.71 plus reviewed raid hotfix #1582, commit `b28de95e069b936ef47803a2a24d80c511d351cd`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -205,3 +205,6 @@ Beta76 promotes the already incorporated source bac973f933a7a1e6d1fddf366788516a
 
 
 Beta77 incorporates official merged source f322b79d78c280f448d63476a98e7f3980ab4cbe over stable v1.0.70. Upstream website links ask which settings categories to import and repair target/dummy inputs after loading. Three additive reference-stat presence flags preserve an explicitly chosen Strength through settings and SIML round trips. Regenerate Go bindings and validate SIML parsing/printing. Equipment records, combat spell data and proc rates are unchanged. Preserve all verified raid/PvP hotfix data, equal enchants, full viable catalogue, category equip limits, uncertainty labels, personal scenarios and reusable caches. Keep database encodings when decoded records match. Stage until idle without interrupting active comparisons.
+
+
+Beta78 incorporates official stable v1.0.71 at b28de95e069b936ef47803a2a24d80c511d351cd. Actual, merged and stable source pins agree. The only source change adds download guidance to upstream release notes. Equipment records, combat spell data, proc rates and protocols are unchanged from beta77. Keep existing bindings and all verified raid and PvP hotfix records. Preserve equal enchants, exhaustive viable catalogue, category equip limits, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
