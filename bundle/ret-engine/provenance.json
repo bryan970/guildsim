@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "8d9d574f441010c9319b9912fdf9b198a5ddff22",
+  "upstream_commit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
   "release_tag": "v1.0.77",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.77",
-  "guildRelease": "0.2.0-beta.88",
+  "guildRelease": "0.2.0-beta.89",
   "base_release_commit": "a9131cb9ac840a32c3e6036a3c257de3a538fa70",
-  "patchDescription": "Beta88 includes stable v1.0.77 and official merged source 8d9d574f441010c9319b9912fdf9b198a5ddff22. Merged #1640 prevents weapon procs and combat enchants from firing on Druid form specials and their Windfury hits. White swings remain eligible. Equip procs and Recovery retain their own rules. The new guard requires FeralCombatEnabled, so Paladin attacks keep their existing proc rules. Blackhand Doomsaw evidence gains a ruling reference without changing its rate. Main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. The maintenance checker combines stable and merged file changes when both arrive together, including protocol detection. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "8d9d574f441010c9319b9912fdf9b198a5ddff22",
+  "patchDescription": "Beta89 incorporates official merged #1649 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 over stable v1.0.77. Spell data groups use game build 1.60.1.71427 and hotfix push 115123. Seven groups change their build metadata without changing spell records. Warrior Enrage gains its crit damage rank values and three-second replacement rule. Mind Control and Subjugate Demon gain label 7691. Other class implementations remain excluded from the Ret engine. Paladin spell records, main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. Keep existing bindings and database encodings. Preserve combined stable and merged checks, verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",

@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "8d9d574f441010c9319b9912fdf9b198a5ddff22",
-  "mergedCommit": "8d9d574f441010c9319b9912fdf9b198a5ddff22",
+  "sourceCommit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
+  "mergedCommit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear, stats and proc rates retained. Official Druid form proc guard included."
+  "status": "All verified gear, stats and proc rates retained. Official full spell-data refresh included. Ret spell records unchanged."
 }

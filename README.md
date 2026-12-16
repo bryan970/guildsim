@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.88**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.89**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -238,3 +238,6 @@ Beta87 incorporates official merged source a9131cb9ac840a32c3e6036a3c257de3a538f
 
 
 Beta88 includes stable v1.0.77 and official merged source 8d9d574f441010c9319b9912fdf9b198a5ddff22. Merged #1640 prevents weapon procs and combat enchants from firing on Druid form specials and their Windfury hits. White swings remain eligible. Equip procs and Recovery retain their own rules. The new guard requires FeralCombatEnabled, so Paladin attacks keep their existing proc rules. Blackhand Doomsaw evidence gains a ruling reference without changing its rate. Main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. The maintenance checker combines stable and merged file changes when both arrive together, including protocol detection. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta89 incorporates official merged #1649 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 over stable v1.0.77. Spell data groups use game build 1.60.1.71427 and hotfix push 115123. Seven groups change their build metadata without changing spell records. Warrior Enrage gains its crit damage rank values and three-second replacement rule. Mind Control and Subjugate Demon gain label 7691. Other class implementations remain excluded from the Ret engine. Paladin spell records, main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. Keep existing bindings and database encodings. Preserve combined stable and merged checks, verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

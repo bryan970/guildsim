@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `8d9d574f441010c9319b9912fdf9b198a5ddff22` (stable v1.0.77 plus official merged Druid proc guard). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `18adf0206d2ca7a171cc87e9410fb8b82c6a73c3` (stable v1.0.77 plus official merged spell-data refresh). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 8d9d574f441010c9319b9912fdf9b198a5ddff22. ENGINE_RELEASE_COMMIT remains a9131cb9ac840a32c3e6036a3c257de3a538fa70, the official stable v1.0.77 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3. ENGINE_RELEASE_COMMIT remains a9131cb9ac840a32c3e6036a3c257de3a538fa70, the official stable v1.0.77 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -194,3 +194,6 @@ Beta87 incorporates official merged source a9131cb9ac840a32c3e6036a3c257de3a538f
 
 
 Beta88 includes stable v1.0.77 and official merged source 8d9d574f441010c9319b9912fdf9b198a5ddff22. Merged #1640 prevents weapon procs and combat enchants from firing on Druid form specials and their Windfury hits. White swings remain eligible. Equip procs and Recovery retain their own rules. The new guard requires FeralCombatEnabled, so Paladin attacks keep their existing proc rules. Blackhand Doomsaw evidence gains a ruling reference without changing its rate. Main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. The maintenance checker combines stable and merged file changes when both arrive together, including protocol detection. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta89 incorporates official merged #1649 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 over stable v1.0.77. Spell data groups use game build 1.60.1.71427 and hotfix push 115123. Seven groups change their build metadata without changing spell records. Warrior Enrage gains its crit damage rank values and three-second replacement rule. Mind Control and Subjugate Demon gain label 7691. Other class implementations remain excluded from the Ret engine. Paladin spell records, main and leftover databases, gear IDs, item stats, proc rates and protocols are unchanged. Keep existing bindings and database encodings. Preserve combined stable and merged checks, verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
