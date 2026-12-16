@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `0824b6242e9acf24a82e699af9dca27fc18d09b9` (stable v1.0.71 plus official merged database and DoT updates). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `0413794df13ccefc801c7fd2b789ecb720919c76` (stable v1.0.72 plus official merged creature stats and camp buffs). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 0824b6242e9acf24a82e699af9dca27fc18d09b9. ENGINE_RELEASE_COMMIT remains b28de95e069b936ef47803a2a24d80c511d351cd, the stable v1.0.71 plus official merged database and DoT updates source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 0413794df13ccefc801c7fd2b789ecb720919c76. ENGINE_RELEASE_COMMIT remains fb9076952af54f5320414483e85e49fc091680fe, the stable v1.0.72 plus official merged creature stats and camp buffs source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -167,3 +167,6 @@ Beta78 incorporates official stable v1.0.71 at b28de95e069b936ef47803a2a24d80c51
 
 
 Beta79 incorporates official merged source 0824b6242e9acf24a82e699af9dca27fc18d09b9 over stable v1.0.71. The database adds seven equipment IDs without changing existing stats. New items include Drazhuul, Harvester of Empires, Mantle of Desire and five other pieces. Core DoT extensions respect duration caps and deal a full tick at an extended end between ticks. New Druid and Shaman relic handling stays outside the Ret-only engine. No Ret proc rate or protocol changes. Keep existing bindings and all verified raid and PvP hotfix records. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta80 incorporates stable v1.0.72 at fb9076952af54f5320414483e85e49fc091680fe and official merged source 0413794df13ccefc801c7fd2b789ecb720919c76. Hyjal loot routes cover 24 existing items across eight bosses. Creature-specific stats are restored on six items: spell damage against Beasts and attack power against Giants. Nine optional camp buffs use the stronger effect when paired with an equivalent raid buff. Personal buff choices stay unchanged. Regenerate bindings for additive RaidBuffs fields. Warrior rotation and CI cache changes stay outside the Ret-only suite. No new gear IDs or proc rates. Preserve all prior verified gear, equal enchants, full viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
