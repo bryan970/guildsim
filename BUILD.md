@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `cb84aeb9ad0e71902ae6dff1c62866937c628a99` (stable v1.0.73 plus official merged Oil of Immolation support). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `b977137a610c4c9a469630cf5353463027b66c7b` (stable v1.0.74 plus official merged consumable picker changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are cb84aeb9ad0e71902ae6dff1c62866937c628a99. ENGINE_RELEASE_COMMIT remains 0413794df13ccefc801c7fd2b789ecb720919c76, the official stable v1.0.73 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are b977137a610c4c9a469630cf5353463027b66c7b. ENGINE_RELEASE_COMMIT remains cb84aeb9ad0e71902ae6dff1c62866937c628a99, the official stable v1.0.74 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -176,3 +176,6 @@ Beta81 promotes the already incorporated official source 0413794df13ccefc801c7fd
 
 
 Beta82 incorporates official merged source cb84aeb9ad0e71902ae6dff1c62866937c628a99 over stable v1.0.73. Oil of Immolation gains its periodic damage model: five 50 Fire ticks, three seconds apart, within five yards over 15 seconds. It uses category 79 rather than the potion timer and is reused after its aura expires. Cloak of Fire and Thunderbrew Boot Flask stop ticking damage when out of range. The consumable database adds Oil of Immolation and marks 47 existing damage consumables. Regenerate bindings for the additive Consumable.damages field. Equipment stats, gear IDs and proc rates are unchanged. Personal consumables stay unchanged. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta83 includes official stable v1.0.74 at cb84aeb9ad0e71902ae6dff1c62866937c628a99 and merged source b977137a610c4c9a469630cf5353463027b66c7b. The new merge groups Bogling Root with Physical Damage elixirs in the upstream website picker using counts_with_elixirs. Combat models, item records, consumable records, proc rates and protocols are unchanged from beta82. Retain existing bindings, Oil of Immolation support, creature-specific stats, Hyjal loot routes and all verified gear. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

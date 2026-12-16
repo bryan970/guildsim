@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.73 plus reviewed raid hotfix #1582, commit `cb84aeb9ad0e71902ae6dff1c62866937c628a99`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.74 plus reviewed raid hotfix #1582, commit `b977137a610c4c9a469630cf5353463027b66c7b`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -220,3 +220,6 @@ Beta81 promotes the already incorporated official source 0413794df13ccefc801c7fd
 
 
 Beta82 incorporates official merged source cb84aeb9ad0e71902ae6dff1c62866937c628a99 over stable v1.0.73. Oil of Immolation gains its periodic damage model: five 50 Fire ticks, three seconds apart, within five yards over 15 seconds. It uses category 79 rather than the potion timer and is reused after its aura expires. Cloak of Fire and Thunderbrew Boot Flask stop ticking damage when out of range. The consumable database adds Oil of Immolation and marks 47 existing damage consumables. Regenerate bindings for the additive Consumable.damages field. Equipment stats, gear IDs and proc rates are unchanged. Personal consumables stay unchanged. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta83 includes official stable v1.0.74 at cb84aeb9ad0e71902ae6dff1c62866937c628a99 and merged source b977137a610c4c9a469630cf5353463027b66c7b. The new merge groups Bogling Root with Physical Damage elixirs in the upstream website picker using counts_with_elixirs. Combat models, item records, consumable records, proc rates and protocols are unchanged from beta82. Retain existing bindings, Oil of Immolation support, creature-specific stats, Hyjal loot routes and all verified gear. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "cb84aeb9ad0e71902ae6dff1c62866937c628a99",
-  "release_tag": "v1.0.73",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.73",
-  "guildRelease": "0.2.0-beta.82",
-  "base_release_commit": "0413794df13ccefc801c7fd2b789ecb720919c76",
-  "patchDescription": "Beta82 incorporates official merged source cb84aeb9ad0e71902ae6dff1c62866937c628a99 over stable v1.0.73. Oil of Immolation gains its periodic damage model: five 50 Fire ticks, three seconds apart, within five yards over 15 seconds. It uses category 79 rather than the potion timer and is reused after its aura expires. Cloak of Fire and Thunderbrew Boot Flask stop ticking damage when out of range. The consumable database adds Oil of Immolation and marks 47 existing damage consumables. Regenerate bindings for the additive Consumable.damages field. Equipment stats, gear IDs and proc rates are unchanged. Personal consumables stay unchanged. Preserve verified gear, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "cb84aeb9ad0e71902ae6dff1c62866937c628a99",
+  "upstream_commit": "b977137a610c4c9a469630cf5353463027b66c7b",
+  "release_tag": "v1.0.74",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.74",
+  "guildRelease": "0.2.0-beta.83",
+  "base_release_commit": "cb84aeb9ad0e71902ae6dff1c62866937c628a99",
+  "patchDescription": "Beta83 includes official stable v1.0.74 at cb84aeb9ad0e71902ae6dff1c62866937c628a99 and merged source b977137a610c4c9a469630cf5353463027b66c7b. The new merge groups Bogling Root with Physical Damage elixirs in the upstream website picker using counts_with_elixirs. Combat models, item records, consumable records, proc rates and protocols are unchanged from beta82. Retain existing bindings, Oil of Immolation support, creature-specific stats, Hyjal loot routes and all verified gear. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "b977137a610c4c9a469630cf5353463027b66c7b",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
