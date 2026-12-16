@@ -1,10 +1,10 @@
 {
   "upstream_commit": "bac973f933a7a1e6d1fddf366788516a19efa668",
-  "release_tag": "v1.0.69",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.69",
-  "guildRelease": "0.2.0-beta.75",
-  "base_release_commit": "c34903c57d3e554ac7123d03ae353082537e5cfa",
-  "patchDescription": "Beta75 incorporates official stable v1.0.69 at c34903c57d3e554ac7123d03ae353082537e5cfa and merged source bac973f933a7a1e6d1fddf366788516a19efa668. The main database adds 31 equipment IDs and updates 470 existing records, including 318 scaling/stat changes, 138 equip quantities and 17 source changes. Premier PvP gear stays phase 1. All previously verified gear IDs remain. Binary spells gain the measured Spell Piercing miss reduction, health regeneration auras are parsed, targets can carry mana, and December class tuning and set registrations are included. Abysswalker triple damage against Undead/Demons has new log evidence. Its measured 1.5 PPM is retained. Eskhandars Right Claw 1.5 PPM is promoted to measured. Ret gains an Unsealed Wrath preset without changing personal gear, rotation or scenarios. Regenerate five changed protocols. GuildSim respects limitQuantity when comparing category-limited gear, including two Artisan pieces. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal choices and reusable caches. Stage until idle without interrupting the active run.",
+  "release_tag": "v1.0.70",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.70",
+  "guildRelease": "0.2.0-beta.76",
+  "base_release_commit": "bac973f933a7a1e6d1fddf366788516a19efa668",
+  "patchDescription": "Beta76 promotes the already incorporated source bac973f933a7a1e6d1fddf366788516a19efa668 to official stable v1.0.70. Actual, merged and stable source pins agree. No source, protocol, equipment, spell, proc or native model changes from beta75. Premier PvP gear remains in phase 1. Retain all verified raid and PvP hotfix data, category equip quantities, equal slot enchants, exhaustive viable catalogue, uncertainty labels, personal choices and reusable caches. Stage until idle without interrupting active comparisons. GuildSim packaging retains an existing database binary when all decoded records match. This preserves native cache identity across label-only updates. Changed databases use deterministic encoding.",
   "merged_commit": "bac973f933a7a1e6d1fddf366788516a19efa668",
   "verifiedProposal": {
     "number": 1582,

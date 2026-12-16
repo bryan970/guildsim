@@ -20,6 +20,7 @@ func main() {
 	db := &proto.UIDatabase{}
 	must(protojson.Unmarshal(b, db))
 	seen := map[int32]bool{}
+	added := false
 	for _, i := range db.Items {
 		seen[i.Id] = true
 	}
@@ -27,14 +28,24 @@ func main() {
 		if !seen[i.Id] {
 			db.Items = append(db.Items, i)
 			seen[i.Id] = true
+			added = true
 		}
 	}
-	b, err = (protojson.MarshalOptions{UseEnumNumbers: true}).Marshal(db)
+	if added {
+		b, err = (protojson.MarshalOptions{UseEnumNumbers: true}).Marshal(db)
+		must(err)
+		must(os.WriteFile(path, b, 0644))
+	}
+	binPath := filepath.Join(*root, "db.bin")
+	if existing, readErr := os.ReadFile(binPath); readErr == nil {
+		prior := &proto.UIDatabase{}
+		if gp.Unmarshal(existing, prior) == nil && gp.Equal(prior, db) {
+			return
+		}
+	}
+	b, err = (gp.MarshalOptions{Deterministic: true}).Marshal(db)
 	must(err)
-	must(os.WriteFile(path, b, 0644))
-	b, err = gp.Marshal(db)
-	must(err)
-	must(os.WriteFile(filepath.Join(*root, "db.bin"), b, 0644))
+	must(os.WriteFile(binPath, b, 0644))
 }
 func must(err error) {
 	if err != nil {
