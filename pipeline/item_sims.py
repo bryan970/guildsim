@@ -1,4 +1,4 @@
-from gear_policy import is_fishing_gear, FISHING_REASON
+from gear_policy import is_fishing_gear, FISHING_REASON, legal_equipment
 from guild_runtime import runtime_root, usable_faction
 """Whole-character armor, jewelry and relic comparisons for captured items."""
 import copy
@@ -76,11 +76,7 @@ def choices_for(spec, item, gear, db):
     for slot in slots:
         equipment = copy.deepcopy(gear)
         equipment['items'][slot] = comparison_spec(spec,gear,slot)
-        equipped = [db.get(x.get('id'), {}) for x in equipment['items'] if x.get('id')]
-        if item.get('unique') and sum(x.get('id') == item['id'] for x in equipped) > 1:
-            continue
-        category = item.get('limitCategory', 0)
-        if category and sum(x.get('limitCategory') == category for x in equipped) > item.get('limitCategoryLimit', 1):
+        if not legal_equipment(equipment,db):
             continue
         choices.append((slot, equipment, False))
     return choices

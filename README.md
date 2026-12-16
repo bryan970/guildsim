@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.74**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.75**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.58 plus reviewed raid hotfix #1582, commit `710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.69 plus reviewed raid hotfix #1582, commit `bac973f933a7a1e6d1fddf366788516a19efa668`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -196,3 +196,6 @@ Beta73 incorporates official merged source e52b44f22d984586386a595eb6a9f9f71d0ed
 
 
 Beta74 promotes the previously incorporated tooltip/stat reporting source to official stable v1.0.58 at e52b44f22d984586386a595eb6a9f9f71d0ed0bb. Actual and merged source advance to 710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a for Elemental Shaman preset changes. Those presets are outside the Ret-only suite. No item, spell, proc, Ret model or protocol changes from beta73. Keep existing generated bindings and all 362 corrected raid items. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta75 incorporates official stable v1.0.69 at c34903c57d3e554ac7123d03ae353082537e5cfa and merged source bac973f933a7a1e6d1fddf366788516a19efa668. The main database adds 31 equipment IDs and updates 470 existing records, including 318 scaling/stat changes, 138 equip quantities and 17 source changes. Premier PvP gear stays phase 1. All previously verified gear IDs remain. Binary spells gain the measured Spell Piercing miss reduction, health regeneration auras are parsed, targets can carry mana, and December class tuning and set registrations are included. Abysswalker triple damage against Undead/Demons has new log evidence. Its measured 1.5 PPM is retained. Eskhandars Right Claw 1.5 PPM is promoted to measured. Ret gains an Unsealed Wrath preset without changing personal gear, rotation or scenarios. Regenerate five changed protocols. GuildSim respects limitQuantity when comparing category-limited gear, including two Artisan pieces. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal choices and reusable caches. Stage until idle without interrupting the active run.

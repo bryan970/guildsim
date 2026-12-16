@@ -42,6 +42,20 @@ class WeaponCatalogTests(unittest.TestCase):
             self.assertIn({'id':2,'randomSuffix':0},selected)
 
 class ItemSlotPayloadTests(unittest.TestCase):
+    def test_category_quantity_allows_two_artisan_pieces_and_rejects_a_third(self):
+        import item_sims,trinket_pairs
+        db={i:{'id':i,'type':11,'limitCategory':708,'limitQuantity':2} for i in (1,2,3)}
+        gear={'items':[{} for _ in range(17)]};gear['items'][0]={'id':1}
+        choices=item_sims.choices_for({'id':2},db[2],gear,db)
+        self.assertEqual([row[0] for row in choices],[10,11])
+        self.assertTrue(trinket_pairs.legal(choices[0][1],db))
+        gear['items'][1]={'id':3}
+        self.assertEqual(item_sims.choices_for({'id':2},db[2],gear,db),[])
+        invalid=choices[0][1];invalid['items'][1]={'id':3}
+        self.assertFalse(trinket_pairs.legal(invalid,db))
+        db[2]['limitQuantity']=1
+        self.assertFalse(trinket_pairs.legal(choices[1][1],db))
+
     def test_compact_payload_preserves_per_slot_precision_and_deltas(self):
         import os
         if os.environ.get('GUILDSIM_QA_LIBS'):sys.path.insert(0,os.environ['GUILDSIM_QA_LIBS'])

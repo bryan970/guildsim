@@ -13,6 +13,7 @@ import effect_coverage
 import fight_profiles
 import fight_library
 import item_sims
+from gear_policy import legal_equipment
 from lua_data import loads
 import refresh_scope
 import run
@@ -59,12 +60,7 @@ def pool(config,record,character,db):
 
 
 def legal(equipment,db):
-    equipped=[db.get(item.get('id'),{}) for item in equipment['items'] if item and item.get('id')]
-    for item in equipped:
-        if item.get('unique') and sum(other.get('id')==item['id'] for other in equipped)>1:return False
-        category=item.get('limitCategory')
-        if category and sum(other.get('limitCategory')==category for other in equipped)>item.get('limitCategoryLimit',1):return False
-    return True
+    return legal_equipment(equipment,db)
 
 
 def jobs_for(specs,gear,db):

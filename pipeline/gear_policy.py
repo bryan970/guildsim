@@ -36,6 +36,15 @@ end
 
 RET_STATS=frozenset({0,1,3,5,9,13,14,17,18,19,20,21,30,31,37})
 
+def legal_equipment(equipment,db):
+    equipped=[db.get(spec.get('id'),{}) for spec in equipment['items'] if spec and spec.get('id')]
+    for item in equipped:
+        if item.get('unique') and sum(other.get('id')==item['id'] for other in equipped)>1:return False
+        category=item.get('limitCategory')
+        quantity=item.get('limitQuantity') or item.get('limitCategoryLimit') or 1
+        if category and sum(other.get('limitCategory')==category for other in equipped)>quantity:return False
+    return True
+
 def viable_ret(item,suffix=0,suffixes=None):
     """Exclude only gear with no represented Ret damage/mana benefit.
 

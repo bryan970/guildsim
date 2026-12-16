@@ -1,7 +1,7 @@
 {
-  "checked": "2026-12-15",
-  "sourceCommit": "710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a",
-  "mergedCommit": "710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a",
+  "checked": "2026-12-16",
+  "sourceCommit": "bac973f933a7a1e6d1fddf366788516a19efa668",
+  "mergedCommit": "bac973f933a7a1e6d1fddf366788516a19efa668",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified raid hotfix data remains official upstream. Equipment records are unchanged."
+  "status": "All prior verified gear IDs retained. New official raid and PvP hotfix data supersedes older records."
 }

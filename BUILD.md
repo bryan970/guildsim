@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a` (stable v1.0.58 plus official merged Shaman preset changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `bac973f933a7a1e6d1fddf366788516a19efa668` (stable v1.0.69 plus official merged Premier PvP phase correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a. ENGINE_RELEASE_COMMIT is e52b44f22d984586386a595eb6a9f9f71d0ed0bb, the official stable v1.0.58 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are bac973f933a7a1e6d1fddf366788516a19efa668. ENGINE_RELEASE_COMMIT is c34903c57d3e554ac7123d03ae353082537e5cfa, the official stable v1.0.69 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -152,3 +152,6 @@ Beta73 incorporates official merged source e52b44f22d984586386a595eb6a9f9f71d0ed
 
 
 Beta74 promotes the previously incorporated tooltip/stat reporting source to official stable v1.0.58 at e52b44f22d984586386a595eb6a9f9f71d0ed0bb. Actual and merged source advance to 710709cf2f5ce14f1abfaff4ecbda9c9a04d4a2a for Elemental Shaman preset changes. Those presets are outside the Ret-only suite. No item, spell, proc, Ret model or protocol changes from beta73. Keep existing generated bindings and all 362 corrected raid items. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta75 incorporates official stable v1.0.69 at c34903c57d3e554ac7123d03ae353082537e5cfa and merged source bac973f933a7a1e6d1fddf366788516a19efa668. The main database adds 31 equipment IDs and updates 470 existing records, including 318 scaling/stat changes, 138 equip quantities and 17 source changes. Premier PvP gear stays phase 1. All previously verified gear IDs remain. Binary spells gain the measured Spell Piercing miss reduction, health regeneration auras are parsed, targets can carry mana, and December class tuning and set registrations are included. Abysswalker triple damage against Undead/Demons has new log evidence. Its measured 1.5 PPM is retained. Eskhandars Right Claw 1.5 PPM is promoted to measured. Ret gains an Unsealed Wrath preset without changing personal gear, rotation or scenarios. Regenerate five changed protocols. GuildSim respects limitQuantity when comparing category-limited gear, including two Artisan pieces. Preserve equal enchants, exhaustive viable catalogue, uncertainty labels, personal choices and reusable caches. Stage until idle without interrupting the active run.
