@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "bac973f933a7a1e6d1fddf366788516a19efa668",
+  "upstream_commit": "f322b79d78c280f448d63476a98e7f3980ab4cbe",
   "release_tag": "v1.0.70",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.70",
-  "guildRelease": "0.2.0-beta.76",
+  "guildRelease": "0.2.0-beta.77",
   "base_release_commit": "bac973f933a7a1e6d1fddf366788516a19efa668",
-  "patchDescription": "Beta76 promotes the already incorporated source bac973f933a7a1e6d1fddf366788516a19efa668 to official stable v1.0.70. Actual, merged and stable source pins agree. No source, protocol, equipment, spell, proc or native model changes from beta75. Premier PvP gear remains in phase 1. Retain all verified raid and PvP hotfix data, category equip quantities, equal slot enchants, exhaustive viable catalogue, uncertainty labels, personal choices and reusable caches. Stage until idle without interrupting active comparisons. GuildSim packaging retains an existing database binary when all decoded records match. This preserves native cache identity across label-only updates. Changed databases use deterministic encoding.",
-  "merged_commit": "bac973f933a7a1e6d1fddf366788516a19efa668",
+  "patchDescription": "Beta77 incorporates official merged source f322b79d78c280f448d63476a98e7f3980ab4cbe over stable v1.0.70. Upstream website links ask which settings categories to import and repair target/dummy inputs after loading. Three additive reference-stat presence flags preserve an explicitly chosen Strength through settings and SIML round trips. Regenerate Go bindings and validate SIML parsing/printing. Equipment records, combat spell data and proc rates are unchanged. Preserve all verified raid/PvP hotfix data, equal enchants, full viable catalogue, category equip limits, uncertainty labels, personal scenarios and reusable caches. Keep database encodings when decoded records match. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "f322b79d78c280f448d63476a98e7f3980ab4cbe",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
