@@ -185,3 +185,6 @@ Beta91 incorporates official merged source 2068e40f1e8e2443d5dcbc74f59ced201dc07
 
 
 Beta92 includes stable v1.0.79 and official merged database update #1656 at f160304ac5bb9f13db0379b8722d0a60591a0082. Adds Demonhide Harness (278608) and Hood of Fractured Halls (278972). Both are level-60 leather items at item level 72. Their acquisition sources and availability remain unverified. Existing equipment records, combat source, spell data and proc rates are unchanged. Protocols are identical, so generated bindings are retained. Preserve all verified gear, equal slot enchants, full viable catalogue comparisons, uncertainty labels, personal settings and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta93 promotes the already incorporated official source f160304ac5bb9f13db0379b8722d0a60591a0082 to stable WoWSims v1.0.80. Actual, merged and stable source pins agree. No source, item, stat, proc-rate, combat model or protocol changes from beta92. Demonhide Harness and Hood of Fractured Halls remain included with unverified acquisition sources. Keep existing bindings and database encodings. Preserve verified gear, equal slot enchants, full viable catalogue comparisons, uncertainty labels, personal settings and caches. Stage until idle without interrupting active comparisons.
