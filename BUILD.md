@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `b5a16fa7d8f154067a53ccdb80f39df89bb38708` (stable v1.0.83 plus merged pre-pull potion editor). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `15200dc6acaec234ca978098850582faa958461f` (stable v1.0.84). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are b5a16fa7d8f154067a53ccdb80f39df89bb38708. ENGINE_RELEASE_COMMIT remains 90ac6342980a6248278ad1833b285864d84d47f9, the official stable v1.0.83 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 15200dc6acaec234ca978098850582faa958461f. ENGINE_RELEASE_COMMIT remains 15200dc6acaec234ca978098850582faa958461f, the official stable v1.0.84 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -236,3 +236,6 @@ Beta101 promotes already incorporated official source 90ac6342980a6248278ad1833b
 
 
 Beta102 incorporates official merged pre-pull potion picker #1665 at b5a16fa7d8f154067a53ccdb80f39df89bb38708 over stable v1.0.83. Potions from the selected consumes appear as named choices in the website pre-pull editor. Selected Potion and Selected Conjured conditions are also offered there. The EncounterOnly flag is a UI metadata hint and is not enforced by the native simulator. Damage, potion cooldown rules, item data, spell data, proc rates and protocols are unchanged. Personal rotation and consumables remain unchanged. Retain existing bindings and reviewed cache identities after exact paired native checks. Preserve all verified gear and raid sources, equal enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta103 includes official stable WoWSims v1.0.84 at 15200dc6acaec234ca978098850582faa958461f. Actual, merged and stable pins agree. Merged #1666 changes the Elemental Shaman default chest, gloves and first ring, with its expected results. The pre-pull potion editor metadata already shipped in beta102 remains included. Ret combat source, gear records, spell data, proc rates and protocols are unchanged. Personal Ret gear, rotation and consumables stay unchanged. Retain existing bindings, database encodings and reviewed cache identities. Preserve all verified raid gear and sources, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

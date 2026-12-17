@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "b5a16fa7d8f154067a53ccdb80f39df89bb38708",
-  "mergedCommit": "b5a16fa7d8f154067a53ccdb80f39df89bb38708",
+  "sourceCommit": "15200dc6acaec234ca978098850582faa958461f",
+  "mergedCommit": "15200dc6acaec234ca978098850582faa958461f",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear and raid sources retained. Official pre-pull potion editor metadata included."
+  "status": "Verified gear and raid sources retained. Stable v1.0.84 and Elemental Shaman presets included."
 }
