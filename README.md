@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.100**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.101**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.82 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.83 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -274,3 +274,6 @@ Beta99 incorporates official merged pre-pull validation #1654, collapsible websi
 
 
 Beta100 promotes the already incorporated source to stable WoWSims v1.0.82 at a7632f1946742040eb8ef964b91002042075fa55 and includes merged raid-loot sources #1664 at 90ac6342980a6248278ad1833b285864d84d47f9. Four existing items gain acquisition routes. Valdrus Blackthorne drops Cloak of Wild Majesty. Council of Thorns drops Footpads of the Sisterhood. Darlissa drops Waistguard of Hidden Splendor and Darlissa's Embrace. Darlissa gains her NPC entry for the Barrow Deeps. No new item IDs, stats, proc rates, combat source or protocols changed from beta99. Retain existing bindings and all five beta98 armor additions. Preserve reviewed cache identities, equal enchants, full viable catalogue coverage, the 12,500-trial floor, uncertainty labels and personal settings. Stage until idle without interrupting active comparisons.
+
+
+Beta101 promotes already incorporated official source 90ac6342980a6248278ad1833b285864d84d47f9 to stable WoWSims v1.0.83. Actual, merged and stable source pins agree. The four raid-loot source additions from beta100 remain included. No new source, gear IDs, stats, proc rates, combat rules or protocols changed. Retain existing bindings, native database encodings and reviewed cache identities. Preserve the five beta98 armor additions, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

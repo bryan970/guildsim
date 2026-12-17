@@ -1,10 +1,10 @@
 {
   "upstream_commit": "90ac6342980a6248278ad1833b285864d84d47f9",
-  "release_tag": "v1.0.82",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.82",
-  "guildRelease": "0.2.0-beta.100",
-  "base_release_commit": "a7632f1946742040eb8ef964b91002042075fa55",
-  "patchDescription": "Beta100 promotes the already incorporated source to stable WoWSims v1.0.82 at a7632f1946742040eb8ef964b91002042075fa55 and includes merged raid-loot sources #1664 at 90ac6342980a6248278ad1833b285864d84d47f9. Four existing items gain acquisition routes. Valdrus Blackthorne drops Cloak of Wild Majesty. Council of Thorns drops Footpads of the Sisterhood. Darlissa drops Waistguard of Hidden Splendor and Darlissa's Embrace. Darlissa gains her NPC entry for the Barrow Deeps. No new item IDs, stats, proc rates, combat source or protocols changed from beta99. Retain existing bindings and all five beta98 armor additions. Preserve reviewed cache identities, equal enchants, full viable catalogue coverage, the 12,500-trial floor, uncertainty labels and personal settings. Stage until idle without interrupting active comparisons.",
+  "release_tag": "v1.0.83",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.83",
+  "guildRelease": "0.2.0-beta.101",
+  "base_release_commit": "90ac6342980a6248278ad1833b285864d84d47f9",
+  "patchDescription": "Beta101 promotes already incorporated official source 90ac6342980a6248278ad1833b285864d84d47f9 to stable WoWSims v1.0.83. Actual, merged and stable source pins agree. The four raid-loot source additions from beta100 remain included. No new source, gear IDs, stats, proc rates, combat rules or protocols changed. Retain existing bindings, native database encodings and reviewed cache identities. Preserve the five beta98 armor additions, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
   "merged_commit": "90ac6342980a6248278ad1833b285864d84d47f9",
   "verifiedProposal": {
     "number": 1582,

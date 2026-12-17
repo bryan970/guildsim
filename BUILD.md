@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `90ac6342980a6248278ad1833b285864d84d47f9` (stable v1.0.82 plus merged raid loot sources). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `90ac6342980a6248278ad1833b285864d84d47f9` (stable v1.0.83). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 90ac6342980a6248278ad1833b285864d84d47f9. ENGINE_RELEASE_COMMIT remains a7632f1946742040eb8ef964b91002042075fa55, the official stable v1.0.82 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 90ac6342980a6248278ad1833b285864d84d47f9. ENGINE_RELEASE_COMMIT remains 90ac6342980a6248278ad1833b285864d84d47f9, the official stable v1.0.83 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -230,3 +230,6 @@ Beta99 incorporates official merged pre-pull validation #1654, collapsible websi
 
 
 Beta100 promotes the already incorporated source to stable WoWSims v1.0.82 at a7632f1946742040eb8ef964b91002042075fa55 and includes merged raid-loot sources #1664 at 90ac6342980a6248278ad1833b285864d84d47f9. Four existing items gain acquisition routes. Valdrus Blackthorne drops Cloak of Wild Majesty. Council of Thorns drops Footpads of the Sisterhood. Darlissa drops Waistguard of Hidden Splendor and Darlissa's Embrace. Darlissa gains her NPC entry for the Barrow Deeps. No new item IDs, stats, proc rates, combat source or protocols changed from beta99. Retain existing bindings and all five beta98 armor additions. Preserve reviewed cache identities, equal enchants, full viable catalogue coverage, the 12,500-trial floor, uncertainty labels and personal settings. Stage until idle without interrupting active comparisons.
+
+
+Beta101 promotes already incorporated official source 90ac6342980a6248278ad1833b285864d84d47f9 to stable WoWSims v1.0.83. Actual, merged and stable source pins agree. The four raid-loot source additions from beta100 remain included. No new source, gear IDs, stats, proc rates, combat rules or protocols changed. Retain existing bindings, native database encodings and reviewed cache identities. Preserve the five beta98 armor additions, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
