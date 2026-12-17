@@ -1,7 +1,7 @@
 {
-  "checked": "2026-12-16",
-  "sourceCommit": "54f80cbaf46dabe8b8de3996c18b115d1caf0a3c",
-  "mergedCommit": "54f80cbaf46dabe8b8de3996c18b115d1caf0a3c",
+  "checked": "2026-12-17",
+  "sourceCommit": "1b9f1090800a0ebe87ded927db68c4e310b0d959",
+  "mergedCommit": "1b9f1090800a0ebe87ded927db68c4e310b0d959",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Two official partial-model Ret candidates added. Existing verified gear retained."
+  "status": "Official area-stat correction included. Existing verified gear retained."
 }

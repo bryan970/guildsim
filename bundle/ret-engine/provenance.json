@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "54f80cbaf46dabe8b8de3996c18b115d1caf0a3c",
+  "upstream_commit": "1b9f1090800a0ebe87ded927db68c4e310b0d959",
   "release_tag": "v1.0.85",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.85",
-  "guildRelease": "0.2.0-beta.105",
+  "guildRelease": "0.2.0-beta.106",
   "base_release_commit": "088c8f15b4858fff1f8041418f317dccf2816850",
-  "patchDescription": "Beta105 includes stable WoWSims v1.0.85 and official merged item refresh #1671 at 54f80cbaf46dabe8b8de3996c18b115d1caf0a3c. Adds Pauldrons of Shattered Summits and Right Tusk of Umbrinoth. Both are level-60 epics at item level 72 with unverified acquisition sources. The shoulder mountain-area Strength bonus remains unimplemented upstream. The trinket demon-only Shadowflame proc has no verified rate and remains unimplemented. Preserve partial-model labels and suppress confirmed-upgrade arrows for these incomplete comparisons. Existing item records and proc rates are unchanged. Four new spell records describe these effects but do not register combat implementations. Rogue website presets and the Protection Paladin Holy Shock preset are unrelated to personal Ret settings. Protocols are identical. Retain bindings and review cache compatibility using exact paired native results. Preserve all verified gear, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal settings and reusable caches. Stage until idle without interrupting comparisons.",
-  "merged_commit": "54f80cbaf46dabe8b8de3996c18b115d1caf0a3c",
+  "patchDescription": "Beta106 incorporates merged hotfix #1673 and area-stat correction #1672 over stable WoWSims v1.0.85. Pauldrons of Shattered Summits gains its conditional 6 Strength in Mountainous areas. Its missing-effect warning is removed. Priest and Druid Royal Seals gain conditional Spirit and remain excluded from Ret. Quel Shalla, the Perfect Darkness enters the database as a one-handed sword with an unimplemented proc and stays excluded from the two-handed Ret catalogue. Mage spell-mask corrections stay outside the Ret class implementation. Existing base item stats and proc rates are unchanged. Protocols are identical. Keep bindings. Reviewed cache identities remain usable for unspecified-area setups only. Configured area setups use the actual new engine identity to prevent reuse of incomplete area bonuses. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 native trials, uncertainty labels, personal choices and history. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "1b9f1090800a0ebe87ded927db68c4e310b0d959",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,12 +22,14 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "f1d16d2e3b129f038109f9704bfed3ce4575b1a377aea2394627343d4389350c"
+      "executableSha256": "ca0f6f0585c7edd0b07fe55ff044b4c3212e038fe6258b666a44eeac74211963",
+      "requiresUnspecifiedAreas": true
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "8e6e0392f01093359c8e4561d5e6951ab330a0b4dda03e03d781f49993d5d49a"
+      "executableSha256": "c63767b229adff02abae69d692481863086c0f39c3885e4becf3243ff4b2212f",
+      "requiresUnspecifiedAreas": true
     }
   },
-  "cacheCompatibilityReason": "All existing equipment and spell records are unchanged. New equipment has independent request keys. Four new spell records have no registered combat implementation. Other changes are website presets and generated comments. Exact paired native results match."
+  "cacheCompatibilityReason": "Existing base item stats and Ret spell records are unchanged. Mage-only masks do not reach Ret. The shoulder area-bonus correction changes matching-area requests. Runtime compatibility is restricted to setups without configured terrain areas. Exact paired unspecified-area results match."
 }
