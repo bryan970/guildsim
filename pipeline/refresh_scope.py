@@ -28,7 +28,7 @@ def is_quick(config):
 
 def combat_model(character,scenario,root=None):
     data=json.dumps([run.model_identity(character,'current'),scenario,12500,1],sort_keys=True).encode()
-    return hashlib.sha256(data+((root or BASE)/'retlocal.exe').read_bytes()).hexdigest()
+    return hashlib.sha256(data+run.native_bytes((root or BASE)/'retlocal.exe')).hexdigest()
 
 
 def inventory(config,character):

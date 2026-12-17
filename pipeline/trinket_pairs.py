@@ -130,7 +130,7 @@ def refresh_profile(config,publish=True):
     profile=config.get('_fight_profile',{'key':'default','label':'Raid setup','target':{},'encounter':{}})
     if profile.get('target') or profile.get('encounter'):scenario['_fight_profile']=profile
     gear=scenario['target_gear'];identity=run.model_identity(character,'current')
-    model=hashlib.sha256(json.dumps([identity,scenario,bulk_bridge.backend_identity(config),1],sort_keys=True).encode()+(BASE/'retlocal.exe').read_bytes()).hexdigest()
+    model=hashlib.sha256(json.dumps([identity,scenario,bulk_bridge.backend_identity(config),1],sort_keys=True).encode()+run.native_bytes(BASE/'retlocal.exe')).hexdigest()
     signature=hashlib.sha256(json.dumps([model,specs,errors],sort_keys=True).encode()).hexdigest()
     path=result_path(config)
     if path.exists():

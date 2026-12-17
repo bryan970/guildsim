@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "f160304ac5bb9f13db0379b8722d0a60591a0082",
-  "mergedCommit": "f160304ac5bb9f13db0379b8722d0a60591a0082",
+  "sourceCommit": "1593a0c3736c243069858aeb82efa5aa4ee34e8b",
+  "mergedCommit": "1593a0c3736c243069858aeb82efa5aa4ee34e8b",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear and stats retained. Stable v1.0.80 contains the previously integrated item database additions."
+  "status": "Verified gear and Ret models unchanged. Rogue-only presets and additive protocol included."
 }

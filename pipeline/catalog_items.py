@@ -156,7 +156,7 @@ def refresh(config,force=False,publish=True):
         if spec.get('id') and not items.validate(spec,db,professions)[1]:
             specs[items.item_key(spec)]={k:int(spec.get(k,0)) for k in ('id','randomSuffix','enchant')}
     catalog_hash=hashlib.sha256(json.dumps(specs,sort_keys=True).encode()).hexdigest()
-    model=json.dumps([run.model_identity(character,'current'),sc,12500,1],sort_keys=True).encode()+(BASE/'retlocal.exe').read_bytes()
+    model=json.dumps([run.model_identity(character,'current'),sc,12500,1],sort_keys=True).encode()+run.native_bytes(BASE/'retlocal.exe')
     model_hash=hashlib.sha256(model).hexdigest()
     priority_zones=set(config.get('item_priority_zone_ids',[]))
     backend=bulk_bridge.backend_identity(config)

@@ -12,13 +12,17 @@ def refresh():
     root=runtime_root()
     config=json.loads((root/'config.json').read_text(encoding='utf-8'));record,character=run.latest(config)
     out=root/'output/target-reference';out.mkdir(parents=True,exist_ok=True)
-    fingerprint=hashlib.sha256((root/'retlocal.exe').read_bytes()+(root/'scenario.json').read_bytes()
+    fingerprint=hashlib.sha256(run.native_bytes(root/'retlocal.exe')+(root/'scenario.json').read_bytes()
         +json.dumps([character['id'],[x['name'] for x in character.get('professions',[])]],sort_keys=True).encode()).hexdigest()
     state=out/'state.json'
     previous=json.loads(state.read_text(encoding='utf-8')) if state.exists() else {}
-    if previous.get('fingerprint')==fingerprint and time.time()-previous.get('created',0)<6*86400:
+    if previous.get('fingerprint')==fingerprint and time.time()-previous.get('created',0)<6*86400 and (out/'result.json').exists():
         source=root/'addon/TargetWeights.lua';dest=Path(config['bridge_directory'])/'TargetWeights.lua'
-        if source.exists() and (not dest.exists() or dest.read_bytes()!=source.read_bytes()):run.atomic(dest,source.read_text(encoding='utf-8'))
+        result=json.loads((out/'result.json').read_text(encoding='utf-8'));result.update(context='target',scaleName='Ret60 UW Planning')
+        scale,_=run.pawn_scale(result)
+        identity=hashlib.sha256((out/'result.json').read_bytes()).hexdigest()
+        payload=run.bridge_payload(result,record,character,scale,identity).replace('ns.payload = ','ns.targetWeights = ',1)
+        run.atomic(source,payload);run.atomic(dest,payload)
         print('Final-target reference matches the engine and raid setup.',flush=True)
         return False
     run.atomic(out/'character.json',json.dumps(character))

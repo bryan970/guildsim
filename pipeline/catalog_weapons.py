@@ -95,7 +95,7 @@ def refresh(config,force=False,publish=True):
         choices={key:spec for key,spec in choices.items() if key in selected_keys}
         selection_errors=[]
     catalog_hash=hashlib.sha256(json.dumps(choices,sort_keys=True).encode()).hexdigest()
-    engine_hash=hashlib.sha256((BASE/'retlocal.exe').read_bytes()).hexdigest()
+    engine_hash=hashlib.sha256(run.native_bytes(BASE/'retlocal.exe')).hexdigest()
     backend=bulk_bridge.backend_identity(config)
     identity=[run.model_identity(character,'current'),scenario,catalog_hash,engine_hash,w.SCREEN_ITERATIONS,w.REFINE_ITERATIONS,2,config.get('mount_trinket_ids',[]),backend,quick,4]
     fingerprint=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()

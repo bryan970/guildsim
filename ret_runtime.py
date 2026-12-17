@@ -25,6 +25,15 @@ def bootstrap(entry,settings,base,state):
     work.mkdir(parents=True,exist_ok=True)
     stamp=h.read_json(work/'runtime-version.json',{})
     if stamp.get('version')!=h.VERSION:
+        # Keep identity bytes locally only for an explicitly reviewed compatible build.
+        compatibility=h.read_json(resources/'provenance.json',{}).get('nativeCacheCompatibility',{})
+        for name,cache_entry in compatibility.items():
+            identity=cache_entry.get('identitySha256','')
+            if name not in ('retlocal.exe','retbulk.exe') or not re.fullmatch('[0-9a-f]{64}',identity):continue
+            old=work/name;new=resources/name
+            if old.exists() and new.exists() and h.file_hash(old)==identity and h.file_hash(new)==cache_entry.get('executableSha256'):
+                cache=work/'cache-identities';cache.mkdir(exist_ok=True)
+                shutil.copy2(old,cache/(identity+'.bin'))
         for source in resources.rglob('*'):
             if not source.is_file():continue
             relative=source.relative_to(resources);dest=work/relative

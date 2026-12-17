@@ -191,3 +191,6 @@ Beta93 promotes the already incorporated official source f160304ac5bb9f13db0379b
 
 
 Beta94 speeds up full catalogue comparisons with direct paired native trials. Every viable item receives at least 12,500 trials against the same seeded baseline. Close gains retain statistical uncertainty. Independent candidate caches survive catalogue reordering and additions. The baseline is reused across batches. Full runs skip preliminary screening passes because every candidate receives final native trials. Native combat rules and item records are unchanged from beta93. Preserve equal slot enchants, all viable gear and weapons, personal scenarios, target setups, fishing exclusions and prior caches.
+
+
+Beta95 incorporates official Rogue presets and rotation options from merged #1659. Regenerate bindings for the additive Rogue use_slice_and_dice field. Ret combat source, item databases, proc rates and shared protocols are unchanged. Preserve beta94 direct paired comparisons and all viable catalogue coverage. Validated Ret-compatible native updates retain their previous cache identity through hash-checked local identity snapshots. Unreviewed or changed combat builds use their actual executable identity. Preserve equal enchants, uncertainty labels, personal settings and caches. Stage until idle without interrupting active comparisons.

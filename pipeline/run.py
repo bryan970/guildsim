@@ -21,6 +21,23 @@ BASE=runtime_root()
 STAT_KEYS={0:'Strength',1:'Agility',3:'Intellect',5:'SpellDamage',9:'HolySpellDamage',12:'SpellPenetration',13:'Spirit',14:'Ap',17:'HitRating',18:'CritRating',19:'HasteRating',20:'ArmorPenetration',21:'ExpertiseRating',31:'Mp5'}
 def digest(data): return hashlib.sha256(data).hexdigest()
 
+def native_bytes(path):
+    """Use a reviewed cache identity only when both executable hashes match."""
+    path=Path(path);actual=path.read_bytes()
+    provenance=path.parent/'provenance.json'
+    if not provenance.exists():return actual
+    entry=json.loads(provenance.read_text(encoding='utf-8')).get('nativeCacheCompatibility',{}).get(path.name,{})
+    previous=entry.get('identitySha256','')
+    if not re_full_hash(previous) or entry.get('executableSha256')!=digest(actual):return actual
+    identity=path.parent/'cache-identities'/(previous+'.bin')
+    if identity.exists():
+        data=identity.read_bytes()
+        if digest(data)==previous:return data
+    return actual
+
+def re_full_hash(value):
+    return isinstance(value,str) and len(value)==64 and all(c in '0123456789abcdef' for c in value)
+
 def cached_stats(out, fingerprint):
     """Keep validated stat runs for every setup, rather than only the last one."""
     current=out/'result.json'
@@ -319,7 +336,7 @@ def run(config,force=False,publish=True,iterations=None):
     plan_path=BASE/'prebis-targets.json'
     plan_data=plan_path.read_bytes() if plan_path.exists() else b''
     policy=json.dumps({'mountTrinkets':config.get('mount_trinket_ids',[]),'guildRelease':json.loads((BASE/'provenance.json').read_text(encoding='utf-8')).get('guildRelease')},sort_keys=True).encode()
-    fingerprint=digest((record['data']+mode+str(iterations or config['iterations'])).encode()+scenario+engine.read_bytes()+plan_data+policy)
+    fingerprint=digest((record['data']+mode+str(iterations or config['iterations'])).encode()+scenario+native_bytes(engine)+plan_data+policy)
     state=BASE/'output'/'last-run.json'
     previous=json.loads(state.read_text(encoding='utf-8')) if state.exists() else {}
     installed_weights=Path(config['bridge_directory'])/'Weights.lua'
@@ -333,7 +350,7 @@ def run(config,force=False,publish=True,iterations=None):
     pending=out/'result.pending.json'
     if pending.exists(): pending.unlink()
     identity=model_identity(c,mode)
-    model_fingerprint=digest(json.dumps([mode,identity,iterations or config['iterations']],sort_keys=True).encode()+scenario+engine.read_bytes())
+    model_fingerprint=digest(json.dumps([mode,identity,iterations or config['iterations']],sort_keys=True).encode()+scenario+native_bytes(engine))
     old_result=cached_stats(out,model_fingerprint) if not force else None
     if old_result:
         result=old_result
@@ -361,7 +378,7 @@ def run(config,force=False,publish=True,iterations=None):
     atomic(out/'stat-cache'/(model_fingerprint+'.json'),json.dumps(result))
     # Computed cap metadata is part of the published plan and its identity.
     plan_data=plan_path.read_bytes() if plan_path.exists() else b''
-    fingerprint=digest((record['data']+mode+str(iterations or config['iterations'])).encode()+scenario+engine.read_bytes()+plan_data+policy)
+    fingerprint=digest((record['data']+mode+str(iterations or config['iterations'])).encode()+scenario+native_bytes(engine)+plan_data+policy)
     payload_hash=None
     if publish:
         if (iterations or config['iterations'])<5000: raise ValueError('At least 5,000 iterations required before publishing weights.')

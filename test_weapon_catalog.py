@@ -7,6 +7,22 @@ import refresh_scope
 import weapon_sims
 
 class WeaponCatalogTests(unittest.TestCase):
+    def test_compatible_identity_requires_both_hashes_and_falls_back_safely(self):
+        import run
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);engine=root/'retlocal.exe';engine.write_bytes(b'new engine')
+            old=b'reviewed previous engine';digest=run.digest(old)
+            cache=root/'cache-identities';cache.mkdir();(cache/(digest+'.bin')).write_bytes(old)
+            provenance=root/'provenance.json'
+            provenance.write_text(json.dumps({'nativeCacheCompatibility':{'retlocal.exe':{'identitySha256':digest,'executableSha256':run.digest(engine.read_bytes())}}}))
+            self.assertEqual(run.native_bytes(engine),old)
+            engine.write_bytes(b'different combat engine')
+            self.assertEqual(run.native_bytes(engine),b'different combat engine')
+            engine.write_bytes(b'new engine');(cache/(digest+'.bin')).write_bytes(b'corrupt identity')
+            self.assertEqual(run.native_bytes(engine),b'new engine')
+            (cache/(digest+'.bin')).unlink()
+            self.assertEqual(run.native_bytes(engine),b'new engine')
+
     def test_paired_cache_reuses_candidates_after_regrouping_and_additions(self):
         import bulk_bridge
         character={'id':'PUBLIC','name':'Public Fixture','race':'Human','class':'paladin','level':60,'talents':'','gear':{'items':[]}}

@@ -21,7 +21,7 @@ def backend_identity(config):
     binary = BASE / 'retbulk.exe'
     if not binary.is_file():
         raise ValueError('WoWSims bulk bridge is missing; installed results preserved.')
-    return hashlib.sha256(binary.read_bytes()).hexdigest()
+    return hashlib.sha256(run.native_bytes(binary)).hexdigest()
 
 
 def make_request(result, character, scenario, jobs, reference_pair=None, fight_profile=None):
