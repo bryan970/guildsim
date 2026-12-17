@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "0d3986d4fe59356b75a4ac97e014d219b77bd175",
+  "upstream_commit": "a7632f1946742040eb8ef964b91002042075fa55",
   "release_tag": "v1.0.81",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.81",
-  "guildRelease": "0.2.0-beta.98",
+  "guildRelease": "0.2.0-beta.99",
   "base_release_commit": "3889c9aa527ca6f21df97595e768053731debcf1",
-  "patchDescription": "Beta98 incorporates official merged item refresh #1663 and channel-start log correction #1650 at 0d3986d4fe59356b75a4ac97e014d219b77bd175 over stable v1.0.81. Six equipment IDs are added: Pit Lord Pauldrons, Felclaw Gauntlets, Mooncrusher Handguards, Darklash Girdle, Doomseer Breastplate and Felbrand. The five armor pieces enter the viable Ret catalogue. Felbrand is a main-hand sword and stays excluded. Acquisition sources remain unverified. Existing main items, proc rates, combat spell data and protocols are unchanged. Two cosmetic Winter Hats lose their armor classification. Channel starts receive clearer log text without changing damage, metrics or procs. Keep existing bindings. Review native cache compatibility against unchanged existing item records and exact paired results. Preserve full viable catalogue coverage, equal enchants, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "0d3986d4fe59356b75a4ac97e014d219b77bd175",
+  "patchDescription": "Beta99 incorporates official merged pre-pull validation #1654, collapsible website presets #1658 and local game-file icons #1662 at a7632f1946742040eb8ef964b91002042075fa55 over stable v1.0.81. ComputeStats executes its validation pre-pull up to time zero and returns cast-failure warnings on the last executed action. Failures show their time before the pull and log correctly. Simulation cast rules, item data, spell data, proc rates and protocols are unchanged. The website preset and icon changes do not alter personal Ret settings. Retain existing bindings and the five new armor candidates from beta98. Review cache compatibility using exact paired native results. Preserve equal enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "a7632f1946742040eb8ef964b91002042075fa55",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,12 +22,12 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "414ea35b2cc67dd8c7449b528c30754fb1e88f749defe766f45c668773f1da44"
+      "executableSha256": "a9eafa5aa06399ebddc6fa194d833b17b5b166dabd7cc6ef0af8100f4532ec42"
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "d48f7cc03915b76ed8589dc6ad6c303d28a6599370e0944c5907fdf69caaefb1"
+      "executableSha256": "c1844e599260132c0a4053eef46ec4a0ba186af32e97fba8ed1a70d2805e3de5"
     }
   },
-  "cacheCompatibilityReason": "Existing main equipment records, combat spell data and all protocols are unchanged. Shared source changes format channel-start log lines only. Six item additions do not alter existing equipment. Native paired public results match exactly. New candidates have their own full request cache keys."
+  "cacheCompatibilityReason": "Item data, combat spell data, cast rules and protocols are unchanged. Shared changes execute the ComputeStats validation pre-pull and improve pre-pull cast-failure diagnostics. Native paired public results match exactly. All five beta98 armor additions retain their independent request keys."
 }

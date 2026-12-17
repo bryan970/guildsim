@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "0d3986d4fe59356b75a4ac97e014d219b77bd175",
-  "mergedCommit": "0d3986d4fe59356b75a4ac97e014d219b77bd175",
+  "sourceCommit": "a7632f1946742040eb8ef964b91002042075fa55",
+  "mergedCommit": "a7632f1946742040eb8ef964b91002042075fa55",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Six official gear IDs added. Five armor pieces are Ret eligible. Their acquisition sources remain unverified."
+  "status": "All verified gear retained. Official pre-pull warnings, website presets and icon changes included."
 }
