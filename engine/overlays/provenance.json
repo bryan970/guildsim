@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "a7632f1946742040eb8ef964b91002042075fa55",
-  "mergedCommit": "a7632f1946742040eb8ef964b91002042075fa55",
+  "sourceCommit": "90ac6342980a6248278ad1833b285864d84d47f9",
+  "mergedCommit": "90ac6342980a6248278ad1833b285864d84d47f9",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear retained. Official pre-pull warnings, website presets and icon changes included."
+  "status": "All verified gear retained. Four official raid acquisition routes and Darlissa NPC added."
 }

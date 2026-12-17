@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "a7632f1946742040eb8ef964b91002042075fa55",
-  "release_tag": "v1.0.81",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.81",
-  "guildRelease": "0.2.0-beta.99",
-  "base_release_commit": "3889c9aa527ca6f21df97595e768053731debcf1",
-  "patchDescription": "Beta99 incorporates official merged pre-pull validation #1654, collapsible website presets #1658 and local game-file icons #1662 at a7632f1946742040eb8ef964b91002042075fa55 over stable v1.0.81. ComputeStats executes its validation pre-pull up to time zero and returns cast-failure warnings on the last executed action. Failures show their time before the pull and log correctly. Simulation cast rules, item data, spell data, proc rates and protocols are unchanged. The website preset and icon changes do not alter personal Ret settings. Retain existing bindings and the five new armor candidates from beta98. Review cache compatibility using exact paired native results. Preserve equal enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "a7632f1946742040eb8ef964b91002042075fa55",
+  "upstream_commit": "90ac6342980a6248278ad1833b285864d84d47f9",
+  "release_tag": "v1.0.82",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.82",
+  "guildRelease": "0.2.0-beta.100",
+  "base_release_commit": "a7632f1946742040eb8ef964b91002042075fa55",
+  "patchDescription": "Beta100 promotes the already incorporated source to stable WoWSims v1.0.82 at a7632f1946742040eb8ef964b91002042075fa55 and includes merged raid-loot sources #1664 at 90ac6342980a6248278ad1833b285864d84d47f9. Four existing items gain acquisition routes. Valdrus Blackthorne drops Cloak of Wild Majesty. Council of Thorns drops Footpads of the Sisterhood. Darlissa drops Waistguard of Hidden Splendor and Darlissa's Embrace. Darlissa gains her NPC entry for the Barrow Deeps. No new item IDs, stats, proc rates, combat source or protocols changed from beta99. Retain existing bindings and all five beta98 armor additions. Preserve reviewed cache identities, equal enchants, full viable catalogue coverage, the 12,500-trial floor, uncertainty labels and personal settings. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "90ac6342980a6248278ad1833b285864d84d47f9",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,12 +22,12 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "a9eafa5aa06399ebddc6fa194d833b17b5b166dabd7cc6ef0af8100f4532ec42"
+      "executableSha256": "9098e3e7a17b25a864679da2b5f07488f0e4a7bb8448511d37c7e585c5599f7d"
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "c1844e599260132c0a4053eef46ec4a0ba186af32e97fba8ed1a70d2805e3de5"
+      "executableSha256": "d19c1209ca44912af623e03a46aa3650934e9fad87cb837170291aa8a2b917f9"
     }
   },
-  "cacheCompatibilityReason": "Item data, combat spell data, cast rules and protocols are unchanged. Shared changes execute the ComputeStats validation pre-pull and improve pre-pull cast-failure diagnostics. Native paired public results match exactly. All five beta98 armor additions retain their independent request keys."
+  "cacheCompatibilityReason": "Only four acquisition sources and a display NPC are added. All equipment combat fields, combat spell data, source and protocols are unchanged from beta99. Native paired public results match exactly."
 }
