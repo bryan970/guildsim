@@ -4,13 +4,15 @@ import copy
 import hashlib
 import json
 import math
+import sqlite3
 from pathlib import Path
 
 import run
 import sim_progress
 
 BASE = runtime_root()
-CHUNK = 8
+CHUNK = 32
+PAIR_POLICY = 'direct-pairs-v1'
 
 
 def backend_identity(config):
@@ -36,7 +38,7 @@ def make_request(result, character, scenario, jobs, reference_pair=None, fight_p
         raise ValueError('Encounter and prepared WoWSims request differ.')
     request['simOptions']['saveAllValues'] = True
     # Refined comparisons keep their precision floor even when weights used a shorter run.
-    request['simOptions']['iterations'] = max(10000, int(request['simOptions'].get('iterations', 0)))
+    request['simOptions']['iterations'] = max(12500, int(request['simOptions'].get('iterations', 0)))
     request['simOptions'].pop('precision', None)
     if fight_profile:
         import fight_profiles
@@ -82,15 +84,32 @@ def refine(config, character, scenario, jobs, work, before_batch=None, after_bat
     result = json.loads((BASE / 'output/result.json').read_text(encoding='utf-8'))
     identity = backend_identity(config)
     rows = {}
+    cache_root=BASE/'output/native-pairs'/identity
+    cache_root.mkdir(parents=True,exist_ok=True)
+    template=make_request(result,character,scenario,[],config.get('catalog_reference_trinkets') if config.get('_catalog_reference') else None,config.get('_fight_profile'))['baseRequest']
+    context=hashlib.sha256(json.dumps([PAIR_POLICY,template],sort_keys=True).encode()).hexdigest()
+    def job_key(job):
+        return hashlib.sha256(json.dumps([context,job['equipment']],sort_keys=True).encode()).hexdigest()
+    # Candidate keys omit labels and batch positions; changing catalogue order keeps valid results.
+    store=sqlite3.connect(cache_root/'results.sqlite')
+    store.execute('CREATE TABLE IF NOT EXISTS results (key TEXT PRIMARY KEY, payload TEXT)')
+    missing=[]
+    for job in jobs:
+        cached=store.execute('SELECT payload FROM results WHERE key=?',(job_key(job),)).fetchone()
+        if cached:
+            row=json.loads(cached[0]);row['label']=job['label'];rows[job['label']]=row
+        else:missing.append(job)
+    if rows and after_batch:after_batch(rows)
+    print(f'Direct paired comparisons: {len(rows)}/{len(jobs)} reused from cache.',flush=True)
     chunk_size=max(1,min(CHUNK,config.get('bulk_chunk_size',CHUNK)))
-    for offset in range(0, len(jobs), chunk_size):
+    for offset in range(0, len(missing), chunk_size):
         if before_batch:
             before_batch()
-        chunk = jobs[offset:offset + chunk_size]
+        chunk = missing[offset:offset + chunk_size]
         request = make_request(result, character, scenario, chunk,
             config.get('catalog_reference_trinkets') if config.get('_catalog_reference') else None,
             config.get('_fight_profile'))
-        digest = hashlib.sha256((json.dumps(request, sort_keys=True) + identity).encode()).hexdigest()
+        digest = hashlib.sha256((json.dumps(request, sort_keys=True) + identity+PAIR_POLICY).encode()).hexdigest()
         directory = work / 'native-bulk' / digest[:24]
         directory.mkdir(parents=True, exist_ok=True)
         output = directory / 'result.json'
@@ -99,15 +118,22 @@ def refine(config, character, scenario, jobs, work, before_batch=None, after_bat
         else:
             run.atomic(directory / 'request.json', json.dumps(request))
             pending = directory / 'pending.json'
+            workers=max(1,min(12,int(config.get('weapon_workers',4))))
+            if config.get('smart_concurrency'):
+                from smart_concurrency import Controller
+                controller=Controller();workers=controller.refresh()
             process = sim_progress.engine([str(BASE / 'retbulk.exe'), '--request', str(directory / 'request.json'),
-                '--out', str(pending), '--workers', str(config.get('weapon_workers', 4))], cwd=BASE,
-                log_path=directory / 'engine.log', stage=f'{config.get("bulk_stage_label","WoWSims bulk comparisons")} - batch {offset // chunk_size + 1}/{math.ceil(len(jobs) / chunk_size)}',
+                '--out', str(pending), '--workers', str(workers), '--paired','--baseline-cache',str(cache_root/(context+'-baseline.json'))], cwd=BASE,
+                log_path=directory / 'engine.log', stage=f'{config.get("bulk_stage_label","Direct paired comparisons")} - batch {offset // chunk_size + 1}/{math.ceil(len(missing) / chunk_size)}',
                 bulk_progress=True,adaptive=config.get('smart_concurrency',False))
             if process.returncode:
                 raise ValueError('Native WoWSims bulk failed; completed batches and installed comparisons preserved. See ' + str(directory / 'engine.log'))
             decoded = decode_result(json.loads(pending.read_text(encoding='utf-8')), chunk)
             pending.replace(output)
         rows.update(decoded)
+        for job in chunk:store.execute('INSERT OR REPLACE INTO results VALUES (?,?)',(job_key(job),json.dumps(decoded[job['label']])))
+        store.commit()
         if after_batch:after_batch(decoded)
-        print(f'WoWSims native bulk: {offset + len(chunk)}/{len(jobs)} final comparisons cached.', flush=True)
+        print(f'Direct paired comparisons: {len(rows)}/{len(jobs)} final comparisons cached.', flush=True)
+    store.close()
     return rows

@@ -26,7 +26,7 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.93'
+VERSION = '0.2.0-beta.94'
 ENGINE_VERSION = 'v1.0.80'
 ENGINE_COMMIT = 'f160304ac5bb9f13db0379b8722d0a60591a0082'
 ENGINE_MERGED_COMMIT = 'f160304ac5bb9f13db0379b8722d0a60591a0082'

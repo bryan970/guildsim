@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.93**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.94**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -253,3 +253,6 @@ Beta92 includes stable v1.0.79 and official merged database update #1656 at f160
 
 
 Beta93 promotes the already incorporated official source f160304ac5bb9f13db0379b8722d0a60591a0082 to stable WoWSims v1.0.80. Actual, merged and stable source pins agree. No source, item, stat, proc-rate, combat model or protocol changes from beta92. Demonhide Harness and Hood of Fractured Halls remain included with unverified acquisition sources. Keep existing bindings and database encodings. Preserve verified gear, equal slot enchants, full viable catalogue comparisons, uncertainty labels, personal settings and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta94 speeds up full catalogue comparisons with direct paired native trials. Every viable item receives at least 12,500 trials against the same seeded baseline. Close gains retain statistical uncertainty. Independent candidate caches survive catalogue reordering and additions. The baseline is reused across batches. Full runs skip preliminary screening passes because every candidate receives final native trials. Native combat rules and item records are unchanged from beta93. Preserve equal slot enchants, all viable gear and weapons, personal scenarios, target setups, fishing exclusions and prior caches.

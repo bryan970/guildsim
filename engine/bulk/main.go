@@ -26,10 +26,14 @@ func main() {
 func run() error {
 	requestPath := flag.String("request", "", "BulkSimRequest JSON")
 	output := flag.String("out", "bulk-result.json", "BulkSimResult JSON")
-	workers := flag.Int("workers", 4, "CPU limit, 1 to 4")
+	workers := flag.Int("workers", 4, "CPU limit")
+	paired := flag.Bool("paired", false, "Compare every candidate directly against a shared baseline")
+	baselineCache := flag.String("baseline-cache", "", "Validated baseline values for direct comparisons")
 	flag.Parse()
-	if *workers < 1 || *workers > 4 {
-		return fmt.Errorf("workers must be between 1 and 4")
+	maximum:=4
+	if *paired { maximum=12 }
+	if *workers < 1 || *workers > maximum {
+		return fmt.Errorf("workers must be between 1 and %d",maximum)
 	}
 	runtime.GOMAXPROCS(*workers)
 	retribution.RegisterRetributionPaladin()
@@ -44,6 +48,17 @@ func run() error {
 	}
 	if !request.AllResults || len(request.Candidates) == 0 {
 		return fmt.Errorf("bridge requires explicit candidates and all_results")
+	}
+	if *paired {
+		result, err := pairedSim(request, *workers, *baselineCache)
+		if err != nil {
+			return err
+		}
+		data, err := protojson.MarshalOptions{EmitUnpopulated: true}.Marshal(result)
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(*output, data, 0644)
 	}
 	progress := make(chan *proto.ProgressMetrics, 100)
 	go bulk.BulkSimAsync(request, progress, "ret-sim-bridge")

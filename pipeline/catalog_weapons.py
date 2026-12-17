@@ -146,12 +146,13 @@ def refresh(config,force=False,publish=True):
         refined=json.loads(refined_path.read_text(encoding='utf-8')) if refined_path.exists() and not force else {}
         run.atomic(work/f'{key}-scenario.json',json.dumps(sc));run.atomic(work/f'{key}-jobs.json',json.dumps(jobs))
         current_config=dict(config,_captureIdentity=run.model_identity(character,'current'))
-        run_missing(work,key,jobs,screen,screen_path,w.SCREEN_ITERATIONS,current_config)
+        direct=backend!='legacy' and not quick
+        run_missing(work,key,[j for j in jobs if not direct or j['label']==basekey],screen,screen_path,w.REFINE_ITERATIONS if direct else w.SCREEN_ITERATIONS,current_config)
         if screen.get(basekey,{}).get('dps',0)<=0:raise ValueError('Weapon catalog baseline failed; installed results preserved.')
-        active_screen={label:screen[label] for label in context_choices}
-        selected=refine_keys(active_screen,basekey) | {label for label,spec in context_choices.items() if spec['id'] in w.SEEDS and screen.get(label,{}).get('dps',0)>0}
+        active_screen={label:screen[label] for label in context_choices if label in screen}
+        selected={basekey} if direct else refine_keys(active_screen,basekey) | {label for label,spec in context_choices.items() if spec['id'] in w.SEEDS and screen.get(label,{}).get('dps',0)>0}
         run_missing(work,key,[j for j in jobs if j['label'] in selected],refined,refined_path,w.REFINE_ITERATIONS,current_config)
-        results={label:refined.get(label,screen[label]) for label in context_choices}
+        results={label:refined.get(label,screen.get(label,{'dps':1})) for label in context_choices}
         if backend!='legacy' and not quick:
             leaders=sorted((label for label,row in results.items() if row.get('dps',0)>0),key=lambda label:results[label]['dps'],reverse=True)[:10]
             final_labels=set(leaders) | {label for label,spec in context_choices.items() if spec['id'] in w.SEEDS or spec['id'] in (12583,12969,13163)}

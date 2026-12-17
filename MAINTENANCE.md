@@ -188,3 +188,6 @@ Beta92 includes stable v1.0.79 and official merged database update #1656 at f160
 
 
 Beta93 promotes the already incorporated official source f160304ac5bb9f13db0379b8722d0a60591a0082 to stable WoWSims v1.0.80. Actual, merged and stable source pins agree. No source, item, stat, proc-rate, combat model or protocol changes from beta92. Demonhide Harness and Hood of Fractured Halls remain included with unverified acquisition sources. Keep existing bindings and database encodings. Preserve verified gear, equal slot enchants, full viable catalogue comparisons, uncertainty labels, personal settings and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta94 speeds up full catalogue comparisons with direct paired native trials. Every viable item receives at least 12,500 trials against the same seeded baseline. Close gains retain statistical uncertainty. Independent candidate caches survive catalogue reordering and additions. The baseline is reused across batches. Full runs skip preliminary screening passes because every candidate receives final native trials. Native combat rules and item records are unchanged from beta93. Preserve equal slot enchants, all viable gear and weapons, personal scenarios, target setups, fishing exclusions and prior caches.

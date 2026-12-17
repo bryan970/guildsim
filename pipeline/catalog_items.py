@@ -160,6 +160,7 @@ def refresh(config,force=False,publish=True):
     model_hash=hashlib.sha256(model).hexdigest()
     priority_zones=set(config.get('item_priority_zone_ids',[]))
     backend=bulk_bridge.backend_identity(config)
+    direct=backend!='legacy' and not quick
     signature=hashlib.sha256((model_hash+catalog_hash+str([SCREEN,REFINE,FINAL,sorted(priority_zones),backend,REFINEMENT_VERSION,quick])).encode()).hexdigest()
     state=BASE/'output/items.json'
     if state.exists() and not force:
@@ -261,10 +262,10 @@ def refresh(config,force=False,publish=True):
         # Publish complete batches as they become available; no item hover is required.
         labels=sorted(jobs,key=lambda label:catalog_order(label,db,priority_zones))
         priority=[label for label in labels if label!='baseline' and source_zones(db[int(label.split(':')[0])])&priority_zones] if not quick else []
-        if priority:
+        if priority and not direct:
             compute(priority,REFINE,'Equipment catalog - priority raid and dungeon loot')
             publish_rows()
-        for offset in range(0,len(labels),2048):
+        for offset in range(0,0 if direct else len(labels),2048):
             changed=compute(labels[offset:offset+2048],REFINE if quick else SCREEN,'Quick comparisons - equipped, bags and farming targets' if quick else 'Equipment catalog — every compatible item',offset,len(labels))
             if changed or offset==0:publish_rows()
         near=refinement_shortlist(native,jobs) if quick else [label for label in labels if label!='baseline']

@@ -7,11 +7,37 @@ import refresh_scope
 import weapon_sims
 
 class WeaponCatalogTests(unittest.TestCase):
+    def test_paired_cache_reuses_candidates_after_regrouping_and_additions(self):
+        import bulk_bridge
+        character={'id':'PUBLIC','name':'Public Fixture','race':'Human','class':'paladin','level':60,'talents':'','gear':{'items':[]}}
+        scenario={'duration':180,'target_level':63,'target_gear':{'items':[]}}
+        source={'export':character,'request':{'raid':{'parties':[{'players':[{}]}]},'encounter':{'duration':180,'targets':[{'level':63}]},'simOptions':{'iterations':12500,'randomSeed':42}}}
+        seen=[]
+        def engine(command,**kwargs):
+            request=json.loads(Path(command[command.index('--request')+1]).read_text())
+            seen.append([c['gear']['items'][0]['id'] for c in request['candidates']])
+            raw={'baseline':{'dpsMetrics':{'avg':100}},'topResults':[{'candidateIndex':c['index'],'gear':c['gear'],'dpsMetrics':{'avg':101,'stdev':2,'aggregatorData':{'n':12500}},'pairedErrorToBaseline':0.1} for c in request['candidates']]}
+            Path(command[command.index('--out')+1]).write_text(json.dumps(raw))
+            from subprocess import CompletedProcess
+            return CompletedProcess(command,0)
+        def job(label,item):return {'label':label,'equipment':{'items':[{'id':item}]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'output').mkdir();(root/'output/result.json').write_text(json.dumps(source))
+            with patch.object(bulk_bridge,'BASE',root),patch.object(bulk_bridge,'backend_identity',return_value='engine'),patch('sim_progress.engine',side_effect=engine):
+                bulk_bridge.refine({},character,scenario,[job('a',1),job('b',2)],root/'first')
+                rows=bulk_bridge.refine({},character,scenario,[job('renamed',2),job('new',3),job('a',1)],root/'second')
+                self.assertEqual(seen,[[1,2],[3]])
+                self.assertEqual(set(rows),{'renamed','new','a'})
+                self.assertEqual(rows['renamed']['label'],'renamed')
+                changed={**scenario,'target_gear':{'items':[{'id':99}]}}
+                bulk_bridge.refine({},character,changed,[job('a',1)],root/'third')
+                self.assertEqual(seen[-1],[1])
+
     def test_bulk_refinement_keeps_its_precision_floor_with_short_weight_runs(self):
         import bulk_bridge
         character={'id':'PUBLIC','name':'Public Fixture','race':'Human','class':'paladin','level':60,'talents':'','gear':{'items':[]}}
         scenario={'duration':180,'target_level':63,'target_gear':{'items':[]}}
-        for count,expected in [(5000,10000),(20000,20000)]:
+        for count,expected in [(5000,12500),(20000,20000)]:
             source={'export':character,'request':{'raid':{'parties':[{'players':[{}]}]},'encounter':{'duration':180,'targets':[{'level':63}]},'simOptions':{'iterations':count,'precision':{'targetErrorPct':1}}}}
             request=bulk_bridge.make_request(source,character,scenario,[])
             self.assertEqual(request['baseRequest']['simOptions']['iterations'],expected)
