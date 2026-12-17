@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "1b9f1090800a0ebe87ded927db68c4e310b0d959",
-  "release_tag": "v1.0.85",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.85",
-  "guildRelease": "0.2.0-beta.106",
-  "base_release_commit": "088c8f15b4858fff1f8041418f317dccf2816850",
-  "patchDescription": "Beta106 incorporates merged hotfix #1673 and area-stat correction #1672 over stable WoWSims v1.0.85. Pauldrons of Shattered Summits gains its conditional 6 Strength in Mountainous areas. Its missing-effect warning is removed. Priest and Druid Royal Seals gain conditional Spirit and remain excluded from Ret. Quel Shalla, the Perfect Darkness enters the database as a one-handed sword with an unimplemented proc and stays excluded from the two-handed Ret catalogue. Mage spell-mask corrections stay outside the Ret class implementation. Existing base item stats and proc rates are unchanged. Protocols are identical. Keep bindings. Reviewed cache identities remain usable for unspecified-area setups only. Configured area setups use the actual new engine identity to prevent reuse of incomplete area bonuses. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 native trials, uncertainty labels, personal choices and history. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "1b9f1090800a0ebe87ded927db68c4e310b0d959",
+  "upstream_commit": "928ed7389919b295a2b38ba6e3596e9e9bbbc466",
+  "release_tag": "v1.0.86",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.86",
+  "guildRelease": "0.2.0-beta.107",
+  "base_release_commit": "1b9f1090800a0ebe87ded927db68c4e310b0d959",
+  "patchDescription": "Beta107 promotes the incorporated source to stable WoWSims v1.0.86 and adds official merged item refresh #1675. Five item-level 72 candidates enter the viable Ret catalogue: Drape of the Black March, Legion Commander Mantle, Fallen World Girdle, Warhide Vest and Left Tusk of Umbrinoth. Acquisition sources remain unverified. Left Tusk has a demon-only harmful-spell Shadowflame proc with no verified rate. Keep its missing-effect warning and suppress confirmed-upgrade arrows for its partial model. Existing equipment records, proc rates and combat implementations are unchanged. One new trigger spell record has no registered proc implementation. The shoulder Mountainous bonus correction and area-aware cache safeguards remain active. Protocols are identical. Keep existing bindings and reviewed cache identities for unspecified-area setups. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 native trials, uncertainty labels, personal choices and history. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "928ed7389919b295a2b38ba6e3596e9e9bbbc466",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,14 +22,14 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "ca0f6f0585c7edd0b07fe55ff044b4c3212e038fe6258b666a44eeac74211963",
+      "executableSha256": "cc701f48767ca7a0b4cd25d461aa4e7199932edda43cd885679bce540eb3eb3e",
       "requiresUnspecifiedAreas": true
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "c63767b229adff02abae69d692481863086c0f39c3885e4becf3243ff4b2212f",
+      "executableSha256": "d1a5a4f3cd7041ef3cb516f475125be1cd94c15eca3ae4b0bd4eda2a7ab382c5",
       "requiresUnspecifiedAreas": true
     }
   },
-  "cacheCompatibilityReason": "Existing base item stats and Ret spell records are unchanged. Mage-only masks do not reach Ret. The shoulder area-bonus correction changes matching-area requests. Runtime compatibility is restricted to setups without configured terrain areas. Exact paired unspecified-area results match."
+  "cacheCompatibilityReason": "All existing equipment records and Ret combat rules are unchanged. Five added items use independent request keys. The new Left Tusk trigger has no registered combat implementation. Preserve the reviewed unspecified-area cache scope and the runtime area guard. Exact paired native results match."
 }
