@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.95**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.96**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -259,3 +259,6 @@ Beta94 speeds up full catalogue comparisons with direct paired native trials. Ev
 
 
 Beta95 incorporates official Rogue presets and rotation options from merged #1659. Regenerate bindings for the additive Rogue use_slice_and_dice field. Ret combat source, item databases, proc rates and shared protocols are unchanged. Preserve beta94 direct paired comparisons and all viable catalogue coverage. Validated Ret-compatible native updates retain their previous cache identity through hash-checked local identity snapshots. Unreviewed or changed combat builds use their actual executable identity. Preserve equal enchants, uncertainty labels, personal settings and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta96 incorporates official merged website preset highlighting correction #1657 at cbb6c8e1682a2672a1671737f3ca3d94dba8195c over stable v1.0.80. A website build preset is active only when every category it defines matches, including talents, item swaps and weapon-adjusted consumables. GuildSim does not use that website picker. Ret combat source, item data, proc rates and protocols are unchanged from beta95. Keep existing bindings, database encodings and reviewed native cache identities. Preserve direct paired comparisons, the 12,500-trial floor, full viable catalogue coverage, equal enchants, uncertainty labels, personal settings and history. Stage until idle without interrupting active comparisons.

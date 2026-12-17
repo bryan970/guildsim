@@ -1,5 +1,5 @@
 local _, ns = ...
-ns.engineCommit = "1593a0c3736c243069858aeb82efa5aa4ee34e8b"
+ns.engineCommit = "cbb6c8e1682a2672a1671737f3ca3d94dba8195c"
 ns.engineVersion = "v1.0.80"
 local fishingIDs={[6256]=true,[6365]=true,[6366]=true,[6367]=true,[12225]=true,[19022]=true,[19969]=true,[19970]=true,[19972]=true,[19979]=true,[259846]=true,[276203]=true,[276272]=true,[276273]=true}
 function ns.IsFishingGear(link,name)
