@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "90ac6342980a6248278ad1833b285864d84d47f9",
-  "mergedCommit": "90ac6342980a6248278ad1833b285864d84d47f9",
+  "sourceCommit": "b5a16fa7d8f154067a53ccdb80f39df89bb38708",
+  "mergedCommit": "b5a16fa7d8f154067a53ccdb80f39df89bb38708",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Verified gear and raid sources retained. Already incorporated source promoted to stable v1.0.83."
+  "status": "All verified gear and raid sources retained. Official pre-pull potion editor metadata included."
 }

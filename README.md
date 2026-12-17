@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.101**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.102**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -277,3 +277,6 @@ Beta100 promotes the already incorporated source to stable WoWSims v1.0.82 at a7
 
 
 Beta101 promotes already incorporated official source 90ac6342980a6248278ad1833b285864d84d47f9 to stable WoWSims v1.0.83. Actual, merged and stable source pins agree. The four raid-loot source additions from beta100 remain included. No new source, gear IDs, stats, proc rates, combat rules or protocols changed. Retain existing bindings, native database encodings and reviewed cache identities. Preserve the five beta98 armor additions, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta102 incorporates official merged pre-pull potion picker #1665 at b5a16fa7d8f154067a53ccdb80f39df89bb38708 over stable v1.0.83. Potions from the selected consumes appear as named choices in the website pre-pull editor. Selected Potion and Selected Conjured conditions are also offered there. The EncounterOnly flag is a UI metadata hint and is not enforced by the native simulator. Damage, potion cooldown rules, item data, spell data, proc rates and protocols are unchanged. Personal rotation and consumables remain unchanged. Retain existing bindings and reviewed cache identities after exact paired native checks. Preserve all verified gear and raid sources, equal enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

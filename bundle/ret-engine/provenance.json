@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "90ac6342980a6248278ad1833b285864d84d47f9",
+  "upstream_commit": "b5a16fa7d8f154067a53ccdb80f39df89bb38708",
   "release_tag": "v1.0.83",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.83",
-  "guildRelease": "0.2.0-beta.101",
+  "guildRelease": "0.2.0-beta.102",
   "base_release_commit": "90ac6342980a6248278ad1833b285864d84d47f9",
-  "patchDescription": "Beta101 promotes already incorporated official source 90ac6342980a6248278ad1833b285864d84d47f9 to stable WoWSims v1.0.83. Actual, merged and stable source pins agree. The four raid-loot source additions from beta100 remain included. No new source, gear IDs, stats, proc rates, combat rules or protocols changed. Retain existing bindings, native database encodings and reviewed cache identities. Preserve the five beta98 armor additions, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "90ac6342980a6248278ad1833b285864d84d47f9",
+  "patchDescription": "Beta102 incorporates official merged pre-pull potion picker #1665 at b5a16fa7d8f154067a53ccdb80f39df89bb38708 over stable v1.0.83. Potions from the selected consumes appear as named choices in the website pre-pull editor. Selected Potion and Selected Conjured conditions are also offered there. The EncounterOnly flag is a UI metadata hint and is not enforced by the native simulator. Damage, potion cooldown rules, item data, spell data, proc rates and protocols are unchanged. Personal rotation and consumables remain unchanged. Retain existing bindings and reviewed cache identities after exact paired native checks. Preserve all verified gear and raid sources, equal enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "b5a16fa7d8f154067a53ccdb80f39df89bb38708",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,12 +22,12 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "9098e3e7a17b25a864679da2b5f07488f0e4a7bb8448511d37c7e585c5599f7d"
+      "executableSha256": "704758364649b08829b091ff22a16a1da6165a6cf043b58df880f5dcf75c7854"
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "d19c1209ca44912af623e03a46aa3650934e9fad87cb837170291aa8a2b917f9"
+      "executableSha256": "8f636a781641fae0cc84ecc0cb3e5c600f0fc6d2fa63f39337f9ace588666319"
     }
   },
-  "cacheCompatibilityReason": "Only four acquisition sources and a display NPC are added. All equipment combat fields, combat spell data, source and protocols are unchanged from beta99. Native paired public results match exactly."
+  "cacheCompatibilityReason": "The potion EncounterOnly flag only supplies UI metadata. Native cast and cooldown rules, item and spell databases and protocols are unchanged. Existing rotation and consumables are preserved. Native paired public results match exactly."
 }
