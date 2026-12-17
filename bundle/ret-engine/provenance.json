@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "2068e40f1e8e2443d5dcbc74f59ced201dc078c0",
-  "release_tag": "v1.0.78",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.78",
-  "guildRelease": "0.2.0-beta.91",
-  "base_release_commit": "18adf0206d2ca7a171cc87e9410fb8b82c6a73c3",
-  "patchDescription": "Beta91 incorporates official merged source 2068e40f1e8e2443d5dcbc74f59ced201dc078c0 over stable v1.0.78. Merged #1651 corrects the upstream website casts tooltip Hit percentage to exclude blocked hits and crushing blows when those have separate rows. GuildSim does not use that website results tooltip. Combat source, item databases, proc rates and protocols are unchanged from beta90. Keep existing bindings and native database encodings. Preserve all verified gear, combined stable and merged checks, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "2068e40f1e8e2443d5dcbc74f59ced201dc078c0",
+  "upstream_commit": "f160304ac5bb9f13db0379b8722d0a60591a0082",
+  "release_tag": "v1.0.79",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.79",
+  "guildRelease": "0.2.0-beta.92",
+  "base_release_commit": "2068e40f1e8e2443d5dcbc74f59ced201dc078c0",
+  "patchDescription": "Beta92 includes stable v1.0.79 and official merged database update #1656 at f160304ac5bb9f13db0379b8722d0a60591a0082. Adds Demonhide Harness (278608) and Hood of Fractured Halls (278972). Both are level-60 leather items at item level 72. Their acquisition sources and availability remain unverified. Existing equipment records, combat source, spell data and proc rates are unchanged. Protocols are identical, so generated bindings are retained. Preserve all verified gear, equal slot enchants, full viable catalogue comparisons, uncertainty labels, personal settings and caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "f160304ac5bb9f13db0379b8722d0a60591a0082",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",

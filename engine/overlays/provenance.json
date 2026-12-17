@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "2068e40f1e8e2443d5dcbc74f59ced201dc078c0",
-  "mergedCommit": "2068e40f1e8e2443d5dcbc74f59ced201dc078c0",
+  "sourceCommit": "f160304ac5bb9f13db0379b8722d0a60591a0082",
+  "mergedCommit": "f160304ac5bb9f13db0379b8722d0a60591a0082",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "All verified gear and stats retained. Official website Hit percentage display correction included."
+  "status": "All verified gear and stats retained. Two official database additions have unverified acquisition sources."
 }

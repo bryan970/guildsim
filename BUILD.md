@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `2068e40f1e8e2443d5dcbc74f59ced201dc078c0` (stable v1.0.78 plus official merged tooltip display correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `f160304ac5bb9f13db0379b8722d0a60591a0082` (stable v1.0.79 plus official merged item database additions). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 2068e40f1e8e2443d5dcbc74f59ced201dc078c0. ENGINE_RELEASE_COMMIT remains 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3, the official stable v1.0.78 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are f160304ac5bb9f13db0379b8722d0a60591a0082. ENGINE_RELEASE_COMMIT remains 2068e40f1e8e2443d5dcbc74f59ced201dc078c0, the official stable v1.0.79 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -203,3 +203,6 @@ Beta90 includes stable v1.0.78 at 18adf0206d2ca7a171cc87e9410fb8b82c6a73c3 and o
 
 
 Beta91 incorporates official merged source 2068e40f1e8e2443d5dcbc74f59ced201dc078c0 over stable v1.0.78. Merged #1651 corrects the upstream website casts tooltip Hit percentage to exclude blocked hits and crushing blows when those have separate rows. GuildSim does not use that website results tooltip. Combat source, item databases, proc rates and protocols are unchanged from beta90. Keep existing bindings and native database encodings. Preserve all verified gear, combined stable and merged checks, equal enchants, exhaustive viable catalogue, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta92 includes stable v1.0.79 and official merged database update #1656 at f160304ac5bb9f13db0379b8722d0a60591a0082. Adds Demonhide Harness (278608) and Hood of Fractured Halls (278972). Both are level-60 leather items at item level 72. Their acquisition sources and availability remain unverified. Existing equipment records, combat source, spell data and proc rates are unchanged. Protocols are identical, so generated bindings are retained. Preserve all verified gear, equal slot enchants, full viable catalogue comparisons, uncertainty labels, personal settings and caches. Stage until idle without interrupting active comparisons.
