@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "15200dc6acaec234ca978098850582faa958461f",
-  "mergedCommit": "15200dc6acaec234ca978098850582faa958461f",
+  "sourceCommit": "8b26196518ab4d888a8b20c4d87b4197248113eb",
+  "mergedCommit": "8b26196518ab4d888a8b20c4d87b4197248113eb",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Verified gear and raid sources retained. Stable v1.0.84 and Elemental Shaman presets included."
+  "status": "Three official Ret armor candidates added with unverified acquisition sources. Existing verified gear retained."
 }

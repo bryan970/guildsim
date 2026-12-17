@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.103**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.104**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -283,3 +283,6 @@ Beta102 incorporates official merged pre-pull potion picker #1665 at b5a16fa7d8f
 
 
 Beta103 includes official stable WoWSims v1.0.84 at 15200dc6acaec234ca978098850582faa958461f. Actual, merged and stable pins agree. Merged #1666 changes the Elemental Shaman default chest, gloves and first ring, with its expected results. The pre-pull potion editor metadata already shipped in beta102 remains included. Ret combat source, gear records, spell data, proc rates and protocols are unchanged. Personal Ret gear, rotation and consumables stay unchanged. Retain existing bindings, database encodings and reviewed cache identities. Preserve all verified raid gear and sources, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
+
+
+Beta104 incorporates official merged item refresh #1667 and Shaman totems #1526 at 8b26196518ab4d888a8b20c4d87b4197248113eb over stable v1.0.84. Adds Grips of Tortured Worlds, Dreadbound Sabatons and Defiance Waistcord to the viable Ret catalogue. All three are item level 72 and their acquisition sources remain unverified. Existing equipment stats and proc rates are unchanged. Five Shaman spell icons and Shaman totems and relic effects are included upstream. Shared periodic healing is factored into an equivalent helper, including Skullforge Reaver healing. An additive modifier-order helper serves Shaman Grounding Totem and is not called by Ret. No protocol changes. Preserve existing bindings and review native cache compatibility through exact paired results. Preserve full viable gear and two-handed weapon coverage, equal enchants, the 12,500-trial floor, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.

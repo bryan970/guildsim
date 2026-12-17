@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "15200dc6acaec234ca978098850582faa958461f",
+  "upstream_commit": "8b26196518ab4d888a8b20c4d87b4197248113eb",
   "release_tag": "v1.0.84",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.84",
-  "guildRelease": "0.2.0-beta.103",
+  "guildRelease": "0.2.0-beta.104",
   "base_release_commit": "15200dc6acaec234ca978098850582faa958461f",
-  "patchDescription": "Beta103 includes official stable WoWSims v1.0.84 at 15200dc6acaec234ca978098850582faa958461f. Actual, merged and stable pins agree. Merged #1666 changes the Elemental Shaman default chest, gloves and first ring, with its expected results. The pre-pull potion editor metadata already shipped in beta102 remains included. Ret combat source, gear records, spell data, proc rates and protocols are unchanged. Personal Ret gear, rotation and consumables stay unchanged. Retain existing bindings, database encodings and reviewed cache identities. Preserve all verified raid gear and sources, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "15200dc6acaec234ca978098850582faa958461f",
+  "patchDescription": "Beta104 incorporates official merged item refresh #1667 and Shaman totems #1526 at 8b26196518ab4d888a8b20c4d87b4197248113eb over stable v1.0.84. Adds Grips of Tortured Worlds, Dreadbound Sabatons and Defiance Waistcord to the viable Ret catalogue. All three are item level 72 and their acquisition sources remain unverified. Existing equipment stats and proc rates are unchanged. Five Shaman spell icons and Shaman totems and relic effects are included upstream. Shared periodic healing is factored into an equivalent helper, including Skullforge Reaver healing. An additive modifier-order helper serves Shaman Grounding Totem and is not called by Ret. No protocol changes. Preserve existing bindings and review native cache compatibility through exact paired results. Preserve full viable gear and two-handed weapon coverage, equal enchants, the 12,500-trial floor, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "8b26196518ab4d888a8b20c4d87b4197248113eb",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,12 +22,12 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "704758364649b08829b091ff22a16a1da6165a6cf043b58df880f5dcf75c7854"
+      "executableSha256": "bd252540a61596f216ad99a54678bb81736f9688d02bfcfc6a6c77f11e234285"
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "8f636a781641fae0cc84ecc0cb3e5c600f0fc6d2fa63f39337f9ace588666319"
+      "executableSha256": "bfffe249d20c6393d5728ff061d3870abf6d4c86ddb42a09e94e88ad0db159ca"
     }
   },
-  "cacheCompatibilityReason": "The potion EncounterOnly flag only supplies UI metadata. Native cast and cooldown rules, item and spell databases and protocols are unchanged. Existing rotation and consumables are preserved. Native paired public results match exactly."
+  "cacheCompatibilityReason": "Existing equipment records and combat spell data are unchanged. Three added armor records use independent request keys. Shared periodic healing is an equivalent extraction with identical rolls and outcomes. The new damage modifier ordering helper is called only by Shaman code, which the Ret native build excludes. Native paired public results match exactly."
 }
