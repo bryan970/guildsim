@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "cbb6c8e1682a2672a1671737f3ca3d94dba8195c",
-  "mergedCommit": "cbb6c8e1682a2672a1671737f3ca3d94dba8195c",
+  "sourceCommit": "3889c9aa527ca6f21df97595e768053731debcf1",
+  "mergedCommit": "3889c9aa527ca6f21df97595e768053731debcf1",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Verified gear and Ret models unchanged. Official website preset highlighting correction included."
+  "status": "Verified gear and Ret models unchanged. Official stable v1.0.81 and Rogue preset tuning included."
 }

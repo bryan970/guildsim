@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "cbb6c8e1682a2672a1671737f3ca3d94dba8195c",
-  "release_tag": "v1.0.80",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.80",
-  "guildRelease": "0.2.0-beta.96",
-  "base_release_commit": "f160304ac5bb9f13db0379b8722d0a60591a0082",
-  "patchDescription": "Beta96 incorporates official merged website preset highlighting correction #1657 at cbb6c8e1682a2672a1671737f3ca3d94dba8195c over stable v1.0.80. A website build preset is active only when every category it defines matches, including talents, item swaps and weapon-adjusted consumables. GuildSim does not use that website picker. Ret combat source, item data, proc rates and protocols are unchanged from beta95. Keep existing bindings, database encodings and reviewed native cache identities. Preserve direct paired comparisons, the 12,500-trial floor, full viable catalogue coverage, equal enchants, uncertainty labels, personal settings and history. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "cbb6c8e1682a2672a1671737f3ca3d94dba8195c",
+  "upstream_commit": "3889c9aa527ca6f21df97595e768053731debcf1",
+  "release_tag": "v1.0.81",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.81",
+  "guildRelease": "0.2.0-beta.97",
+  "base_release_commit": "3889c9aa527ca6f21df97595e768053731debcf1",
+  "patchDescription": "Beta97 includes official stable WoWSims v1.0.81 at 3889c9aa527ca6f21df97595e768053731debcf1. Merged Rogue preset tuning #1661 adds Combat Adrenaline Rush and Venom gear choices, updates Rogue talent and Slice and Dice defaults, and selects Elemental Sharpening Stone in Rogue presets. These website presets do not change personal Ret settings. Ret combat source, equipment records, proc rates and all protocol bytes are identical to beta96. Retain existing bindings, native database encodings and reviewed cache identities. Preserve direct paired comparisons, the 12,500-trial floor, full viable catalogue coverage, equal enchants, uncertainty labels, personal settings and history. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "3889c9aa527ca6f21df97595e768053731debcf1",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
