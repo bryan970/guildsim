@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.104**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.105**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.84 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.85 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -286,3 +286,6 @@ Beta103 includes official stable WoWSims v1.0.84 at 15200dc6acaec234ca9780988505
 
 
 Beta104 incorporates official merged item refresh #1667 and Shaman totems #1526 at 8b26196518ab4d888a8b20c4d87b4197248113eb over stable v1.0.84. Adds Grips of Tortured Worlds, Dreadbound Sabatons and Defiance Waistcord to the viable Ret catalogue. All three are item level 72 and their acquisition sources remain unverified. Existing equipment stats and proc rates are unchanged. Five Shaman spell icons and Shaman totems and relic effects are included upstream. Shared periodic healing is factored into an equivalent helper, including Skullforge Reaver healing. An additive modifier-order helper serves Shaman Grounding Totem and is not called by Ret. No protocol changes. Preserve existing bindings and review native cache compatibility through exact paired results. Preserve full viable gear and two-handed weapon coverage, equal enchants, the 12,500-trial floor, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta105 includes stable WoWSims v1.0.85 and official merged item refresh #1671 at 54f80cbaf46dabe8b8de3996c18b115d1caf0a3c. Adds Pauldrons of Shattered Summits and Right Tusk of Umbrinoth. Both are level-60 epics at item level 72 with unverified acquisition sources. The shoulder mountain-area Strength bonus remains unimplemented upstream. The trinket demon-only Shadowflame proc has no verified rate and remains unimplemented. Preserve partial-model labels and suppress confirmed-upgrade arrows for these incomplete comparisons. Existing item records and proc rates are unchanged. Four new spell records describe these effects but do not register combat implementations. Rogue website presets and the Protection Paladin Holy Shock preset are unrelated to personal Ret settings. Protocols are identical. Retain bindings and review cache compatibility using exact paired native results. Preserve all verified gear, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal settings and reusable caches. Stage until idle without interrupting comparisons.

@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "8b26196518ab4d888a8b20c4d87b4197248113eb",
-  "release_tag": "v1.0.84",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.84",
-  "guildRelease": "0.2.0-beta.104",
-  "base_release_commit": "15200dc6acaec234ca978098850582faa958461f",
-  "patchDescription": "Beta104 incorporates official merged item refresh #1667 and Shaman totems #1526 at 8b26196518ab4d888a8b20c4d87b4197248113eb over stable v1.0.84. Adds Grips of Tortured Worlds, Dreadbound Sabatons and Defiance Waistcord to the viable Ret catalogue. All three are item level 72 and their acquisition sources remain unverified. Existing equipment stats and proc rates are unchanged. Five Shaman spell icons and Shaman totems and relic effects are included upstream. Shared periodic healing is factored into an equivalent helper, including Skullforge Reaver healing. An additive modifier-order helper serves Shaman Grounding Totem and is not called by Ret. No protocol changes. Preserve existing bindings and review native cache compatibility through exact paired results. Preserve full viable gear and two-handed weapon coverage, equal enchants, the 12,500-trial floor, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "8b26196518ab4d888a8b20c4d87b4197248113eb",
+  "upstream_commit": "54f80cbaf46dabe8b8de3996c18b115d1caf0a3c",
+  "release_tag": "v1.0.85",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.85",
+  "guildRelease": "0.2.0-beta.105",
+  "base_release_commit": "088c8f15b4858fff1f8041418f317dccf2816850",
+  "patchDescription": "Beta105 includes stable WoWSims v1.0.85 and official merged item refresh #1671 at 54f80cbaf46dabe8b8de3996c18b115d1caf0a3c. Adds Pauldrons of Shattered Summits and Right Tusk of Umbrinoth. Both are level-60 epics at item level 72 with unverified acquisition sources. The shoulder mountain-area Strength bonus remains unimplemented upstream. The trinket demon-only Shadowflame proc has no verified rate and remains unimplemented. Preserve partial-model labels and suppress confirmed-upgrade arrows for these incomplete comparisons. Existing item records and proc rates are unchanged. Four new spell records describe these effects but do not register combat implementations. Rogue website presets and the Protection Paladin Holy Shock preset are unrelated to personal Ret settings. Protocols are identical. Retain bindings and review cache compatibility using exact paired native results. Preserve all verified gear, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal settings and reusable caches. Stage until idle without interrupting comparisons.",
+  "merged_commit": "54f80cbaf46dabe8b8de3996c18b115d1caf0a3c",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,12 +22,12 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "bd252540a61596f216ad99a54678bb81736f9688d02bfcfc6a6c77f11e234285"
+      "executableSha256": "f1d16d2e3b129f038109f9704bfed3ce4575b1a377aea2394627343d4389350c"
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "bfffe249d20c6393d5728ff061d3870abf6d4c86ddb42a09e94e88ad0db159ca"
+      "executableSha256": "8e6e0392f01093359c8e4561d5e6951ab330a0b4dda03e03d781f49993d5d49a"
     }
   },
-  "cacheCompatibilityReason": "Existing equipment records and combat spell data are unchanged. Three added armor records use independent request keys. Shared periodic healing is an equivalent extraction with identical rolls and outcomes. The new damage modifier ordering helper is called only by Shaman code, which the Ret native build excludes. Native paired public results match exactly."
+  "cacheCompatibilityReason": "All existing equipment and spell records are unchanged. New equipment has independent request keys. Four new spell records have no registered combat implementation. Other changes are website presets and generated comments. Exact paired native results match."
 }

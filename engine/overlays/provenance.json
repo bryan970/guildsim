@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-16",
-  "sourceCommit": "8b26196518ab4d888a8b20c4d87b4197248113eb",
-  "mergedCommit": "8b26196518ab4d888a8b20c4d87b4197248113eb",
+  "sourceCommit": "54f80cbaf46dabe8b8de3996c18b115d1caf0a3c",
+  "mergedCommit": "54f80cbaf46dabe8b8de3996c18b115d1caf0a3c",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Three official Ret armor candidates added with unverified acquisition sources. Existing verified gear retained."
+  "status": "Two official partial-model Ret candidates added. Existing verified gear retained."
 }

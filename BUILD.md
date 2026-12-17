@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `8b26196518ab4d888a8b20c4d87b4197248113eb` (stable v1.0.84 plus merged gear and totems). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `54f80cbaf46dabe8b8de3996c18b115d1caf0a3c` (stable v1.0.85 plus merged item refresh). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 8b26196518ab4d888a8b20c4d87b4197248113eb. ENGINE_RELEASE_COMMIT remains 15200dc6acaec234ca978098850582faa958461f, the official stable v1.0.84 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 54f80cbaf46dabe8b8de3996c18b115d1caf0a3c. ENGINE_RELEASE_COMMIT remains 088c8f15b4858fff1f8041418f317dccf2816850, the official stable v1.0.85 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -242,3 +242,6 @@ Beta103 includes official stable WoWSims v1.0.84 at 15200dc6acaec234ca9780988505
 
 
 Beta104 incorporates official merged item refresh #1667 and Shaman totems #1526 at 8b26196518ab4d888a8b20c4d87b4197248113eb over stable v1.0.84. Adds Grips of Tortured Worlds, Dreadbound Sabatons and Defiance Waistcord to the viable Ret catalogue. All three are item level 72 and their acquisition sources remain unverified. Existing equipment stats and proc rates are unchanged. Five Shaman spell icons and Shaman totems and relic effects are included upstream. Shared periodic healing is factored into an equivalent helper, including Skullforge Reaver healing. An additive modifier-order helper serves Shaman Grounding Totem and is not called by Ret. No protocol changes. Preserve existing bindings and review native cache compatibility through exact paired results. Preserve full viable gear and two-handed weapon coverage, equal enchants, the 12,500-trial floor, uncertainty labels, personal setup and caches. Stage until idle without interrupting active comparisons.
+
+
+Beta105 includes stable WoWSims v1.0.85 and official merged item refresh #1671 at 54f80cbaf46dabe8b8de3996c18b115d1caf0a3c. Adds Pauldrons of Shattered Summits and Right Tusk of Umbrinoth. Both are level-60 epics at item level 72 with unverified acquisition sources. The shoulder mountain-area Strength bonus remains unimplemented upstream. The trinket demon-only Shadowflame proc has no verified rate and remains unimplemented. Preserve partial-model labels and suppress confirmed-upgrade arrows for these incomplete comparisons. Existing item records and proc rates are unchanged. Four new spell records describe these effects but do not register combat implementations. Rogue website presets and the Protection Paladin Holy Shock preset are unrelated to personal Ret settings. Protocols are identical. Retain bindings and review cache compatibility using exact paired native results. Preserve all verified gear, equal slot enchants, the 12,500-trial floor, full viable catalogue coverage, uncertainty labels, personal settings and reusable caches. Stage until idle without interrupting comparisons.
