@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.97**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.98**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -265,3 +265,6 @@ Beta96 incorporates official merged website preset highlighting correction #1657
 
 
 Beta97 includes official stable WoWSims v1.0.81 at 3889c9aa527ca6f21df97595e768053731debcf1. Merged Rogue preset tuning #1661 adds Combat Adrenaline Rush and Venom gear choices, updates Rogue talent and Slice and Dice defaults, and selects Elemental Sharpening Stone in Rogue presets. These website presets do not change personal Ret settings. Ret combat source, equipment records, proc rates and all protocol bytes are identical to beta96. Retain existing bindings, native database encodings and reviewed cache identities. Preserve direct paired comparisons, the 12,500-trial floor, full viable catalogue coverage, equal enchants, uncertainty labels, personal settings and history. Stage until idle without interrupting active comparisons.
+
+
+Beta98 incorporates official merged item refresh #1663 and channel-start log correction #1650 at 0d3986d4fe59356b75a4ac97e014d219b77bd175 over stable v1.0.81. Six equipment IDs are added: Pit Lord Pauldrons, Felclaw Gauntlets, Mooncrusher Handguards, Darklash Girdle, Doomseer Breastplate and Felbrand. The five armor pieces enter the viable Ret catalogue. Felbrand is a main-hand sword and stays excluded. Acquisition sources remain unverified. Existing main items, proc rates, combat spell data and protocols are unchanged. Two cosmetic Winter Hats lose their armor classification. Channel starts receive clearer log text without changing damage, metrics or procs. Keep existing bindings. Review native cache compatibility against unchanged existing item records and exact paired results. Preserve full viable catalogue coverage, equal enchants, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.

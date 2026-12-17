@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "3889c9aa527ca6f21df97595e768053731debcf1",
+  "upstream_commit": "0d3986d4fe59356b75a4ac97e014d219b77bd175",
   "release_tag": "v1.0.81",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.81",
-  "guildRelease": "0.2.0-beta.97",
+  "guildRelease": "0.2.0-beta.98",
   "base_release_commit": "3889c9aa527ca6f21df97595e768053731debcf1",
-  "patchDescription": "Beta97 includes official stable WoWSims v1.0.81 at 3889c9aa527ca6f21df97595e768053731debcf1. Merged Rogue preset tuning #1661 adds Combat Adrenaline Rush and Venom gear choices, updates Rogue talent and Slice and Dice defaults, and selects Elemental Sharpening Stone in Rogue presets. These website presets do not change personal Ret settings. Ret combat source, equipment records, proc rates and all protocol bytes are identical to beta96. Retain existing bindings, native database encodings and reviewed cache identities. Preserve direct paired comparisons, the 12,500-trial floor, full viable catalogue coverage, equal enchants, uncertainty labels, personal settings and history. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "3889c9aa527ca6f21df97595e768053731debcf1",
+  "patchDescription": "Beta98 incorporates official merged item refresh #1663 and channel-start log correction #1650 at 0d3986d4fe59356b75a4ac97e014d219b77bd175 over stable v1.0.81. Six equipment IDs are added: Pit Lord Pauldrons, Felclaw Gauntlets, Mooncrusher Handguards, Darklash Girdle, Doomseer Breastplate and Felbrand. The five armor pieces enter the viable Ret catalogue. Felbrand is a main-hand sword and stays excluded. Acquisition sources remain unverified. Existing main items, proc rates, combat spell data and protocols are unchanged. Two cosmetic Winter Hats lose their armor classification. Channel starts receive clearer log text without changing damage, metrics or procs. Keep existing bindings. Review native cache compatibility against unchanged existing item records and exact paired results. Preserve full viable catalogue coverage, equal enchants, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.",
+  "merged_commit": "0d3986d4fe59356b75a4ac97e014d219b77bd175",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,12 +22,12 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "ad5974e22cadc2ea252e0993aa6ffc28e5cdedda0fba53ab63452f6d66ea411c"
+      "executableSha256": "414ea35b2cc67dd8c7449b528c30754fb1e88f749defe766f45c668773f1da44"
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "0f5fbfa4b444251fd2642b152af74a65043b8679590a7f85fb45c607dc86c2cb"
+      "executableSha256": "d48f7cc03915b76ed8589dc6ad6c303d28a6599370e0944c5907fdf69caaefb1"
     }
   },
-  "cacheCompatibilityReason": "Only Rogue presets and the Rogue-specific additive protocol changed. Ret and shared combat source, item data and Ret protocols are identical. Native paired public results match exactly."
+  "cacheCompatibilityReason": "Existing main equipment records, combat spell data and all protocols are unchanged. Shared source changes format channel-start log lines only. Six item additions do not alter existing equipment. Native paired public results match exactly. New candidates have their own full request cache keys."
 }

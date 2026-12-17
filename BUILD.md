@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `3889c9aa527ca6f21df97595e768053731debcf1` (stable v1.0.81). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `0d3986d4fe59356b75a4ac97e014d219b77bd175` (stable v1.0.81 plus merged item and log updates). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 3889c9aa527ca6f21df97595e768053731debcf1. ENGINE_RELEASE_COMMIT remains 3889c9aa527ca6f21df97595e768053731debcf1, the official stable v1.0.81 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 0d3986d4fe59356b75a4ac97e014d219b77bd175. ENGINE_RELEASE_COMMIT remains 3889c9aa527ca6f21df97595e768053731debcf1, the official stable v1.0.81 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -221,3 +221,6 @@ Beta96 incorporates official merged website preset highlighting correction #1657
 
 
 Beta97 includes official stable WoWSims v1.0.81 at 3889c9aa527ca6f21df97595e768053731debcf1. Merged Rogue preset tuning #1661 adds Combat Adrenaline Rush and Venom gear choices, updates Rogue talent and Slice and Dice defaults, and selects Elemental Sharpening Stone in Rogue presets. These website presets do not change personal Ret settings. Ret combat source, equipment records, proc rates and all protocol bytes are identical to beta96. Retain existing bindings, native database encodings and reviewed cache identities. Preserve direct paired comparisons, the 12,500-trial floor, full viable catalogue coverage, equal enchants, uncertainty labels, personal settings and history. Stage until idle without interrupting active comparisons.
+
+
+Beta98 incorporates official merged item refresh #1663 and channel-start log correction #1650 at 0d3986d4fe59356b75a4ac97e014d219b77bd175 over stable v1.0.81. Six equipment IDs are added: Pit Lord Pauldrons, Felclaw Gauntlets, Mooncrusher Handguards, Darklash Girdle, Doomseer Breastplate and Felbrand. The five armor pieces enter the viable Ret catalogue. Felbrand is a main-hand sword and stays excluded. Acquisition sources remain unverified. Existing main items, proc rates, combat spell data and protocols are unchanged. Two cosmetic Winter Hats lose their armor classification. Channel starts receive clearer log text without changing damage, metrics or procs. Keep existing bindings. Review native cache compatibility against unchanged existing item records and exact paired results. Preserve full viable catalogue coverage, equal enchants, uncertainty labels, personal setup and reusable caches. Stage until idle without interrupting active comparisons.
