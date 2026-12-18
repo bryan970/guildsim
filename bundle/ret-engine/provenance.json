@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "452df3ae3665048f36ce4d771b0851021c56d902",
+  "upstream_commit": "c0ee17347e9801734a189a84707452f70bae1349",
   "release_tag": "v1.0.89",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.89",
-  "guildRelease": "0.2.0-beta.111",
+  "guildRelease": "0.2.0-beta.112",
   "base_release_commit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
-  "patchDescription": "Beta111 incorporates official merged updates #1678, #1680 and #1682 over stable WoWSims v1.0.89. Twelve existing items gain raid sources: four from Valdrus Blackthorne in Hyjal and eight from Darlissa in Barrow Deeps. No item IDs, stats or proc rates changed. Six Tier 1 creature-type 4-piece bonuses gain 36 ranged attack power, including Justice against Undead; their melee attack power remains unchanged. Forty-eight long buff spells gain attribute word 2 bit 0x100, which native readers do not use. Warrior Fury preset changes do not affect Ret. Protocols are identical. Preserve missing-proc warnings, full viable catalogue, equal enchants, minimum 12,500 native trials, conditional cache guards and personal setup. Verify native paired results before reusing caches. Install when idle; manual /reload.",
-  "merged_commit": "452df3ae3665048f36ce4d771b0851021c56d902",
+  "patchDescription": "Beta112 incorporates official merged Blackblade of Shahram update #1684 over stable WoWSims v1.0.89. Shahram spell selection changes from 35/25/10/10/10/10 to 34/25/11/10/10/10 percent for Flames, Will, Might, Blessing, Fist and Curse. The summon rate stays measured 1 PPM. Selection weights remain observed, supported by 21,475 logged picks. No item database or protocol changes. Refresh Blackblade comparisons while reusing reviewed unaffected candidates. Keep baseline cache isolation when Blackblade is in the setup, equal enchants, all viable gear and two-handed weapons, minimum 12,500 native trials, uncertainty, sources and personal settings. Install when idle; manual /reload.",
+  "merged_commit": "c0ee17347e9801734a189a84707452f70bae1349",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,22 +22,27 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "b25b3cd76c6e614bf6bc7eb3be8c687ff68a005551bbac4bd7904a8f6da9ecfb",
+      "executableSha256": "59819c30daee71a0757849abf88d9514bede12e51c8bf3349e435ed5f14733c8",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
-        278946
+        278946,
+        12592
       ]
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "63183eb9c22751bc60ebee418e438ed6792daea2b5ceaec909857107b1967c14",
+      "executableSha256": "4b7ede0f02bcbef3b4d2bb1ec210ccda6ec920f5d57216b4e812849bd9feb300",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
-        278946
+        278946,
+        12592
       ]
     }
   },
-  "cacheCompatibilityReason": "Official source-only item changes and ranged-only tier bonuses do not affect Ret melee DPS. Forty-eight buff attribute changes have no native reader. Native paired comparisons match exactly. Preserve unspecified-area and removed-ID guards."
+  "cacheCompatibilityReason": "Only Blackblade spell selection changes. Unaffected native paired results remain identical. Blackblade candidate revisions invalidate both SQLite and raw batch caches; Blackblade in setup disables the historical identity. Existing area and removed-ID guards remain.",
+  "itemModelRevisions": {
+    "12592": "shahram-picks-34-25-11-10-10-10-v1"
+  }
 }

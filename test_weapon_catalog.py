@@ -28,10 +28,11 @@ class WeaponCatalogTests(unittest.TestCase):
         character={'id':'PUBLIC','name':'Public Fixture','race':'Human','class':'paladin','level':60,'talents':'','gear':{'items':[]}}
         scenario={'duration':180,'target_level':63,'target_gear':{'items':[]}}
         source={'export':character,'request':{'raid':{'parties':[{'players':[{}]}]},'encounter':{'duration':180,'targets':[{'level':63}]},'simOptions':{'iterations':12500,'randomSeed':42}}}
-        seen=[]
+        seen=[];baseline_paths=[]
         def engine(command,**kwargs):
             request=json.loads(Path(command[command.index('--request')+1]).read_text())
             seen.append([c['gear']['items'][0]['id'] for c in request['candidates']])
+            baseline_paths.append(command[command.index('--baseline-cache')+1])
             raw={'baseline':{'dpsMetrics':{'avg':100}},'topResults':[{'candidateIndex':c['index'],'gear':c['gear'],'dpsMetrics':{'avg':101,'stdev':2,'aggregatorData':{'n':12500}},'pairedErrorToBaseline':0.1} for c in request['candidates']]}
             Path(command[command.index('--out')+1]).write_text(json.dumps(raw))
             from subprocess import CompletedProcess
@@ -48,6 +49,22 @@ class WeaponCatalogTests(unittest.TestCase):
                 changed={**scenario,'target_gear':{'items':[{'id':99}]}}
                 bulk_bridge.refine({},character,changed,[job('a',1)],root/'third')
                 self.assertEqual(seen[-1],[1])
+                provenance=root/'provenance.json'
+                provenance.write_text(json.dumps({'itemModelRevisions':{'2':'first'}}))
+                bulk_bridge.refine({},character,scenario,[job('a',1),job('b',2)],root/'revisions')
+                self.assertEqual(seen[-1],[2])
+                calls=len(seen)
+                provenance.write_text(json.dumps({'itemModelRevisions':{'2':'second'}}))
+                bulk_bridge.refine({},character,scenario,[job('a',1),job('b',2)],root/'revisions')
+                self.assertEqual(len(seen),calls+1)
+                self.assertEqual(seen[-1],[2])
+                bulk_bridge.refine({},character,scenario,[job('a',1),job('b',2)],root/'revisions')
+                self.assertEqual(len(seen),calls+1)
+                old_baseline=baseline_paths[-1]
+                provenance.write_text(json.dumps({'itemModelRevisions':{'99':'changed baseline'}}))
+                bulk_bridge.refine({},character,changed,[job('a',1)],root/'third')
+                self.assertEqual(seen[-1],[1])
+                self.assertNotEqual(baseline_paths[-1],old_baseline)
 
     def test_bulk_refinement_keeps_its_precision_floor_with_short_weight_runs(self):
         import bulk_bridge

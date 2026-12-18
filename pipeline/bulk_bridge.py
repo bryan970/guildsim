@@ -87,9 +87,21 @@ def refine(config, character, scenario, jobs, work, before_batch=None, after_bat
     cache_root=BASE/'output/native-pairs'/identity
     cache_root.mkdir(parents=True,exist_ok=True)
     template=make_request(result,character,scenario,[],config.get('catalog_reference_trinkets') if config.get('_catalog_reference') else None,config.get('_fight_profile'))['baseRequest']
-    context=hashlib.sha256(json.dumps([PAIR_POLICY,template],sort_keys=True).encode()).hexdigest()
+    provenance=BASE/'provenance.json'
+    revisions=json.loads(provenance.read_text(encoding='utf-8')).get('itemModelRevisions',{}) if provenance.exists() else {}
+    def changed_models(equipment_sets):
+        ids={str(item.get('id',0)) for equipment in equipment_sets for item in equipment.get('items',[])}
+        return [[item_id,revisions[item_id]] for item_id in sorted(ids & revisions.keys())]
+    baseline_gear=[player.get('equipment',{}) for party in template['raid']['parties'] for player in party['players']]
+    context_data=[PAIR_POLICY,template]
+    baseline_models=changed_models(baseline_gear)
+    if baseline_models:context_data.append(baseline_models)
+    context=hashlib.sha256(json.dumps(context_data,sort_keys=True).encode()).hexdigest()
     def job_key(job):
-        return hashlib.sha256(json.dumps([context,job['equipment']],sort_keys=True).encode()).hexdigest()
+        data=[context,job['equipment']]
+        models=changed_models([job['equipment']])
+        if models:data.append(models)
+        return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
     # Candidate keys omit labels and batch positions; changing catalogue order keeps valid results.
     store=sqlite3.connect(cache_root/'results.sqlite')
     store.execute('CREATE TABLE IF NOT EXISTS results (key TEXT PRIMARY KEY, payload TEXT)')
@@ -109,7 +121,10 @@ def refine(config, character, scenario, jobs, work, before_batch=None, after_bat
         request = make_request(result, character, scenario, chunk,
             config.get('catalog_reference_trinkets') if config.get('_catalog_reference') else None,
             config.get('_fight_profile'))
-        digest = hashlib.sha256((json.dumps(request, sort_keys=True) + identity+PAIR_POLICY).encode()).hexdigest()
+        cache_data=json.dumps(request,sort_keys=True)+identity+PAIR_POLICY
+        models=changed_models(baseline_gear+[job['equipment'] for job in chunk])
+        if models:cache_data+=json.dumps(models,sort_keys=True)
+        digest = hashlib.sha256(cache_data.encode()).hexdigest()
         directory = work / 'native-bulk' / digest[:24]
         directory.mkdir(parents=True, exist_ok=True)
         output = directory / 'result.json'

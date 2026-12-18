@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 452df3ae3665048f36ce4d771b0851021c56d902. ENGINE_RELEASE_COMMIT remains 50a41dde69561c2b34c49141a60b592b0ccd10bb, the official stable v1.0.89 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are c0ee17347e9801734a189a84707452f70bae1349. ENGINE_RELEASE_COMMIT remains 50a41dde69561c2b34c49141a60b592b0ccd10bb, the official stable v1.0.89 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -263,3 +263,6 @@ Beta110 promotes already incorporated official source 50a41dde69561c2b34c49141a6
 
 
 Beta111 incorporates official merged updates #1678, #1680 and #1682 over stable WoWSims v1.0.89. Twelve existing items gain raid sources: four from Valdrus Blackthorne in Hyjal and eight from Darlissa in Barrow Deeps. No item IDs, stats or proc rates changed. Six Tier 1 creature-type 4-piece bonuses gain 36 ranged attack power, including Justice against Undead; their melee attack power remains unchanged. Forty-eight long buff spells gain attribute word 2 bit 0x100, which native readers do not use. Warrior Fury preset changes do not affect Ret. Protocols are identical. Preserve missing-proc warnings, full viable catalogue, equal enchants, minimum 12,500 native trials, conditional cache guards and personal setup. Verify native paired results before reusing caches. Install when idle; manual /reload.
+
+
+Beta112 incorporates official merged Blackblade of Shahram update #1684 over stable WoWSims v1.0.89. Shahram spell selection changes from 35/25/10/10/10/10 to 34/25/11/10/10/10 percent for Flames, Will, Might, Blessing, Fist and Curse. The summon rate stays measured 1 PPM. Selection weights remain observed, supported by 21,475 logged picks. No item database or protocol changes. Refresh Blackblade comparisons while reusing reviewed unaffected candidates. Keep baseline cache isolation when Blackblade is in the setup, equal enchants, all viable gear and two-handed weapons, minimum 12,500 native trials, uncertainty, sources and personal settings. Install when idle; manual /reload.

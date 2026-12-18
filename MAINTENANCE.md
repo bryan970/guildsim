@@ -19,6 +19,8 @@ The hourly Codex automation runs locally while the computer and Codex are availa
 
 ENGINE_COMMIT identifies the actual source and ENGINE_MERGED_COMMIT the incorporated official master commit. ENGINE_RELEASE_COMMIT identifies the stable tag beneath those merged changes. Update each pin deliberately. A merged change requires inspection and a tested signed package even when the stable tag is unchanged. Open proposals never activate automatically.
 
+Preserve provenance.itemModelRevisions on later updates. If one item model changes while other Ret results remain compatible, assign that item a new revision. The bulk bridge includes the revision in candidate keys and raw batch hashes. Baseline equipment revisions also isolate baseline caches. Add changed baseline items to nativeCacheCompatibility.excludedItemIds before retaining an older engine identity. Verify unaffected paired results and prove that changed-item comparisons run again. Keep historical cache entries.
+
 Beta41 incorporates official merged source d52dd5aa61a8e0c0cae9e9b5151ced901159592f, including database #1525 and Heroism #1527. The records originally verified from proposal #1522 are now official upstream records. Keep all of them on future updates. The overlay file is empty; regenerate both public formats through engine/overlaydb when applying a future overlay.
 
 
@@ -242,3 +244,6 @@ Beta110 promotes already incorporated official source 50a41dde69561c2b34c49141a6
 
 
 Beta111 incorporates official merged updates #1678, #1680 and #1682 over stable WoWSims v1.0.89. Twelve existing items gain raid sources: four from Valdrus Blackthorne in Hyjal and eight from Darlissa in Barrow Deeps. No item IDs, stats or proc rates changed. Six Tier 1 creature-type 4-piece bonuses gain 36 ranged attack power, including Justice against Undead; their melee attack power remains unchanged. Forty-eight long buff spells gain attribute word 2 bit 0x100, which native readers do not use. Warrior Fury preset changes do not affect Ret. Protocols are identical. Preserve missing-proc warnings, full viable catalogue, equal enchants, minimum 12,500 native trials, conditional cache guards and personal setup. Verify native paired results before reusing caches. Install when idle; manual /reload.
+
+
+Beta112 incorporates official merged Blackblade of Shahram update #1684 over stable WoWSims v1.0.89. Shahram spell selection changes from 35/25/10/10/10/10 to 34/25/11/10/10/10 percent for Flames, Will, Might, Blessing, Fist and Curse. The summon rate stays measured 1 PPM. Selection weights remain observed, supported by 21,475 logged picks. No item database or protocol changes. Refresh Blackblade comparisons while reusing reviewed unaffected candidates. Keep baseline cache isolation when Blackblade is in the setup, equal enchants, all viable gear and two-handed weapons, minimum 12,500 native trials, uncertainty, sources and personal settings. Install when idle; manual /reload.

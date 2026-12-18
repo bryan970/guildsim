@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-18",
-  "sourceCommit": "452df3ae3665048f36ce4d771b0851021c56d902",
-  "mergedCommit": "452df3ae3665048f36ce4d771b0851021c56d902",
+  "sourceCommit": "c0ee17347e9801734a189a84707452f70bae1349",
+  "mergedCommit": "c0ee17347e9801734a189a84707452f70bae1349",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Verified gear retained. Official raid source additions and class spell refresh incorporated."
+  "status": "Verified gear and official raid sources retained. Blackblade spell-selection model updated."
 }
