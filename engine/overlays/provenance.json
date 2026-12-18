@@ -3,5 +3,5 @@
   "sourceCommit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
   "mergedCommit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Latest official build 71542 restores 12 unverified candidates and removes two. Verified gear and historical results retained."
+  "status": "Verified gear and catalogue retained. Already incorporated source promoted to stable v1.0.89."
 }

@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.109**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.110**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.88 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.89 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -301,3 +301,6 @@ Beta108 includes stable WoWSims v1.0.87 and official merged database #1676 for g
 
 
 Beta109 includes stable WoWSims v1.0.88 and official merged refresh #1677 for build 1.60.1.71542. The latest official database restores the 12 entries absent in beta108, with records identical to beta107. They re-enter the current viable Ret catalogue with unverified acquisition sources. Both Tusks retain missing-proc warnings and their shared one-item limit. The shoulder retains its conditional Mountainous Strength bonus. Pit Lord Pauldrons and Deepburn Mantle leave the current upstream database. Preserve historical results and avoid inferring permanent in-game availability from database presence. Retained equipment records and proc rates are unchanged. Fourteen consumable spell records gain attribute word 2 bit 0x100. Native attribute readers do not use that bit, and effects and values are unchanged. Five restored spell records describe the shoulder and Tusks. Protocols are identical. Keep bindings and hash-reviewed cache reuse for unspecified areas without the two removed item IDs. Preserve all verified gear, full viable catalogue coverage, equal enchants, 12,500 native trials, uncertainty labels, personal choices and history. Install through the idle helper and keep manual reload.
+
+
+Beta110 promotes already incorporated official source 50a41dde69561c2b34c49141a60b592b0ccd10bb to stable WoWSims v1.0.89. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, combat rules or protocols changed from beta109. Both Tusks retain missing-proc warnings and their shared limit. Preserve restored gear, exclusions, equal enchants, full viable catalogue, minimum 12,500 native trials, uncertainty, conditional-area cache guards, personal setup and caches. Install when idle; manual /reload.
