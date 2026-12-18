@@ -2,7 +2,9 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `624c5324fb2c32eb85ab03364eec61f48f027e9d` (stable v1.0.90 plus merged Buriza model). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `87d2dfa9391172802892875b7555adf9679f7793` (stable v1.0.90 plus merged proc display metadata). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+
+Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +45,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 624c5324fb2c32eb85ab03364eec61f48f027e9d. ENGINE_RELEASE_COMMIT remains c0ee17347e9801734a189a84707452f70bae1349, the official stable v1.0.90 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 87d2dfa9391172802892875b7555adf9679f7793. ENGINE_RELEASE_COMMIT remains c0ee17347e9801734a189a84707452f70bae1349, the official stable v1.0.90 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -269,3 +271,6 @@ Beta112 incorporates official merged Blackblade of Shahram update #1684 over sta
 
 
 Beta113 includes stable WoWSims v1.0.90 and official merged Buriza-Do Kyanon update #1674. The final observed proc rate is 3.0 PPM, despite the older 3.25 PPM pull-request title. Buriza gains its Frost spike model, Serpent Sting landing trigger, spell miss reduced by ranged hit, ranged crit and two-enemy return bounce. This ranged weapon remains excluded from Paladin gear. Shared outcome helpers retain existing Ret hit and crit calculations. No new gear IDs or protocols. Preserve Blackblade selection weights and itemModelRevisions, reviewed cache guards, equal enchants, full viable Ret catalogue, minimum 12,500 native trials, uncertainty and personal setup. Install when idle; manual /reload.
+
+
+Beta114 incorporates official merged proc-rate display update #1688 over stable WoWSims v1.0.90. ProcRate gains additive ICD, spell IDs and target/area factor fields. Regenerate Go protobuf bindings. Item, enchant and set metadata now describe rates the simulator already rolls, including Hand of Justice at 1 percent with 2-second ICD and triple chance against Dwarves. No new gear IDs, item stats, combat spell data or native proc mechanics change. SIML adds the Buriza-Do Spike name. Preserve Blackblade model revisions, all cache guards, full viable Ret catalogue, equal enchants, minimum 12,500 native trials, uncertainty and personal setup. Verify exact native results before reusing caches. Install when idle; manual /reload.

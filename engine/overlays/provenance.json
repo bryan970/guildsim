@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-18",
-  "sourceCommit": "624c5324fb2c32eb85ab03364eec61f48f027e9d",
-  "mergedCommit": "624c5324fb2c32eb85ab03364eec61f48f027e9d",
+  "sourceCommit": "87d2dfa9391172802892875b7555adf9679f7793",
+  "mergedCommit": "87d2dfa9391172802892875b7555adf9679f7793",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Verified Ret gear and raid sources retained. Blackblade model revisions preserved. Buriza excluded from Paladin gear."
+  "status": "Verified Ret gear, raid sources and Blackblade model revisions retained. Official proc display metadata and additive bindings refreshed."
 }

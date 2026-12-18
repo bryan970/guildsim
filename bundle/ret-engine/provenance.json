@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "624c5324fb2c32eb85ab03364eec61f48f027e9d",
+  "upstream_commit": "87d2dfa9391172802892875b7555adf9679f7793",
   "release_tag": "v1.0.90",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.90",
-  "guildRelease": "0.2.0-beta.113",
+  "guildRelease": "0.2.0-beta.114",
   "base_release_commit": "c0ee17347e9801734a189a84707452f70bae1349",
-  "patchDescription": "Beta113 includes stable WoWSims v1.0.90 and official merged Buriza-Do Kyanon update #1674. The final observed proc rate is 3.0 PPM, despite the older 3.25 PPM pull-request title. Buriza gains its Frost spike model, Serpent Sting landing trigger, spell miss reduced by ranged hit, ranged crit and two-enemy return bounce. This ranged weapon remains excluded from Paladin gear. Shared outcome helpers retain existing Ret hit and crit calculations. No new gear IDs or protocols. Preserve Blackblade selection weights and itemModelRevisions, reviewed cache guards, equal enchants, full viable Ret catalogue, minimum 12,500 native trials, uncertainty and personal setup. Install when idle; manual /reload.",
-  "merged_commit": "624c5324fb2c32eb85ab03364eec61f48f027e9d",
+  "patchDescription": "Beta114 incorporates official merged proc-rate display update #1688 over stable WoWSims v1.0.90. ProcRate gains additive ICD, spell IDs and target/area factor fields. Regenerate Go protobuf bindings. Item, enchant and set metadata now describe rates the simulator already rolls, including Hand of Justice at 1 percent with 2-second ICD and triple chance against Dwarves. No new gear IDs, item stats, combat spell data or native proc mechanics change. SIML adds the Buriza-Do Spike name. Preserve Blackblade model revisions, all cache guards, full viable Ret catalogue, equal enchants, minimum 12,500 native trials, uncertainty and personal setup. Verify exact native results before reusing caches. Install when idle; manual /reload.",
+  "merged_commit": "87d2dfa9391172802892875b7555adf9679f7793",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,7 +22,7 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "6bc89399aeede0205c424967ff04e7bf87fe2bf52c586408d610ac6b8fb48dfa",
+      "executableSha256": "7d7d67f2d257a29c3c617f462aaab6dbc84cdcdf70e095eaf055914bd422c4a6",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
@@ -32,7 +32,7 @@
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "d14ac5e2025ea90504ad700ad81666fb990a1d6e268bf58f7e78173876d013b2",
+      "executableSha256": "e0b92c6998f855b5c9e0f57905734149753dc2048e53e863e1c0bac3bc4eb9c8",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
@@ -41,7 +41,7 @@
       ]
     }
   },
-  "cacheCompatibilityReason": "The new proc model belongs to a ranged weapon excluded from Paladin gear. Existing Ret outcomes and native paired results are unchanged. Retain the Blackblade item model revision and all area, baseline and removed-item guards.",
+  "cacheCompatibilityReason": "Only presentation ProcRate metadata and additive UI protobuf fields change. Combat implementation and item effects are identical. Exact native Ret comparisons remain identical. Preserve Blackblade revisions and all area, baseline and removed-item guards.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1"
   }
