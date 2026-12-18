@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "928ed7389919b295a2b38ba6e3596e9e9bbbc466",
-  "release_tag": "v1.0.86",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.86",
-  "guildRelease": "0.2.0-beta.107",
-  "base_release_commit": "1b9f1090800a0ebe87ded927db68c4e310b0d959",
-  "patchDescription": "Beta107 promotes the incorporated source to stable WoWSims v1.0.86 and adds official merged item refresh #1675. Five item-level 72 candidates enter the viable Ret catalogue: Drape of the Black March, Legion Commander Mantle, Fallen World Girdle, Warhide Vest and Left Tusk of Umbrinoth. Acquisition sources remain unverified. Left Tusk has a demon-only harmful-spell Shadowflame proc with no verified rate. Keep its missing-effect warning and suppress confirmed-upgrade arrows for its partial model. Existing equipment records, proc rates and combat implementations are unchanged. One new trigger spell record has no registered proc implementation. The shoulder Mountainous bonus correction and area-aware cache safeguards remain active. Protocols are identical. Keep existing bindings and reviewed cache identities for unspecified-area setups. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 native trials, uncertainty labels, personal choices and history. Stage until idle without interrupting active comparisons.",
-  "merged_commit": "928ed7389919b295a2b38ba6e3596e9e9bbbc466",
+  "upstream_commit": "308804a7cc2173a9fdea41dec5d6f84797b3149f",
+  "release_tag": "v1.0.87",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.87",
+  "guildRelease": "0.2.0-beta.108",
+  "base_release_commit": "928ed7389919b295a2b38ba6e3596e9e9bbbc466",
+  "patchDescription": "Beta108 includes stable WoWSims v1.0.87 and official merged database #1676 for game build 1.60.1.71542, hotfix push 115195. The current upstream database removes 12 previously unverified candidates, including both Tusks, Pauldrons of Shattered Summits and the five recent beta107 additions. Remove these from current catalogue comparisons while preserving historical results and prior builds. This does not establish permanent in-game unavailability. Three Priest, Shaman and Druid staves receive higher item levels and remain excluded from Ret. No new gear IDs or proc-rate measurements. Existing retained Ret item records and combat implementations are unchanged. Five removed spell records belonged to the removed shoulder and Tusks. Protocols are identical. Keep bindings. Preserve reviewed cache identity only for unspecified-area setups without removed item IDs in their inputs. Use actual engine identity otherwise. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 trials, uncertainty labels, personal choices and history. Activate through the idle helper and keep manual reload.",
+  "merged_commit": "308804a7cc2173a9fdea41dec5d6f84797b3149f",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,14 +22,42 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "cc701f48767ca7a0b4cd25d461aa4e7199932edda43cd885679bce540eb3eb3e",
-      "requiresUnspecifiedAreas": true
+      "executableSha256": "684a00cbd5cf4f6818fd66c312d9c30f6ecdad6f477225753d7fe281b95a7930",
+      "requiresUnspecifiedAreas": true,
+      "excludedItemIds": [
+        278608,
+        278915,
+        278917,
+        278922,
+        278923,
+        278926,
+        278972,
+        278973,
+        278974,
+        278986,
+        278990,
+        280573
+      ]
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "d1a5a4f3cd7041ef3cb516f475125be1cd94c15eca3ae4b0bd4eda2a7ab382c5",
-      "requiresUnspecifiedAreas": true
+      "executableSha256": "7ef3af658e9157c04ec1d386bb02829a4f36b0171b79532caa554c9289c01ce2",
+      "requiresUnspecifiedAreas": true,
+      "excludedItemIds": [
+        278608,
+        278915,
+        278917,
+        278922,
+        278923,
+        278926,
+        278972,
+        278973,
+        278974,
+        278986,
+        278990,
+        280573
+      ]
     }
   },
-  "cacheCompatibilityReason": "All existing equipment records and Ret combat rules are unchanged. Five added items use independent request keys. The new Left Tusk trigger has no registered combat implementation. Preserve the reviewed unspecified-area cache scope and the runtime area guard. Exact paired native results match."
+  "cacheCompatibilityReason": "Retained Ret equipment and combat rules are unchanged. Removed unverified candidates leave the current catalogue. Three changed staves are class restricted and unavailable to Ret. Hash-reviewed reuse requires unspecified areas and no removed IDs in setup inputs. Exact paired retained-gear results match."
 }

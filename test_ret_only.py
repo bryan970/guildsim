@@ -3,7 +3,7 @@ from pathlib import Path
 import helper as h
 import ret_runtime as r
 class RetOnlyTests(unittest.TestCase):
-    def test_reviewed_cache_identity_excludes_configured_area_setups(self):
+    def test_reviewed_cache_identity_rejects_changed_setup_contexts(self):
         import hashlib,tempfile,sys
         sys.path.insert(0,str(Path(__file__).parent/'pipeline'))
         import run
@@ -11,13 +11,18 @@ class RetOnlyTests(unittest.TestCase):
             root=Path(directory);engine=root/'retbulk.exe';engine.write_bytes(b'new engine')
             old=b'reviewed prior identity';key=hashlib.sha256(old).hexdigest()
             (root/'cache-identities').mkdir();(root/'cache-identities'/(key+'.bin')).write_bytes(old)
-            (root/'provenance.json').write_text(json.dumps({'nativeCacheCompatibility':{'retbulk.exe':{'identitySha256':key,'executableSha256':hashlib.sha256(engine.read_bytes()).hexdigest(),'requiresUnspecifiedAreas':True}}}))
+            (root/'provenance.json').write_text(json.dumps({'nativeCacheCompatibility':{'retbulk.exe':{'identitySha256':key,'executableSha256':hashlib.sha256(engine.read_bytes()).hexdigest(),'requiresUnspecifiedAreas':True,'excludedItemIds':[278915]}}}))
             self.assertEqual(run.native_bytes(engine),old)
-            for relative,value in [('scenario.json',{'encounter':{'areaTypes':[2]}}),('config.json',{'fight_profiles':[{'encounter':{'areaTypes':[2]}}]}),('output/result.json',{'request':{'encounter':{'areaTypes':['AreaTypeMountainous']}}})]:
+            for relative,value in [('scenario.json',{'encounter':{'areaTypes':[2]}}),('config.json',{'fight_profiles':[{'encounter':{'areaTypes':[2]}}]}),('output/result.json',{'request':{'encounter':{'areaTypes':['AreaTypeMountainous']}}}),('scenario.json',{'target_gear':{'items':[{'id':278915}]}}),('config.json',{'trinket_pool_ids':['278915']})]:
                 target=root/relative;target.parent.mkdir(exist_ok=True);target.write_text(json.dumps(value))
                 self.assertEqual(run.native_bytes(engine),b'new engine')
                 target.write_text('{}')
                 self.assertEqual(run.native_bytes(engine),old)
+            capture=root/'capture.lua';capture.write_text('items={{id=278915}}')
+            (root/'config.json').write_text(json.dumps({'saved_variables':str(capture)}))
+            self.assertEqual(run.native_bytes(engine),b'new engine')
+            capture.write_text('items={{id=12640}}')
+            self.assertEqual(run.native_bytes(engine),old)
             (root/'scenario.json').write_text('{')
             self.assertEqual(run.native_bytes(engine),b'new engine')
     def test_public_profiles_and_native_capabilities_are_paladin_only(self):

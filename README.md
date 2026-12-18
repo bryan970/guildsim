@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.107**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.108**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.86 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.87 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -295,3 +295,6 @@ Beta106 incorporates merged hotfix #1673 and area-stat correction #1672 over sta
 
 
 Beta107 promotes the incorporated source to stable WoWSims v1.0.86 and adds official merged item refresh #1675. Five item-level 72 candidates enter the viable Ret catalogue: Drape of the Black March, Legion Commander Mantle, Fallen World Girdle, Warhide Vest and Left Tusk of Umbrinoth. Acquisition sources remain unverified. Left Tusk has a demon-only harmful-spell Shadowflame proc with no verified rate. Keep its missing-effect warning and suppress confirmed-upgrade arrows for its partial model. Existing equipment records, proc rates and combat implementations are unchanged. One new trigger spell record has no registered proc implementation. The shoulder Mountainous bonus correction and area-aware cache safeguards remain active. Protocols are identical. Keep existing bindings and reviewed cache identities for unspecified-area setups. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 native trials, uncertainty labels, personal choices and history. Stage until idle without interrupting active comparisons.
+
+
+Beta108 includes stable WoWSims v1.0.87 and official merged database #1676 for game build 1.60.1.71542, hotfix push 115195. The current upstream database removes 12 previously unverified candidates, including both Tusks, Pauldrons of Shattered Summits and the five recent beta107 additions. Remove these from current catalogue comparisons while preserving historical results and prior builds. This does not establish permanent in-game unavailability. Three Priest, Shaman and Druid staves receive higher item levels and remain excluded from Ret. No new gear IDs or proc-rate measurements. Existing retained Ret item records and combat implementations are unchanged. Five removed spell records belonged to the removed shoulder and Tusks. Protocols are identical. Keep bindings. Preserve reviewed cache identity only for unspecified-area setups without removed item IDs in their inputs. Use actual engine identity otherwise. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 trials, uncertainty labels, personal choices and history. Activate through the idle helper and keep manual reload.

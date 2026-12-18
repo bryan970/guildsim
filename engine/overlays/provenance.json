@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-17",
-  "sourceCommit": "928ed7389919b295a2b38ba6e3596e9e9bbbc466",
-  "mergedCommit": "928ed7389919b295a2b38ba6e3596e9e9bbbc466",
+  "sourceCommit": "308804a7cc2173a9fdea41dec5d6f84797b3149f",
+  "mergedCommit": "308804a7cc2173a9fdea41dec5d6f84797b3149f",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Five official Ret candidates added with unverified sources. Verified gear and area-stat correction retained."
+  "status": "Current official build 71542 removes 12 unverified candidates. Verified gear and historical results retained."
 }

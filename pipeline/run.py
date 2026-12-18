@@ -29,16 +29,22 @@ def native_bytes(path):
     entry=json.loads(provenance.read_text(encoding='utf-8')).get('nativeCacheCompatibility',{}).get(path.name,{})
     previous=entry.get('identitySha256','')
     if not re_full_hash(previous) or entry.get('executableSha256')!=digest(actual):return actual
-    if entry.get('requiresUnspecifiedAreas'):
-        def has_areas(value):
+    excluded={str(i) for i in entry.get('excludedItemIds',[])}
+    if entry.get('requiresUnspecifiedAreas') or excluded:
+        def changed_context(value):
             if isinstance(value,dict):
-                return bool(value.get('areaTypes')) or any(has_areas(v) for v in value.values())
-            return isinstance(value,list) and any(has_areas(v) for v in value)
+                return (entry.get('requiresUnspecifiedAreas') and bool(value.get('areaTypes'))) or any(changed_context(v) for v in value.values())
+            if isinstance(value,list):return any(changed_context(v) for v in value)
+            return str(value) in excluded
         for relative in ('config.json','scenario.json','output/result.json'):
             context=path.parent/relative
             if not context.exists():continue
             try:
-                if has_areas(json.loads(context.read_text(encoding='utf-8'))):return actual
+                data=json.loads(context.read_text(encoding='utf-8'))
+                if changed_context(data):return actual
+                if relative=='config.json' and excluded and data.get('saved_variables'):
+                    capture=Path(data['saved_variables']).read_text(encoding='utf-8-sig')
+                    if any(i in capture for i in excluded):return actual
             except (OSError,ValueError):return actual
     identity=path.parent/'cache-identities'/(previous+'.bin')
     if identity.exists():
