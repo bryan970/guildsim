@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
+  "upstream_commit": "452df3ae3665048f36ce4d771b0851021c56d902",
   "release_tag": "v1.0.89",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.89",
-  "guildRelease": "0.2.0-beta.110",
+  "guildRelease": "0.2.0-beta.111",
   "base_release_commit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
-  "patchDescription": "Beta110 promotes already incorporated official source 50a41dde69561c2b34c49141a60b592b0ccd10bb to stable WoWSims v1.0.89. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, combat rules or protocols changed from beta109. Both Tusks retain missing-proc warnings and their shared limit. Preserve restored gear, exclusions, equal enchants, full viable catalogue, minimum 12,500 native trials, uncertainty, conditional-area cache guards, personal setup and caches. Install when idle; manual /reload.",
-  "merged_commit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
+  "patchDescription": "Beta111 incorporates official merged updates #1678, #1680 and #1682 over stable WoWSims v1.0.89. Twelve existing items gain raid sources: four from Valdrus Blackthorne in Hyjal and eight from Darlissa in Barrow Deeps. No item IDs, stats or proc rates changed. Six Tier 1 creature-type 4-piece bonuses gain 36 ranged attack power, including Justice against Undead; their melee attack power remains unchanged. Forty-eight long buff spells gain attribute word 2 bit 0x100, which native readers do not use. Warrior Fury preset changes do not affect Ret. Protocols are identical. Preserve missing-proc warnings, full viable catalogue, equal enchants, minimum 12,500 native trials, conditional cache guards and personal setup. Verify native paired results before reusing caches. Install when idle; manual /reload.",
+  "merged_commit": "452df3ae3665048f36ce4d771b0851021c56d902",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,7 +22,7 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "691e2e08b27581e50fa3f7fc76ecd0db43cc4dcaf689d780c4e87196c55a3d28",
+      "executableSha256": "b25b3cd76c6e614bf6bc7eb3be8c687ff68a005551bbac4bd7904a8f6da9ecfb",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
@@ -31,7 +31,7 @@
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "c251f631c2a7154bb1d3d10f678711084bbc78b76c8ddfe5ec32fa774ef5b297",
+      "executableSha256": "63183eb9c22751bc60ebee418e438ed6792daea2b5ceaec909857107b1967c14",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
@@ -39,5 +39,5 @@
       ]
     }
   },
-  "cacheCompatibilityReason": "Retained gear records are unchanged. Twelve restored entries match beta107 exactly. Two removed entries are excluded from current candidates and from compatible setup identities. The changed consumable attribute bit has no native reader and does not change effects. Native paired public results match exactly. Preserve unspecified-area scope."
+  "cacheCompatibilityReason": "Official source-only item changes and ranged-only tier bonuses do not affect Ret melee DPS. Forty-eight buff attribute changes have no native reader. Native paired comparisons match exactly. Preserve unspecified-area and removed-ID guards."
 }

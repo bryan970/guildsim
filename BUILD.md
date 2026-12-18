@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `50a41dde69561c2b34c49141a60b592b0ccd10bb` (stable v1.0.89). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `452df3ae3665048f36ce4d771b0851021c56d902` (stable v1.0.89 plus merged raid sources and class data). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 50a41dde69561c2b34c49141a60b592b0ccd10bb. ENGINE_RELEASE_COMMIT remains 50a41dde69561c2b34c49141a60b592b0ccd10bb, the official stable v1.0.89 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 452df3ae3665048f36ce4d771b0851021c56d902. ENGINE_RELEASE_COMMIT remains 50a41dde69561c2b34c49141a60b592b0ccd10bb, the official stable v1.0.89 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -260,3 +260,6 @@ Beta109 includes stable WoWSims v1.0.88 and official merged refresh #1677 for bu
 
 
 Beta110 promotes already incorporated official source 50a41dde69561c2b34c49141a60b592b0ccd10bb to stable WoWSims v1.0.89. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, combat rules or protocols changed from beta109. Both Tusks retain missing-proc warnings and their shared limit. Preserve restored gear, exclusions, equal enchants, full viable catalogue, minimum 12,500 native trials, uncertainty, conditional-area cache guards, personal setup and caches. Install when idle; manual /reload.
+
+
+Beta111 incorporates official merged updates #1678, #1680 and #1682 over stable WoWSims v1.0.89. Twelve existing items gain raid sources: four from Valdrus Blackthorne in Hyjal and eight from Darlissa in Barrow Deeps. No item IDs, stats or proc rates changed. Six Tier 1 creature-type 4-piece bonuses gain 36 ranged attack power, including Justice against Undead; their melee attack power remains unchanged. Forty-eight long buff spells gain attribute word 2 bit 0x100, which native readers do not use. Warrior Fury preset changes do not affect Ret. Protocols are identical. Preserve missing-proc warnings, full viable catalogue, equal enchants, minimum 12,500 native trials, conditional cache guards and personal setup. Verify native paired results before reusing caches. Install when idle; manual /reload.

@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-18",
-  "sourceCommit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
-  "mergedCommit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
+  "sourceCommit": "452df3ae3665048f36ce4d771b0851021c56d902",
+  "mergedCommit": "452df3ae3665048f36ce4d771b0851021c56d902",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Verified gear and catalogue retained. Already incorporated source promoted to stable v1.0.89."
+  "status": "Verified gear retained. Official raid source additions and class spell refresh incorporated."
 }

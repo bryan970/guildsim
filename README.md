@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.110**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.111**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -304,3 +304,6 @@ Beta109 includes stable WoWSims v1.0.88 and official merged refresh #1677 for bu
 
 
 Beta110 promotes already incorporated official source 50a41dde69561c2b34c49141a60b592b0ccd10bb to stable WoWSims v1.0.89. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, combat rules or protocols changed from beta109. Both Tusks retain missing-proc warnings and their shared limit. Preserve restored gear, exclusions, equal enchants, full viable catalogue, minimum 12,500 native trials, uncertainty, conditional-area cache guards, personal setup and caches. Install when idle; manual /reload.
+
+
+Beta111 incorporates official merged updates #1678, #1680 and #1682 over stable WoWSims v1.0.89. Twelve existing items gain raid sources: four from Valdrus Blackthorne in Hyjal and eight from Darlissa in Barrow Deeps. No item IDs, stats or proc rates changed. Six Tier 1 creature-type 4-piece bonuses gain 36 ranged attack power, including Justice against Undead; their melee attack power remains unchanged. Forty-eight long buff spells gain attribute word 2 bit 0x100, which native readers do not use. Warrior Fury preset changes do not affect Ret. Protocols are identical. Preserve missing-proc warnings, full viable catalogue, equal enchants, minimum 12,500 native trials, conditional cache guards and personal setup. Verify native paired results before reusing caches. Install when idle; manual /reload.
