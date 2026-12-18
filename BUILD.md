@@ -2,7 +2,7 @@
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `308804a7cc2173a9fdea41dec5d6f84797b3149f` (stable v1.0.87 plus merged item refresh). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `50a41dde69561c2b34c49141a60b592b0ccd10bb` (stable v1.0.88 plus merged item refresh). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Build native executables from the `engine` directory:
 
@@ -43,7 +43,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 308804a7cc2173a9fdea41dec5d6f84797b3149f. ENGINE_RELEASE_COMMIT remains 928ed7389919b295a2b38ba6e3596e9e9bbbc466, the official stable v1.0.87 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 50a41dde69561c2b34c49141a60b592b0ccd10bb. ENGINE_RELEASE_COMMIT remains 308804a7cc2173a9fdea41dec5d6f84797b3149f, the official stable v1.0.88 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -254,3 +254,6 @@ Beta107 promotes the incorporated source to stable WoWSims v1.0.86 and adds offi
 
 
 Beta108 includes stable WoWSims v1.0.87 and official merged database #1676 for game build 1.60.1.71542, hotfix push 115195. The current upstream database removes 12 previously unverified candidates, including both Tusks, Pauldrons of Shattered Summits and the five recent beta107 additions. Remove these from current catalogue comparisons while preserving historical results and prior builds. This does not establish permanent in-game unavailability. Three Priest, Shaman and Druid staves receive higher item levels and remain excluded from Ret. No new gear IDs or proc-rate measurements. Existing retained Ret item records and combat implementations are unchanged. Five removed spell records belonged to the removed shoulder and Tusks. Protocols are identical. Keep bindings. Preserve reviewed cache identity only for unspecified-area setups without removed item IDs in their inputs. Use actual engine identity otherwise. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 trials, uncertainty labels, personal choices and history. Activate through the idle helper and keep manual reload.
+
+
+Beta109 includes stable WoWSims v1.0.88 and official merged refresh #1677 for build 1.60.1.71542. The latest official database restores the 12 entries absent in beta108, with records identical to beta107. They re-enter the current viable Ret catalogue with unverified acquisition sources. Both Tusks retain missing-proc warnings and their shared one-item limit. The shoulder retains its conditional Mountainous Strength bonus. Pit Lord Pauldrons and Deepburn Mantle leave the current upstream database. Preserve historical results and avoid inferring permanent in-game availability from database presence. Retained equipment records and proc rates are unchanged. Fourteen consumable spell records gain attribute word 2 bit 0x100. Native attribute readers do not use that bit, and effects and values are unchanged. Five restored spell records describe the shoulder and Tusks. Protocols are identical. Keep bindings and hash-reviewed cache reuse for unspecified areas without the two removed item IDs. Preserve all verified gear, full viable catalogue coverage, equal enchants, 12,500 native trials, uncertainty labels, personal choices and history. Install through the idle helper and keep manual reload.

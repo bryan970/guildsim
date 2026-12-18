@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "308804a7cc2173a9fdea41dec5d6f84797b3149f",
-  "release_tag": "v1.0.87",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.87",
-  "guildRelease": "0.2.0-beta.108",
-  "base_release_commit": "928ed7389919b295a2b38ba6e3596e9e9bbbc466",
-  "patchDescription": "Beta108 includes stable WoWSims v1.0.87 and official merged database #1676 for game build 1.60.1.71542, hotfix push 115195. The current upstream database removes 12 previously unverified candidates, including both Tusks, Pauldrons of Shattered Summits and the five recent beta107 additions. Remove these from current catalogue comparisons while preserving historical results and prior builds. This does not establish permanent in-game unavailability. Three Priest, Shaman and Druid staves receive higher item levels and remain excluded from Ret. No new gear IDs or proc-rate measurements. Existing retained Ret item records and combat implementations are unchanged. Five removed spell records belonged to the removed shoulder and Tusks. Protocols are identical. Keep bindings. Preserve reviewed cache identity only for unspecified-area setups without removed item IDs in their inputs. Use actual engine identity otherwise. Preserve all verified gear, equal enchants, full viable catalogue coverage, 12,500 trials, uncertainty labels, personal choices and history. Activate through the idle helper and keep manual reload.",
-  "merged_commit": "308804a7cc2173a9fdea41dec5d6f84797b3149f",
+  "upstream_commit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
+  "release_tag": "v1.0.88",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.88",
+  "guildRelease": "0.2.0-beta.109",
+  "base_release_commit": "308804a7cc2173a9fdea41dec5d6f84797b3149f",
+  "patchDescription": "Beta109 includes stable WoWSims v1.0.88 and official merged refresh #1677 for build 1.60.1.71542. The latest official database restores the 12 entries absent in beta108, with records identical to beta107. They re-enter the current viable Ret catalogue with unverified acquisition sources. Both Tusks retain missing-proc warnings and their shared one-item limit. The shoulder retains its conditional Mountainous Strength bonus. Pit Lord Pauldrons and Deepburn Mantle leave the current upstream database. Preserve historical results and avoid inferring permanent in-game availability from database presence. Retained equipment records and proc rates are unchanged. Fourteen consumable spell records gain attribute word 2 bit 0x100. Native attribute readers do not use that bit, and effects and values are unchanged. Five restored spell records describe the shoulder and Tusks. Protocols are identical. Keep bindings and hash-reviewed cache reuse for unspecified areas without the two removed item IDs. Preserve all verified gear, full viable catalogue coverage, equal enchants, 12,500 native trials, uncertainty labels, personal choices and history. Install through the idle helper and keep manual reload.",
+  "merged_commit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,42 +22,22 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "684a00cbd5cf4f6818fd66c312d9c30f6ecdad6f477225753d7fe281b95a7930",
+      "executableSha256": "691e2e08b27581e50fa3f7fc76ecd0db43cc4dcaf689d780c4e87196c55a3d28",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
-        278608,
-        278915,
-        278917,
-        278922,
-        278923,
-        278926,
-        278972,
-        278973,
-        278974,
-        278986,
-        278990,
-        280573
+        278613,
+        278946
       ]
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "7ef3af658e9157c04ec1d386bb02829a4f36b0171b79532caa554c9289c01ce2",
+      "executableSha256": "c251f631c2a7154bb1d3d10f678711084bbc78b76c8ddfe5ec32fa774ef5b297",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
-        278608,
-        278915,
-        278917,
-        278922,
-        278923,
-        278926,
-        278972,
-        278973,
-        278974,
-        278986,
-        278990,
-        280573
+        278613,
+        278946
       ]
     }
   },
-  "cacheCompatibilityReason": "Retained Ret equipment and combat rules are unchanged. Removed unverified candidates leave the current catalogue. Three changed staves are class restricted and unavailable to Ret. Hash-reviewed reuse requires unspecified areas and no removed IDs in setup inputs. Exact paired retained-gear results match."
+  "cacheCompatibilityReason": "Retained gear records are unchanged. Twelve restored entries match beta107 exactly. Two removed entries are excluded from current candidates and from compatible setup identities. The changed consumable attribute bit has no native reader and does not change effects. Native paired public results match exactly. Preserve unspecified-area scope."
 }
