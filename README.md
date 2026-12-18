@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.112**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.113**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.89 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to v1.0.90 plus reviewed raid hotfix #1582, commit `30719d894e2140f8041bc0dbc976c8dfafbecade`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -310,3 +310,6 @@ Beta111 incorporates official merged updates #1678, #1680 and #1682 over stable 
 
 
 Beta112 incorporates official merged Blackblade of Shahram update #1684 over stable WoWSims v1.0.89. Shahram spell selection changes from 35/25/10/10/10/10 to 34/25/11/10/10/10 percent for Flames, Will, Might, Blessing, Fist and Curse. The summon rate stays measured 1 PPM. Selection weights remain observed, supported by 21,475 logged picks. No item database or protocol changes. Refresh Blackblade comparisons while reusing reviewed unaffected candidates. Keep baseline cache isolation when Blackblade is in the setup, equal enchants, all viable gear and two-handed weapons, minimum 12,500 native trials, uncertainty, sources and personal settings. Install when idle; manual /reload.
+
+
+Beta113 includes stable WoWSims v1.0.90 and official merged Buriza-Do Kyanon update #1674. The final observed proc rate is 3.0 PPM, despite the older 3.25 PPM pull-request title. Buriza gains its Frost spike model, Serpent Sting landing trigger, spell miss reduced by ranged hit, ranged crit and two-enemy return bounce. This ranged weapon remains excluded from Paladin gear. Shared outcome helpers retain existing Ret hit and crit calculations. No new gear IDs or protocols. Preserve Blackblade selection weights and itemModelRevisions, reviewed cache guards, equal enchants, full viable Ret catalogue, minimum 12,500 native trials, uncertainty and personal setup. Install when idle; manual /reload.

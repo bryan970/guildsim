@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "c0ee17347e9801734a189a84707452f70bae1349",
-  "release_tag": "v1.0.89",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.89",
-  "guildRelease": "0.2.0-beta.112",
-  "base_release_commit": "50a41dde69561c2b34c49141a60b592b0ccd10bb",
-  "patchDescription": "Beta112 incorporates official merged Blackblade of Shahram update #1684 over stable WoWSims v1.0.89. Shahram spell selection changes from 35/25/10/10/10/10 to 34/25/11/10/10/10 percent for Flames, Will, Might, Blessing, Fist and Curse. The summon rate stays measured 1 PPM. Selection weights remain observed, supported by 21,475 logged picks. No item database or protocol changes. Refresh Blackblade comparisons while reusing reviewed unaffected candidates. Keep baseline cache isolation when Blackblade is in the setup, equal enchants, all viable gear and two-handed weapons, minimum 12,500 native trials, uncertainty, sources and personal settings. Install when idle; manual /reload.",
-  "merged_commit": "c0ee17347e9801734a189a84707452f70bae1349",
+  "upstream_commit": "624c5324fb2c32eb85ab03364eec61f48f027e9d",
+  "release_tag": "v1.0.90",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.90",
+  "guildRelease": "0.2.0-beta.113",
+  "base_release_commit": "c0ee17347e9801734a189a84707452f70bae1349",
+  "patchDescription": "Beta113 includes stable WoWSims v1.0.90 and official merged Buriza-Do Kyanon update #1674. The final observed proc rate is 3.0 PPM, despite the older 3.25 PPM pull-request title. Buriza gains its Frost spike model, Serpent Sting landing trigger, spell miss reduced by ranged hit, ranged crit and two-enemy return bounce. This ranged weapon remains excluded from Paladin gear. Shared outcome helpers retain existing Ret hit and crit calculations. No new gear IDs or protocols. Preserve Blackblade selection weights and itemModelRevisions, reviewed cache guards, equal enchants, full viable Ret catalogue, minimum 12,500 native trials, uncertainty and personal setup. Install when idle; manual /reload.",
+  "merged_commit": "624c5324fb2c32eb85ab03364eec61f48f027e9d",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -22,7 +22,7 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "59819c30daee71a0757849abf88d9514bede12e51c8bf3349e435ed5f14733c8",
+      "executableSha256": "6bc89399aeede0205c424967ff04e7bf87fe2bf52c586408d610ac6b8fb48dfa",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
@@ -32,7 +32,7 @@
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "4b7ede0f02bcbef3b4d2bb1ec210ccda6ec920f5d57216b4e812849bd9feb300",
+      "executableSha256": "d14ac5e2025ea90504ad700ad81666fb990a1d6e268bf58f7e78173876d013b2",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
@@ -41,7 +41,7 @@
       ]
     }
   },
-  "cacheCompatibilityReason": "Only Blackblade spell selection changes. Unaffected native paired results remain identical. Blackblade candidate revisions invalidate both SQLite and raw batch caches; Blackblade in setup disables the historical identity. Existing area and removed-ID guards remain.",
+  "cacheCompatibilityReason": "The new proc model belongs to a ranged weapon excluded from Paladin gear. Existing Ret outcomes and native paired results are unchanged. Retain the Blackblade item model revision and all area, baseline and removed-item guards.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1"
   }

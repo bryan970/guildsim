@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-18",
-  "sourceCommit": "c0ee17347e9801734a189a84707452f70bae1349",
-  "mergedCommit": "c0ee17347e9801734a189a84707452f70bae1349",
+  "sourceCommit": "624c5324fb2c32eb85ab03364eec61f48f027e9d",
+  "mergedCommit": "624c5324fb2c32eb85ab03364eec61f48f027e9d",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
-  "status": "Verified gear and official raid sources retained. Blackblade spell-selection model updated."
+  "status": "Verified Ret gear and raid sources retained. Blackblade model revisions preserved. Buriza excluded from Paladin gear."
 }
