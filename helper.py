@@ -26,7 +26,7 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.114'
+VERSION = '0.2.0-beta.116'
 ENGINE_VERSION = 'v1.0.90'
 ENGINE_COMMIT = '87d2dfa9391172802892875b7555adf9679f7793'
 ENGINE_MERGED_COMMIT = '87d2dfa9391172802892875b7555adf9679f7793'
@@ -336,7 +336,7 @@ class App:
         line=ttk.Frame(sim,style='Card.TFrame');line.pack(fill='x')
         self.run_button=ttk.Button(line,text='Run comparisons',style='Accent.TButton',command=self.start);self.run_button.pack(side='left')
         self.pause_button=ttk.Button(line,text='Pause',command=self.pause,state='disabled');self.pause_button.pack(side='left',padx=8)
-        ttk.Label(sim,text='Every run compares the full viable Ret catalog. Matching cached results are reused.',style='CardMuted.TLabel').pack(anchor='w',pady=(10,0))
+        ttk.Label(sim,text='Automatic pool: ilvl 60+. Equipped and targeted items stay included. Cached results are reused.',style='CardMuted.TLabel').pack(anchor='w',pady=(10,0))
         update=ttk.Frame(frame,style='Card.TFrame',padding=14);update.pack(fill='x',pady=(0,10))
         self.engine_status=tk.StringVar(value='Ret model '+ENGINE_VERSION)
         ttk.Label(update,textvariable=self.engine_status,style='Section.TLabel').pack(anchor='w')

@@ -36,6 +36,12 @@ end
 
 RET_STATS=frozenset({0,1,3,5,9,13,14,17,18,19,20,21,30,31,37})
 
+def qualified_item_level(item, minimum=60, retained_ids=()):
+    if is_fishing_gear(item):return False
+    if item.get('id') in retained_ids:return True
+    level=item.get('scalingOptions',{}).get('0',{}).get('ilvl')
+    return level is None or level>=minimum
+
 def legal_equipment(equipment,db):
     equipped=[db.get(spec.get('id'),{}) for spec in equipment['items'] if spec and spec.get('id')]
     for item in equipped:

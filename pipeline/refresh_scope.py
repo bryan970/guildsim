@@ -39,17 +39,26 @@ def inventory(config,character):
     return list(rows.values()) if isinstance(rows,dict) else list(rows)
 
 
-def candidates(config,character):
+def explicit_candidates(config,character):
     from item_sims import planning_candidates
     saved=Path(config['saved_variables']).with_name('GuildSimBeta.lua')
     pins=[]
     if saved.exists():
         data=loads(saved.read_text(encoding='utf-8-sig')).get('GuildSimBetaDB',{})
-        for group in ('manualItems','inspectedItems','weaponQueue'):
+        for group in ('manualItems','inspectedItems','weaponQueue','itemQueue'):
             rows=data.get(group,{}).get(character['id'],{})
             pins.extend(list(rows.values()) if isinstance(rows,dict) else list(rows))
     requested=[{'id':int(item_id)} for item_id in config.get('quick_item_ids',[])[-20:]]
-    return character['gear']['items']+inventory(config,character)+planning_candidates()+pins+requested
+    return character['gear']['items']+planning_candidates()+pins+requested
+
+def candidates(config,character):
+    return explicit_candidates(config,character)+inventory(config,character)
+
+def qualification(config,character,scenario):
+    retained=explicit_candidates(config,character)+scenario.get('target_gear',{}).get('items',[])+config.get('catalog_reference_trinkets',[])
+    ids={row['id'] for row in retained if row and row.get('id')}
+    ids.update(int(i) for i in config.get('trinket_pool_ids',[]))
+    return max(0,int(config.get('catalog_min_item_level',60))),ids
 
 
 def archive(kind,payload):

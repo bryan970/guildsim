@@ -86,6 +86,9 @@ def refresh(config,force=False,publish=True):
     db=w.database()
     requested=[spec for spec in selected if spec and db.get(spec.get('id'),{}).get('handType')==4]
     choices,selection_errors=w.candidates(db,w.full_gear(character['gear']),requested)
+    from gear_policy import qualified_item_level
+    minimum_item_level,retained_ids=refresh_scope.qualification(config,character,scenario)
+    choices={key:spec for key,spec in choices.items() if qualified_item_level(db[spec['id']],minimum_item_level,retained_ids)}
     full_catalog_hash=hashlib.sha256(json.dumps(choices,sort_keys=True).encode()).hexdigest()
     quick=refresh_scope.is_quick(config)
     state=BASE/'output/weapons.json'
@@ -121,7 +124,7 @@ def refresh(config,force=False,publish=True):
     suffix_names={x['id']:x.get('name','') for x in catalog.get('randomSuffixes',[])}
     verified_routes=json.loads((BASE/'source-overrides.json').read_text(encoding='utf-8')).get('verified_routes',{})
     output={'guid':character['id'],'sourceExport':record['data'],'generated':int(time.time()),'runId':fingerprint,'published':publish,
-        'artifactDirectory':'weapons/'+fingerprint[:16],'exportedLevel':character['level'],'catalogMode':True,
+        'artifactDirectory':'weapons/'+fingerprint[:16],'exportedLevel':character['level'],'catalogMode':True,'minimumItemLevel':minimum_item_level,
         'iterations':w.REFINE_ITERATIONS,'screenIterations':w.SCREEN_ITERATIONS,'catalogVariants':len(choices),
         'catalogWeapons':len({s['id'] for s in choices.values()}),'duration':scenario['duration'],'targetLevel':scenario['target_level'],
         'engineCommit':json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit'],'contexts':[]}

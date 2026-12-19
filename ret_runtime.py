@@ -51,6 +51,7 @@ def bootstrap(entry,settings,base,state):
         refs=copy.deepcopy((char['gear']['items']+[{}]*17)[12:14])
         if any(not it or not it.get('id') or it.get('id') in h.UTILITY for it in refs):raise ValueError('Equip two combat trinkets for the first reference capture. They stay fixed after that.')
         config['catalog_reference_trinkets']=refs;config['catalog_reference_label']='Fixed reference pair'
+    config.setdefault('catalog_min_item_level',60)
     config['item_priority_zone_ids']=sorted(set(config.get('item_priority_zone_ids',[]))|{2159,16597,16871})
     config.setdefault('trinket_pool_ids',[19812]);config.setdefault('fight_profiles_enabled',['undead'])
     h.save(work/'config.json',config)

@@ -43,8 +43,8 @@ def refinement_shortlist(native, jobs, per_slot=24, variants_per_item=2):
     return sorted(selected)
 
 
-def candidates(db,professions):
-    from gear_policy import viable_ret
+def candidates(db,professions,minimum_item_level=60,retained_ids=()):
+    from gear_policy import viable_ret,qualified_item_level
     path=BASE/'vendor/forever-master/assets/database/db.json'
     suffixes={r['id']:r for r in json.loads(path.read_text(encoding='utf-8')).get('randomSuffixes',[])} if path.exists() else {}
     specs={};excluded={}
@@ -54,6 +54,8 @@ def candidates(db,professions):
         for option in item.get('randomSuffixOptions') or [0]:
             suffix=option.get('id',0) if isinstance(option,dict) else option
             spec={'id':item_id,'randomSuffix':suffix,'enchant':0}
+            if not qualified_item_level(item,minimum_item_level,retained_ids):
+                excluded[items.item_key(spec)]='Below item level '+str(minimum_item_level)+' catalogue floor';continue
             live_raid=source_zones(item)&{2159,16597,16871}
             if item.get('phase',1)!=1 and not live_raid:
                 excluded[items.item_key(spec)]='Outside the current verified Forever phase catalog';continue
@@ -133,7 +135,8 @@ def refresh(config,force=False,publish=True):
     sc=contexts(character,scenario)[0][1];gear=full_gear(sc['target_gear']);sc['target_gear']=gear
     db=database();profession_ids={'Enchanting':3,'Mining':9,'Blacksmithing':2,'Engineering':4,'Leatherworking':8,'Tailoring':11,'Alchemy':1}
     professions={profession_ids.get(p['name']) for p in character.get('professions',[])}
-    specs,errors=candidates(db,professions)
+    minimum_item_level,retained_ids=refresh_scope.qualification(config,character,sc)
+    specs,errors=candidates(db,professions,minimum_item_level,retained_ids)
     quick=refresh_scope.is_quick(config)
     if quick:
         selected={};problems={};ignored=set(config.get('mount_trinket_ids',[]))
@@ -246,7 +249,7 @@ def refresh(config,force=False,publish=True):
                     best=max(options,key=lambda r:r['dps']);best['alternatives']=[dict(r) for r in options]
                     rows[key]=best
             payload={'guid':character['id'],'sourceExport':record['data'],'generated':int(time.time()),'runId':signature,'published':publish,
-                'enchantPolicy':items.ENCHANT_POLICY,'catalogMode':True,'complete':complete,'iterations':FINAL,'screenIterations':SCREEN,'duration':sc['duration'],'targetLevel':sc['target_level'],
+                'enchantPolicy':items.ENCHANT_POLICY,'catalogMode':True,'complete':complete,'minimumItemLevel':minimum_item_level,'iterations':FINAL,'screenIterations':SCREEN,'duration':sc['duration'],'targetLevel':sc['target_level'],
                 'baselineDps':baseline['dps'],'items':rows,'errors':problems,'catalogVariants':len(specs),'completedVariants':len(rows),
                 'names':{i:item['name'] for i,item in db.items()},'engineCommit':json.loads((BASE/'provenance.json').read_text(encoding='utf-8'))['upstream_commit']}
             payload['scope']='quick' if quick else 'all';payload['modelIdentity']=identity

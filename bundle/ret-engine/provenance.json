@@ -2,9 +2,9 @@
   "upstream_commit": "87d2dfa9391172802892875b7555adf9679f7793",
   "release_tag": "v1.0.90",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.90",
-  "guildRelease": "0.2.0-beta.114",
+  "guildRelease": "0.2.0-beta.116",
   "base_release_commit": "c0ee17347e9801734a189a84707452f70bae1349",
-  "patchDescription": "Beta114 incorporates official merged proc-rate display update #1688 over stable WoWSims v1.0.90. ProcRate gains additive ICD, spell IDs and target/area factor fields. Regenerate Go protobuf bindings. Item, enchant and set metadata now describe rates the simulator already rolls, including Hand of Justice at 1 percent with 2-second ICD and triple chance against Dwarves. No new gear IDs, item stats, combat spell data or native proc mechanics change. SIML adds the Buriza-Do Spike name. Preserve Blackblade model revisions, all cache guards, full viable Ret catalogue, equal enchants, minimum 12,500 native trials, uncertainty and personal setup. Verify exact native results before reusing caches. Install when idle; manual /reload.",
+  "patchDescription": "Beta116 limits automatic Ret equipment and two-handed weapon candidates to item level 60 or higher. Equipped items, explicit farming targets, queued comparisons and fixed reference items remain eligible below that floor. Every qualifying item keeps final native precision, equal enchants, selected ring placement and uncertainty labels. Reuse completed comparisons and retain historical caches. The sim engine remains the validated beta114 source at 87d2dfa9391172802892875b7555adf9679f7793. The beta115 protocol migration is archived locally and deferred, with its failed gate and rejected baseline change preserved. This release changes catalogue qualification only.",
   "merged_commit": "87d2dfa9391172802892875b7555adf9679f7793",
   "verifiedProposal": {
     "number": 1582,
@@ -22,7 +22,7 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "7d7d67f2d257a29c3c617f462aaab6dbc84cdcdf70e095eaf055914bd422c4a6",
+      "executableSha256": "062482682b6c82e1c2b01e7b3b0711c2cf87361059e7feb18b43480ab6c5ad69",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
@@ -32,7 +32,7 @@
     },
     "retbulk.exe": {
       "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "e0b92c6998f855b5c9e0f57905734149753dc2048e53e863e1c0bac3bc4eb9c8",
+      "executableSha256": "fc024f2b60774a1cf8e5075c17bb5f71da40f8b84439f7a5691e9d1a49b2904e",
       "requiresUnspecifiedAreas": true,
       "excludedItemIds": [
         278613,
@@ -41,7 +41,7 @@
       ]
     }
   },
-  "cacheCompatibilityReason": "Only presentation ProcRate metadata and additive UI protobuf fields change. Combat implementation and item effects are identical. Exact native Ret comparisons remain identical. Preserve Blackblade revisions and all area, baseline and removed-item guards.",
+  "cacheCompatibilityReason": "Only catalogue qualification changes. The official engine source, protocols and mechanics match beta114. Preserve all reviewed cache guards and Blackblade revisions.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1"
   }

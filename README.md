@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.114**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.116**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -316,3 +316,6 @@ Beta113 includes stable WoWSims v1.0.90 and official merged Buriza-Do Kyanon upd
 
 
 Beta114 incorporates official merged proc-rate display update #1688 over stable WoWSims v1.0.90. ProcRate gains additive ICD, spell IDs and target/area factor fields. Regenerate Go protobuf bindings. Item, enchant and set metadata now describe rates the simulator already rolls, including Hand of Justice at 1 percent with 2-second ICD and triple chance against Dwarves. No new gear IDs, item stats, combat spell data or native proc mechanics change. SIML adds the Buriza-Do Spike name. Preserve Blackblade model revisions, all cache guards, full viable Ret catalogue, equal enchants, minimum 12,500 native trials, uncertainty and personal setup. Verify exact native results before reusing caches. Install when idle; manual /reload.
+
+
+Beta116 limits automatic Ret equipment and two-handed weapon candidates to item level 60 or higher. Equipped items, explicit farming targets, queued comparisons and fixed reference items remain eligible below that floor. Every qualifying item keeps final native precision, equal enchants, selected ring placement and uncertainty labels. Reuse completed comparisons and retain historical caches. The sim engine remains the validated beta114 source at 87d2dfa9391172802892875b7555adf9679f7793. The beta115 protocol migration is archived locally and deferred, with its failed gate and rejected baseline change preserved. This release changes catalogue qualification only.

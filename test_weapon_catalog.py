@@ -130,6 +130,29 @@ class ItemSlotPayloadTests(unittest.TestCase):
 
 
 class ExhaustiveCatalogTests(unittest.TestCase):
+    def test_item_level_floor_keeps_equipped_targets_unknown_levels_and_higher_raid_gear(self):
+        from gear_policy import qualified_item_level
+        def item(level,ident=1,name='Combat item'):
+            return {'id':ident,'name':name,'scalingOptions':{'0':{'ilvl':level}}}
+        self.assertFalse(qualified_item_level(item(59)))
+        self.assertTrue(qualified_item_level(item(60)))
+        self.assertTrue(qualified_item_level(item(90)))
+        self.assertTrue(qualified_item_level(item(45),retained_ids={1}))
+        self.assertFalse(qualified_item_level(item(80,name='Lucky Fishing Hat'),retained_ids={1}))
+        self.assertTrue(qualified_item_level({'id':2,'scalingOptions':{}}))
+
+    def test_catalog_floor_filters_variants_and_reports_why(self):
+        import catalog_items
+        def item(ident,level):
+            return {'id':ident,'name':'Fixture','type':6,'phase':1,'scalingOptions':{'0':{'ilvl':level,'stats':{'0':1}}},'randomSuffixOptions':[7,8]}
+        db={1:item(1,59),2:item(2,60),3:item(3,72)}
+        with tempfile.TemporaryDirectory() as directory,patch.object(catalog_items,'BASE',Path(directory)):
+            specs,excluded=catalog_items.candidates(db,set())
+            self.assertEqual({x['id'] for x in specs.values()},{2,3})
+            self.assertIn('Below item level 60',excluded['1:7:0'])
+            specs,_=catalog_items.candidates(db,set(),60,{1})
+            self.assertEqual({x['id'] for x in specs.values()},{1,2,3})
+
     def test_viability_keeps_offense_sets_effects_and_rejects_fishing(self):
         from gear_policy import viable_ret
         def gear(stats,**kw):return dict(type=6,scalingOptions={'0':{'stats':stats}},**kw)
