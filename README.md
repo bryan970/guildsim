@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.120**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.121**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.140 plus reviewed merged database refresh #1814, commit `e67665420dcfccee6cfaf5d0bd233521c9fffd30`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.141 plus reviewed merged UI and tooling changes, commit `1d3843a622ae1e580ffb50e8970e0f451e6d63bb`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -331,3 +331,6 @@ Beta119 promotes stable WoWSims v1.0.140 and incorporates official merged Quel'S
 
 
 Beta120 incorporates official merged database refresh #1814 for game build 1.60.1.71619, hotfixes as of December 25, over stable WoWSims v1.0.140. Adds Scarlet Judge's Mace (284072) and its Scarlet Judge drop source in Western Plaguelands. This is an item-level 62 one-handed mace, outside the two-handed Ret weapon catalogue. Existing item stats, proc models, native mechanics and protocols are unchanged. Preserve the observed Quel'Shalla model and its cache exclusion, all qualified Ret results, item level 60, retained exceptions, equal enchants, fishing exclusions, fixed references and personal choices. Install only when comparisons are idle; use manual /reload.
+
+
+Beta121 promotes the already incorporated database to stable WoWSims v1.0.141 and includes merged consumable-picker clarity #1808 and development gate improvements #1813. The website shows which elixir or scroll stats are overwritten by buffs and other picks. Local gate memory use and test caching improve; SIML name collection merges incrementally. No item records, proc rates, rotation or combat rules changed from beta120. Personal Ret results remain reusable after exact native comparison proof. Preserve the Quel'Shalla cache exclusion, qualified item-level 60 catalogue with explicit exceptions, equal enchants, fishing exclusions, fixed references and personal setup. Install through the idle helper and use manual /reload.
