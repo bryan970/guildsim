@@ -1,10 +1,10 @@
 {
   "upstream_commit": "9cb908d22f83f4f351e417b5a84036f649efa7d7",
-  "release_tag": "v1.0.144",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.144",
-  "guildRelease": "0.2.0-beta.128",
-  "base_release_commit": "6151e2f41c3d85849bb5795e3d9aa439cd7d6bab",
-  "patchDescription": "Beta128 incorporates official merged Stalvan's Reaper rate correction #1819 at 9cb908d22f83f4f351e417b5a84036f649efa7d7 over stable WoWSims v1.0.144. Item 934 changes from measured 1.25 to 1.95 PPM after excluding hits blocked by stronger class attack-power debuffs, supported by 1,470 procs on 15,708 rolling hits. This item-level 37 one-handed axe remains outside the qualified two-handed Ret catalogue. The change updates database proc metadata; it adds no combat implementation or new items. No Ret combat rules, other stats or protocols changed. Preserve partial-model labels, assign a Stalvan item-model revision and exclude it from prior native cache identity alongside Teebu and Quel'Shalla. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.",
+  "release_tag": "v1.0.145",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.145",
+  "guildRelease": "0.2.0-beta.129",
+  "base_release_commit": "9cb908d22f83f4f351e417b5a84036f649efa7d7",
+  "patchDescription": "Beta129 promotes already incorporated official source 9cb908d22f83f4f351e417b5a84036f649efa7d7 to stable WoWSims v1.0.145. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, rotation, combat rules or protocol changes from beta128. Stalvan proc metadata and its missing-effect warning remain as reviewed. Rebuild and verify all three native executables are byte-identical, retaining reviewed cache identities and Stalvan, Teebu and Quel Shalla exclusions and model revisions. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.",
   "merged_commit": "9cb908d22f83f4f351e417b5a84036f649efa7d7",
   "verifiedProposal": {
     "number": 1582,
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Only Stalvan 934 proc metadata changed, with no combat implementation added. Exclude it from prior identity alongside Teebu and Quel Shalla; two-handed Ret paired results match exactly.",
+  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta128. Existing reviewed cache identities and all three changed-item exclusions retained.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
