@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "25155f9f77286e968fb11f8e8ad091abaed2f303",
+  "upstream_commit": "aaab45686800cf22222f410ebe2aac91eb89aa3e",
   "release_tag": "v1.0.143",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.143",
-  "guildRelease": "0.2.0-beta.124",
+  "guildRelease": "0.2.0-beta.125",
   "base_release_commit": "44b93251ed00ea124a97bd594558ca24acac310a",
-  "patchDescription": "Beta124 promotes the incorporated Priest metrics source to stable WoWSims v1.0.143 and adds official merged release-version calculation #1815 and website spinner clipping #1816 at 25155f9f77286e968fb11f8e8ad091abaed2f303. These upstream workflow and website changes are outside the GuildSim helper runtime. Native source, item records, stats, proc rates, Ret combat rules and protocols are unchanged from beta123. Rebuild and verify all three native executables are byte-identical; retain reviewed cache identities and changed-item exclusions. Preserve the complete qualified item-level 60 Ret catalogue with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.",
-  "merged_commit": "25155f9f77286e968fb11f8e8ad091abaed2f303",
+  "patchDescription": "Beta125 incorporates official merged weapon-rate sweep #1817 at aaab45686800cf22222f410ebe2aac91eb89aa3e over stable WoWSims v1.0.143. Teebu's Blazing Longsword (1728), a one-handed weapon outside the two-handed Ret catalogue, changes from observed 1.9 to 1.95 PPM. A larger Claymore of Two Moons count supports its existing observed 1.95 PPM and independent outcome selection; its simulation model is unchanged. No new gear IDs, other stats, Ret two-handed mechanics or protocols changed. Assign Teebu a new item model revision and exclude it from old native cache identity, retaining the existing Quel'Shalla exclusion. Preserve exact matching Ret comparisons, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.",
+  "merged_commit": "aaab45686800cf22222f410ebe2aac91eb89aa3e",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,23 +19,26 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Native source, inputs and all three rebuilt executable bytes identical to beta123; only upstream release tooling and website spinner changed.",
+  "cacheCompatibilityReason": "Only Teebu 1728 proc metadata/rate changed; exclude it from prior native identity, retain Quel Shalla exclusion and exact matching two-handed Ret results.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
-    "276786": "quelshalla-observed-2ppm-ev0338-v1"
+    "276786": "quelshalla-observed-2ppm-ev0338-v1",
+    "1728": "teebu-observed-1p95ppm-ev0320-20261225-v1"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "cfe560437067bee30c95528048de2c699e2e78bcaf1ba35b7f80e2f3c5c9f589",
-      "executableSha256": "14e0c94c018ae402ef2d0189989a88d3b44e6d4487a55c29e4c147b5c0413d54",
+      "executableSha256": "827781aa491417c9ec853214ff04e6fb283d2fe781c9806da3be53c7054537d8",
       "excludedItemIds": [
+        1728,
         276786
       ]
     },
     "retbulk.exe": {
       "identitySha256": "93ff8313120597b261d47cbeb040eae49f90769e39c4a444df51d7acd05e2d21",
-      "executableSha256": "946e15d6c542789c9f353e443038d7c80fedf40709771b2a7554429e3f776513",
+      "executableSha256": "4d36d75a2cf676a96c94596998b1a3442a633bf8de398cbc695382f8be5cbd6f",
       "excludedItemIds": [
+        1728,
         276786
       ]
     }
