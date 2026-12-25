@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "aaab45686800cf22222f410ebe2aac91eb89aa3e",
+  "upstream_commit": "6151e2f41c3d85849bb5795e3d9aa439cd7d6bab",
   "release_tag": "v1.0.143",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.143",
-  "guildRelease": "0.2.0-beta.125",
+  "guildRelease": "0.2.0-beta.126",
   "base_release_commit": "44b93251ed00ea124a97bd594558ca24acac310a",
-  "patchDescription": "Beta125 incorporates official merged weapon-rate sweep #1817 at aaab45686800cf22222f410ebe2aac91eb89aa3e over stable WoWSims v1.0.143. Teebu's Blazing Longsword (1728), a one-handed weapon outside the two-handed Ret catalogue, changes from observed 1.9 to 1.95 PPM. A larger Claymore of Two Moons count supports its existing observed 1.95 PPM and independent outcome selection; its simulation model is unchanged. No new gear IDs, other stats, Ret two-handed mechanics or protocols changed. Assign Teebu a new item model revision and exclude it from old native cache identity, retaining the existing Quel'Shalla exclusion. Preserve exact matching Ret comparisons, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.",
-  "merged_commit": "aaab45686800cf22222f410ebe2aac91eb89aa3e",
+  "patchDescription": "Beta126 incorporates official merged Mage Ignite self-damage fix #1818 at 6151e2f41c3d85849bb5795e3d9aa439cd7d6bab over stable WoWSims v1.0.143. Fire Mage Ignite now triggers only against opponents, avoiding a Goblin Sapper Charge self-hit crash. Native and web error reports group aura-limit crashes consistently. Mage implementations remain excluded from Ret executables. No item records, stats, proc rates, Ret combat rules or protocols changed. Preserve reviewed native cache identities after exact paired-result proof, both Teebu and Quel'Shalla item-model revisions and cache exclusions, full qualified item-level 60 catalogue with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.",
+  "merged_commit": "6151e2f41c3d85849bb5795e3d9aa439cd7d6bab",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Only Teebu 1728 proc metadata/rate changed; exclude it from prior native identity, retain Quel Shalla exclusion and exact matching two-handed Ret results.",
+  "cacheCompatibilityReason": "Only excluded Mage Ignite and error-report grouping changed; exact paired Ret results and identical combat database support existing native identities. Teebu and Quel Shalla exclusions retained.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",

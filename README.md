@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.125**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.126**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.143 plus merged weapon-rate sweep, commit `aaab45686800cf22222f410ebe2aac91eb89aa3e`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.143 plus merged Ignite and error-report fix, commit `6151e2f41c3d85849bb5795e3d9aa439cd7d6bab`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -346,3 +346,6 @@ Beta124 promotes the incorporated Priest metrics source to stable WoWSims v1.0.1
 
 
 Beta125 incorporates official merged weapon-rate sweep #1817 at aaab45686800cf22222f410ebe2aac91eb89aa3e over stable WoWSims v1.0.143. Teebu's Blazing Longsword (1728), a one-handed weapon outside the two-handed Ret catalogue, changes from observed 1.9 to 1.95 PPM. A larger Claymore of Two Moons count supports its existing observed 1.95 PPM and independent outcome selection; its simulation model is unchanged. No new gear IDs, other stats, Ret two-handed mechanics or protocols changed. Assign Teebu a new item model revision and exclude it from old native cache identity, retaining the existing Quel'Shalla exclusion. Preserve exact matching Ret comparisons, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.
+
+
+Beta126 incorporates official merged Mage Ignite self-damage fix #1818 at 6151e2f41c3d85849bb5795e3d9aa439cd7d6bab over stable WoWSims v1.0.143. Fire Mage Ignite now triggers only against opponents, avoiding a Goblin Sapper Charge self-hit crash. Native and web error reports group aura-limit crashes consistently. Mage implementations remain excluded from Ret executables. No item records, stats, proc rates, Ret combat rules or protocols changed. Preserve reviewed native cache identities after exact paired-result proof, both Teebu and Quel'Shalla item-model revisions and cache exclusions, full qualified item-level 60 catalogue with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.
