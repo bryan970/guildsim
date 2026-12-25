@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.122**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.123**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.142, commit `1d3843a622ae1e580ffb50e8970e0f451e6d63bb`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.142 plus merged Priest metrics correction, commit `44b93251ed00ea124a97bd594558ca24acac310a`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -337,3 +337,6 @@ Beta121 promotes the already incorporated database to stable WoWSims v1.0.141 an
 
 
 Beta122 promotes already incorporated official source 1d3843a622ae1e580ffb50e8970e0f451e6d63bb to stable WoWSims v1.0.142. Actual, merged and stable source pins agree. No new source, item records, stats, proc rates, rotation, combat rules or protocol changes. Preserve existing bindings and reviewed native cache identities after rebuilding and verifying identical executable bytes. Keep item level 60 with retained exceptions, the full qualified Ret catalogue, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.
+
+
+Beta123 includes official merged Priest shielding metrics #1618 at 44b93251ed00ea124a97bd594558ca24acac310a over stable WoWSims v1.0.142. Power Word: Shield and Divine Aegis credit each shield's whole strength, including replacement over an unused shield. The shared RecordShielding change is a comment only. Priest implementations remain outside the Ret-only executables. No item records, stats, proc rates, Ret mechanics or protocols changed. Preserve reviewed native cache identities after exact paired-result proof, the Quel'Shalla exclusion, item-level 60 qualification with explicit exceptions, equal enchants, fishing exclusions, fixed references, full qualified catalogue and personal setup. Activate through the idle helper; manual /reload.
