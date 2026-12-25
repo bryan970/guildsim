@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `44b93251ed00ea124a97bd594558ca24acac310a` (stable v1.0.142 plus merged Priest metrics correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `25155f9f77286e968fb11f8e8ad091abaed2f303` (stable v1.0.143 plus merged website and release tooling). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 44b93251ed00ea124a97bd594558ca24acac310a. ENGINE_RELEASE_COMMIT is 1d3843a622ae1e580ffb50e8970e0f451e6d63bb, the official stable v1.0.142 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 25155f9f77286e968fb11f8e8ad091abaed2f303. ENGINE_RELEASE_COMMIT is 44b93251ed00ea124a97bd594558ca24acac310a, the official stable v1.0.143 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -303,3 +303,6 @@ Beta122 promotes already incorporated official source 1d3843a622ae1e580ffb50e897
 
 
 Beta123 includes official merged Priest shielding metrics #1618 at 44b93251ed00ea124a97bd594558ca24acac310a over stable WoWSims v1.0.142. Power Word: Shield and Divine Aegis credit each shield's whole strength, including replacement over an unused shield. The shared RecordShielding change is a comment only. Priest implementations remain outside the Ret-only executables. No item records, stats, proc rates, Ret mechanics or protocols changed. Preserve reviewed native cache identities after exact paired-result proof, the Quel'Shalla exclusion, item-level 60 qualification with explicit exceptions, equal enchants, fishing exclusions, fixed references, full qualified catalogue and personal setup. Activate through the idle helper; manual /reload.
+
+
+Beta124 promotes the incorporated Priest metrics source to stable WoWSims v1.0.143 and adds official merged release-version calculation #1815 and website spinner clipping #1816 at 25155f9f77286e968fb11f8e8ad091abaed2f303. These upstream workflow and website changes are outside the GuildSim helper runtime. Native source, item records, stats, proc rates, Ret combat rules and protocols are unchanged from beta123. Rebuild and verify all three native executables are byte-identical; retain reviewed cache identities and changed-item exclusions. Preserve the complete qualified item-level 60 Ret catalogue with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.
