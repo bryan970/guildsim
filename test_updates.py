@@ -17,9 +17,11 @@ HERE=Path(__file__).parent
 class UpdateTests(unittest.TestCase):
     def test_upstream_check_is_cached_metadata_only(self):
         calls=[]
+        parts=h.ENGINE_VERSION.lstrip('v').split('.')
+        future='v'+'.'.join(parts[:-1]+[str(int(parts[-1])+1)])
         def fetch(url,limit):
             calls.append(url)
-            return json.dumps({'object':{'sha':h.ENGINE_MERGED_COMMIT}} if '/git/ref/' in url else {'tag_name':'v1.0.100'}).encode()
+            return json.dumps({'object':{'sha':h.ENGINE_MERGED_COMMIT}} if '/git/ref/' in url else {'tag_name':future}).encode()
         first=u.upstream_release(h.BASE,self.state,fetcher=fetch,now=100000)
         self.assertTrue(first['newer']);self.assertEqual(first['installed'],h.ENGINE_VERSION)
         second=u.upstream_release(h.BASE,self.state,fetcher=fetch,now=100001)
@@ -29,8 +31,9 @@ class UpdateTests(unittest.TestCase):
         result=u.upstream_release(h.BASE,self.state,fetcher=lambda *a:b'not json',now=100000)
         self.assertEqual(result['status'],'unavailable')
     def test_upstream_numeric_order_and_invalid_tags(self):
+        h.save(self.root/'manifest.json',{'engineVersion':'v1.0.99'})
         for tag,newer in [('v1.0.100',True),('v1.0.4',False),('v1.0.5',False)]:
-            result=u.upstream_release(h.BASE,self.state,force=True,fetcher=lambda url,*a:json.dumps({'object':{'sha':h.ENGINE_MERGED_COMMIT}} if '/git/ref/' in url else {'tag_name':tag}).encode(),now=100000)
+            result=u.upstream_release(self.root,self.state,force=True,fetcher=lambda url,*a:json.dumps({'object':{'sha':h.ENGINE_MERGED_COMMIT}} if '/git/ref/' in url else {'tag_name':tag}).encode(),now=100000)
             self.assertEqual(result['newer'],newer)
         result=u.upstream_release(h.BASE,self.state,force=True,fetcher=lambda *a:b'{"tag_name":"../../bad"}',now=100000)
         self.assertEqual(result['status'],'unavailable')

@@ -65,6 +65,15 @@ class WeaponCatalogTests(unittest.TestCase):
                 bulk_bridge.refine({},character,changed,[job('a',1)],root/'third')
                 self.assertEqual(seen[-1],[1])
                 self.assertNotEqual(baseline_paths[-1],old_baseline)
+                suffix_job=job('suffix',2)
+                suffix_job['equipment']['items'][0]['randomSuffix']=7
+                provenance.write_text(json.dumps({'itemModelRevisions':{'2:7':'first'}}))
+                bulk_bridge.refine({},character,scenario,[job('a',1),suffix_job],root/'suffix')
+                calls=len(seen)
+                provenance.write_text(json.dumps({'itemModelRevisions':{'2:7':'second'}}))
+                bulk_bridge.refine({},character,scenario,[job('a',1),suffix_job],root/'suffix')
+                self.assertEqual(len(seen),calls+1)
+                self.assertEqual(seen[-1],[2])
 
     def test_bulk_refinement_keeps_its_precision_floor_with_short_weight_runs(self):
         import bulk_bridge
@@ -130,6 +139,14 @@ class ItemSlotPayloadTests(unittest.TestCase):
 
 
 class ExhaustiveCatalogTests(unittest.TestCase):
+    def test_suffix_combat_stats_survive_the_unit_stats_database_migration(self):
+        from gear_policy import viable_ret
+        item={'id':101,'scalingOptions':{'0':{'stats':{'2':15},'ilvl':60}}}
+        for shape in ({'stats':[12]}, {'unitStats':{'stats':[12],'apiVersion':5}}):
+            self.assertTrue(viable_ret(item,7,{7:shape}))
+        for shape in ({'stats':[0,0,12]}, {'unitStats':{'stats':[0,0,12],'apiVersion':5}}):
+            self.assertFalse(viable_ret(item,7,{7:shape}))
+
     def test_item_level_floor_keeps_equipped_targets_unknown_levels_and_higher_raid_gear(self):
         from gear_policy import qualified_item_level
         def item(level,ident=1,name='Combat item'):

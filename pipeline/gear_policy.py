@@ -66,7 +66,8 @@ def viable_ret(item,suffix=0,suffixes=None):
         if any(float(stats.get(str(k),stats.get(k,0)) or 0)>0 for k in RET_STATS):return True
         if scale.get('mobTypeStats'):return True
         if scale.get('weaponDamageMax',0)>0:return True
-    values=(suffixes or {}).get(int(suffix),{}).get('stats',[])
+    row=(suffixes or {}).get(int(suffix),{})
+    values=row.get('unitStats',row).get('stats',[])
     if any(v>0 for k,v in enumerate(values) if k in RET_STATS):return True
     # Missing stats are unknown, not evidence that an effect item is useless.
     return not scales

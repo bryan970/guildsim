@@ -90,7 +90,8 @@ def refine(config, character, scenario, jobs, work, before_batch=None, after_bat
     provenance=BASE/'provenance.json'
     revisions=json.loads(provenance.read_text(encoding='utf-8')).get('itemModelRevisions',{}) if provenance.exists() else {}
     def changed_models(equipment_sets):
-        ids={str(item.get('id',0)) for equipment in equipment_sets for item in equipment.get('items',[])}
+        ids={key for equipment in equipment_sets for item in equipment.get('items',[])
+             for key in (str(item.get('id',0)),f"{item.get('id',0)}:{item.get('randomSuffix',0)}")}
         return [[item_id,revisions[item_id]] for item_id in sorted(ids & revisions.keys())]
     baseline_gear=[player.get('equipment',{}) for party in template['raid']['parties'] for player in party['players']]
     context_data=[PAIR_POLICY,template]

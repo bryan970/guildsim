@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "87d2dfa9391172802892875b7555adf9679f7793",
-  "release_tag": "v1.0.90",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.90",
-  "guildRelease": "0.2.0-beta.116",
-  "base_release_commit": "c0ee17347e9801734a189a84707452f70bae1349",
-  "patchDescription": "Beta116 limits automatic Ret equipment and two-handed weapon candidates to item level 60 or higher. Equipped items, explicit farming targets, queued comparisons and fixed reference items remain eligible below that floor. Every qualifying item keeps final native precision, equal enchants, selected ring placement and uncertainty labels. Reuse completed comparisons and retain historical caches. The sim engine remains the validated beta114 source at 87d2dfa9391172802892875b7555adf9679f7793. The beta115 protocol migration is archived locally and deferred, with its failed gate and rejected baseline change preserved. This release changes catalogue qualification only.",
-  "merged_commit": "87d2dfa9391172802892875b7555adf9679f7793",
+  "upstream_commit": "81ff9b7f08928f05adc89a037d4101682f432475",
+  "release_tag": "v1.0.139",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.139",
+  "guildRelease": "0.2.0-beta.117",
+  "base_release_commit": "81ff9b7f08928f05adc89a037d4101682f432475",
+  "patchDescription": "Beta117 integrates official WoWSims v1.0.139. Includes current raid/world gear and source corrections, observed Right Tusk of Umbrinoth Demon-only 1.75 PPM model, corrected weapon proc rates and conditional item stats. Shadow Oil, Frost Oil and Dragonbreath Chili no longer scale with spell power; Oil of Immolation resets melee swings. Preset consumes and phase-one Ret gear are refreshed without changing personal talents, gear or consumables. Protocol validation uses the actual installed schema and prior deployment version. Preserve minimum item level 60, retained exceptions, equal enchants, full qualified catalogue, selected ring slots, uncertainty labels and all historical caches. Broad native changes require new comparison identities.",
+  "merged_commit": "81ff9b7f08928f05adc89a037d4101682f432475",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,29 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "nativeCacheCompatibility": {
-    "retlocal.exe": {
-      "identitySha256": "8aee04007ee05c816446ee1e00b89d46376e47bf0d43738f3fab5e90b01dca2b",
-      "executableSha256": "062482682b6c82e1c2b01e7b3b0711c2cf87361059e7feb18b43480ab6c5ad69",
-      "requiresUnspecifiedAreas": true,
-      "excludedItemIds": [
-        278613,
-        278946,
-        12592
-      ]
-    },
-    "retbulk.exe": {
-      "identitySha256": "f58b4b86eb7bda8bdb805b2c7514c388fb40b16a4aeb761c6ccaeca9d7d21de9",
-      "executableSha256": "fc024f2b60774a1cf8e5075c17bb5f71da40f8b84439f7a5691e9d1a49b2904e",
-      "requiresUnspecifiedAreas": true,
-      "excludedItemIds": [
-        278613,
-        278946,
-        12592
-      ]
-    }
-  },
-  "cacheCompatibilityReason": "Only catalogue qualification changes. The official engine source, protocols and mechanics match beta114. Preserve all reviewed cache guards and Blackblade revisions.",
+  "cacheCompatibilityReason": "Native mechanics and gear have changed. Preserve historical cache files; recompute under the new native engine identity.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1"
   }

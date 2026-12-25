@@ -27,7 +27,8 @@ def main():
         r=rows[k];item=db[r['id']];scale=item['scalingOptions']['0'];stats=scale.get('stats',{})
         result=sum(v*ep[int(i)] for i,v in stats.items() if int(i)<len(ep))
         if r['random_suffix']:
-            result+=sum(v*ep[i]*scale.get('randPropPoints',0)/10000 for i,v in enumerate(suffix[r['random_suffix']]['stats']) if i<len(ep))
+            suffix_row=suffix[r['random_suffix']]
+            result+=sum(v*ep[i]*scale.get('randPropPoints',0)/10000 for i,v in enumerate(suffix_row.get('unitStats',suffix_row).get('stats',[])) if i<len(ep))
         ps=item.get('pseudoStats',[])
         for indexes,multiplier,stat in [([12,13,24],10,17),([14,15,25],14,18),([27],10,21)]:
             result+=max([ps[i] if i<len(ps) else 0 for i in indexes])*multiplier*ep[stat]
