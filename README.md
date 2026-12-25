@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.129**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.130**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.145, commit `9cb908d22f83f4f351e417b5a84036f649efa7d7`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.145 plus merged set and pet updates, commit `f93a49063371fca6ffd103c916e86085a5de4e9d`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -358,3 +358,6 @@ Beta128 incorporates official merged Stalvan's Reaper rate correction #1819 at 9
 
 
 Beta129 promotes already incorporated official source 9cb908d22f83f4f351e417b5a84036f649efa7d7 to stable WoWSims v1.0.145. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, rotation, combat rules or protocol changes from beta128. Stalvan proc metadata and its missing-effect warning remain as reviewed. Rebuild and verify all three native executables are byte-identical, retaining reviewed cache identities and Stalvan, Teebu and Quel Shalla exclusions and model revisions. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.
+
+
+Beta130 incorporates official merged pet inheritance #1820 and set-bonus rates #1821 at f93a49063371fca6ffd103c916e86085a5de4e9d over stable WoWSims v1.0.145. Hunter tamed pets and Warlock demons inherit owner haste rating; these class implementations remain excluded from Ret executables and shared core pet logic is unchanged. Rotmender's Raiment gains its measured 1.6 cast-time PPM five-piece healing-over-time implementation with a two-second cooldown; its missing-effect warning is removed. Embrace of the Viper gains measured 0.95 PPM evidence but its stun remains unimplemented and labeled. Matron's Call reuses an equivalent heal-landing helper. No new item IDs, equipment stats, Ret damage rules or protocols changed. Give all five Rotmender pieces a new model revision and exclude them from reviewed native cache identity, retaining Stalvan, Teebu and Quel'Shalla revisions and exclusions. Verify unchanged Ret paired results and changed-set cache isolation. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.

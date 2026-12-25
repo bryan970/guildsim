@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `9cb908d22f83f4f351e417b5a84036f649efa7d7` (stable v1.0.145). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `f93a49063371fca6ffd103c916e86085a5de4e9d` (stable v1.0.145 plus merged set and pet updates). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 9cb908d22f83f4f351e417b5a84036f649efa7d7. ENGINE_RELEASE_COMMIT is 9cb908d22f83f4f351e417b5a84036f649efa7d7, the official stable v1.0.145 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are f93a49063371fca6ffd103c916e86085a5de4e9d. ENGINE_RELEASE_COMMIT is 9cb908d22f83f4f351e417b5a84036f649efa7d7, the official stable v1.0.145 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -321,3 +321,6 @@ Beta128 incorporates official merged Stalvan's Reaper rate correction #1819 at 9
 
 
 Beta129 promotes already incorporated official source 9cb908d22f83f4f351e417b5a84036f649efa7d7 to stable WoWSims v1.0.145. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, rotation, combat rules or protocol changes from beta128. Stalvan proc metadata and its missing-effect warning remain as reviewed. Rebuild and verify all three native executables are byte-identical, retaining reviewed cache identities and Stalvan, Teebu and Quel Shalla exclusions and model revisions. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.
+
+
+Beta130 incorporates official merged pet inheritance #1820 and set-bonus rates #1821 at f93a49063371fca6ffd103c916e86085a5de4e9d over stable WoWSims v1.0.145. Hunter tamed pets and Warlock demons inherit owner haste rating; these class implementations remain excluded from Ret executables and shared core pet logic is unchanged. Rotmender's Raiment gains its measured 1.6 cast-time PPM five-piece healing-over-time implementation with a two-second cooldown; its missing-effect warning is removed. Embrace of the Viper gains measured 0.95 PPM evidence but its stun remains unimplemented and labeled. Matron's Call reuses an equivalent heal-landing helper. No new item IDs, equipment stats, Ret damage rules or protocols changed. Give all five Rotmender pieces a new model revision and exclude them from reviewed native cache identity, retaining Stalvan, Teebu and Quel'Shalla revisions and exclusions. Verify unchanged Ret paired results and changed-set cache isolation. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.

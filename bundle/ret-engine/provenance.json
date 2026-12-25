@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "9cb908d22f83f4f351e417b5a84036f649efa7d7",
+  "upstream_commit": "f93a49063371fca6ffd103c916e86085a5de4e9d",
   "release_tag": "v1.0.145",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.145",
-  "guildRelease": "0.2.0-beta.129",
+  "guildRelease": "0.2.0-beta.130",
   "base_release_commit": "9cb908d22f83f4f351e417b5a84036f649efa7d7",
-  "patchDescription": "Beta129 promotes already incorporated official source 9cb908d22f83f4f351e417b5a84036f649efa7d7 to stable WoWSims v1.0.145. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, rotation, combat rules or protocol changes from beta128. Stalvan proc metadata and its missing-effect warning remain as reviewed. Rebuild and verify all three native executables are byte-identical, retaining reviewed cache identities and Stalvan, Teebu and Quel Shalla exclusions and model revisions. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.",
-  "merged_commit": "9cb908d22f83f4f351e417b5a84036f649efa7d7",
+  "patchDescription": "Beta130 incorporates official merged pet inheritance #1820 and set-bonus rates #1821 at f93a49063371fca6ffd103c916e86085a5de4e9d over stable WoWSims v1.0.145. Hunter tamed pets and Warlock demons inherit owner haste rating; these class implementations remain excluded from Ret executables and shared core pet logic is unchanged. Rotmender's Raiment gains its measured 1.6 cast-time PPM five-piece healing-over-time implementation with a two-second cooldown; its missing-effect warning is removed. Embrace of the Viper gains measured 0.95 PPM evidence but its stun remains unimplemented and labeled. Matron's Call reuses an equivalent heal-landing helper. No new item IDs, equipment stats, Ret damage rules or protocols changed. Give all five Rotmender pieces a new model revision and exclude them from reviewed native cache identity, retaining Stalvan, Teebu and Quel'Shalla revisions and exclusions. Verify unchanged Ret paired results and changed-set cache isolation. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.",
+  "merged_commit": "f93a49063371fca6ffd103c916e86085a5de4e9d",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,30 +19,45 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta128. Existing reviewed cache identities and all three changed-item exclusions retained.",
+  "cacheCompatibilityReason": "Rotmender healing five-piece is isolated by all five member revisions and baseline exclusions; exact paired Ret damage results match. Hunter/Warlock pet inheritance stays outside Ret executables, Matron helper is equivalent, and Viper stun stays unimplemented.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
     "1728": "teebu-observed-1p95ppm-ev0320-20261225-v1",
-    "934": "stalvan-measured-1p95ppm-ev0136-ev0339-20261225-v1"
+    "934": "stalvan-measured-1p95ppm-ev0136-ev0339-20261225-v1",
+    "271207": "rotmending-measured-1p6ppm-ev0341-20261225-v1",
+    "271214": "rotmending-measured-1p6ppm-ev0341-20261225-v1",
+    "286978": "rotmending-measured-1p6ppm-ev0341-20261225-v1",
+    "286979": "rotmending-measured-1p6ppm-ev0341-20261225-v1",
+    "286980": "rotmending-measured-1p6ppm-ev0341-20261225-v1"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "cfe560437067bee30c95528048de2c699e2e78bcaf1ba35b7f80e2f3c5c9f589",
-      "executableSha256": "062ab0d4b18bad05b10274e2c704a141027a55c7d11a9d72c4c43c2816715e63",
+      "executableSha256": "f3faaee5c23b9dbe027ba1f678bd6bc1f8f28865e68dfa353a8d338a5c4beeba",
       "excludedItemIds": [
         934,
         1728,
-        276786
+        271207,
+        271214,
+        276786,
+        286978,
+        286979,
+        286980
       ]
     },
     "retbulk.exe": {
       "identitySha256": "93ff8313120597b261d47cbeb040eae49f90769e39c4a444df51d7acd05e2d21",
-      "executableSha256": "3bdcb47993fbdaca982b7251fd2bcc2ae745c6f38786b0049ee61da29d2a0e02",
+      "executableSha256": "ea48103d8136edc26d72e12eb95f0fe262187820ea52eaaa83d8604cfa22fbdc",
       "excludedItemIds": [
         934,
         1728,
-        276786
+        271207,
+        271214,
+        276786,
+        286978,
+        286979,
+        286980
       ]
     }
   }
