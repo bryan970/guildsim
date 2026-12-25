@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "f75130156d76a39c8fadfc4017c2304af0a8b732",
+  "upstream_commit": "e67665420dcfccee6cfaf5d0bd233521c9fffd30",
   "release_tag": "v1.0.140",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.140",
-  "guildRelease": "0.2.0-beta.119",
+  "guildRelease": "0.2.0-beta.120",
   "base_release_commit": "4b82871818aac47f9f29cd9bcafd3858acb97c97",
-  "patchDescription": "Beta119 promotes stable WoWSims v1.0.140 and incorporates official merged Quel'Shalla model #1812. The one-handed sword now has an observed 2 PPM Avatar of Vengeance model, based on one warrior; the rate remains provisional. No new gear, item stats, protocols or Ret two-handed mechanics changed. Preserve all qualified Ret results with native runtime proof and exclude item 276786 from old cache compatibility. Keep item level 60, retained exceptions, equal enchants, fishing exclusions, reference trinkets and personal choices. Wait for active comparisons before installation; use manual /reload.",
-  "merged_commit": "f75130156d76a39c8fadfc4017c2304af0a8b732",
+  "patchDescription": "Beta120 incorporates official merged database refresh #1814 for game build 1.60.1.71619, hotfixes as of December 25, over stable WoWSims v1.0.140. Adds Scarlet Judge's Mace (284072) and its Scarlet Judge drop source in Western Plaguelands. This is an item-level 62 one-handed mace, outside the two-handed Ret weapon catalogue. Existing item stats, proc models, native mechanics and protocols are unchanged. Preserve the observed Quel'Shalla model and its cache exclusion, all qualified Ret results, item level 60, retained exceptions, equal enchants, fishing exclusions, fixed references and personal choices. Install only when comparisons are idle; use manual /reload.",
+  "merged_commit": "e67665420dcfccee6cfaf5d0bd233521c9fffd30",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Unchanged Ret combat results remain reusable; newly modeled Quel Shalla comparisons use a new item revision and native identity.",
+  "cacheCompatibilityReason": "Existing combat records and implementations unchanged; new one-handed mace excluded from the personal two-handed catalogue. Preserve the prior changed-weapon exclusion.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1"
@@ -27,14 +27,14 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "cfe560437067bee30c95528048de2c699e2e78bcaf1ba35b7f80e2f3c5c9f589",
-      "executableSha256": "0312d453402602bf276064908625bedaaee142bf8276b9baa36fb805f634971b",
+      "executableSha256": "e3763aa54b124b870a56f11536553033b29c7a37f68a95ce925327770e6156cf",
       "excludedItemIds": [
         276786
       ]
     },
     "retbulk.exe": {
       "identitySha256": "93ff8313120597b261d47cbeb040eae49f90769e39c4a444df51d7acd05e2d21",
-      "executableSha256": "80de05f1a78a168c4f343773315aaf2e347e9905e6cd44dca0ab2b02490617a6",
+      "executableSha256": "88eab35e4abce530dd2996ffdc46ce2b6147b8e2c55d5e98b15c0677fd74021e",
       "excludedItemIds": [
         276786
       ]

@@ -269,3 +269,6 @@ Beta118 incorporates official merged raid-source correction #1811 over stable v1
 
 
 Beta119 promotes stable WoWSims v1.0.140 and incorporates official merged Quel'Shalla model #1812. The one-handed sword now has an observed 2 PPM Avatar of Vengeance model, based on one warrior; the rate remains provisional. No new gear, item stats, protocols or Ret two-handed mechanics changed. Preserve all qualified Ret results with native runtime proof and exclude item 276786 from old cache compatibility. Keep item level 60, retained exceptions, equal enchants, fishing exclusions, reference trinkets and personal choices. Wait for active comparisons before installation; use manual /reload.
+
+
+Beta120 incorporates official merged database refresh #1814 for game build 1.60.1.71619, hotfixes as of December 25, over stable WoWSims v1.0.140. Adds Scarlet Judge's Mace (284072) and its Scarlet Judge drop source in Western Plaguelands. This is an item-level 62 one-handed mace, outside the two-handed Ret weapon catalogue. Existing item stats, proc models, native mechanics and protocols are unchanged. Preserve the observed Quel'Shalla model and its cache exclusion, all qualified Ret results, item level 60, retained exceptions, equal enchants, fishing exclusions, fixed references and personal choices. Install only when comparisons are idle; use manual /reload.
