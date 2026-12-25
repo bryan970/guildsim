@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `6151e2f41c3d85849bb5795e3d9aa439cd7d6bab` (stable v1.0.144). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `9cb908d22f83f4f351e417b5a84036f649efa7d7` (stable v1.0.144 plus merged Stalvan rate correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 6151e2f41c3d85849bb5795e3d9aa439cd7d6bab. ENGINE_RELEASE_COMMIT is 6151e2f41c3d85849bb5795e3d9aa439cd7d6bab, the official stable v1.0.144 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 9cb908d22f83f4f351e417b5a84036f649efa7d7. ENGINE_RELEASE_COMMIT is 6151e2f41c3d85849bb5795e3d9aa439cd7d6bab, the official stable v1.0.144 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -315,3 +315,6 @@ Beta126 incorporates official merged Mage Ignite self-damage fix #1818 at 6151e2
 
 
 Beta127 promotes already incorporated official source 6151e2f41c3d85849bb5795e3d9aa439cd7d6bab to stable WoWSims v1.0.144. Actual, merged and stable source pins agree. No new source, item records, stats, proc rates, rotation, combat rules or protocol changes from beta126. Rebuild and verify all three native executables are byte-identical, retaining reviewed native cache identities and both Teebu and Quel Shalla exclusions. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.
+
+
+Beta128 incorporates official merged Stalvan's Reaper rate correction #1819 at 9cb908d22f83f4f351e417b5a84036f649efa7d7 over stable WoWSims v1.0.144. Item 934 changes from measured 1.25 to 1.95 PPM after excluding hits blocked by stronger class attack-power debuffs, supported by 1,470 procs on 15,708 rolling hits. This item-level 37 one-handed axe remains outside the qualified two-handed Ret catalogue. The change updates database proc metadata; it adds no combat implementation or new items. No Ret combat rules, other stats or protocols changed. Preserve partial-model labels, assign a Stalvan item-model revision and exclude it from prior native cache identity alongside Teebu and Quel'Shalla. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.

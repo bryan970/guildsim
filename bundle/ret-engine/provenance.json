@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "6151e2f41c3d85849bb5795e3d9aa439cd7d6bab",
+  "upstream_commit": "9cb908d22f83f4f351e417b5a84036f649efa7d7",
   "release_tag": "v1.0.144",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.144",
-  "guildRelease": "0.2.0-beta.127",
+  "guildRelease": "0.2.0-beta.128",
   "base_release_commit": "6151e2f41c3d85849bb5795e3d9aa439cd7d6bab",
-  "patchDescription": "Beta127 promotes already incorporated official source 6151e2f41c3d85849bb5795e3d9aa439cd7d6bab to stable WoWSims v1.0.144. Actual, merged and stable source pins agree. No new source, item records, stats, proc rates, rotation, combat rules or protocol changes from beta126. Rebuild and verify all three native executables are byte-identical, retaining reviewed native cache identities and both Teebu and Quel Shalla exclusions. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.",
-  "merged_commit": "6151e2f41c3d85849bb5795e3d9aa439cd7d6bab",
+  "patchDescription": "Beta128 incorporates official merged Stalvan's Reaper rate correction #1819 at 9cb908d22f83f4f351e417b5a84036f649efa7d7 over stable WoWSims v1.0.144. Item 934 changes from measured 1.25 to 1.95 PPM after excluding hits blocked by stronger class attack-power debuffs, supported by 1,470 procs on 15,708 rolling hits. This item-level 37 one-handed axe remains outside the qualified two-handed Ret catalogue. The change updates database proc metadata; it adds no combat implementation or new items. No Ret combat rules, other stats or protocols changed. Preserve partial-model labels, assign a Stalvan item-model revision and exclude it from prior native cache identity alongside Teebu and Quel'Shalla. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.",
+  "merged_commit": "9cb908d22f83f4f351e417b5a84036f649efa7d7",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,25 +19,28 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta126. Existing reviewed cache identities and both changed-item exclusions retained.",
+  "cacheCompatibilityReason": "Only Stalvan 934 proc metadata changed, with no combat implementation added. Exclude it from prior identity alongside Teebu and Quel Shalla; two-handed Ret paired results match exactly.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
-    "1728": "teebu-observed-1p95ppm-ev0320-20261225-v1"
+    "1728": "teebu-observed-1p95ppm-ev0320-20261225-v1",
+    "934": "stalvan-measured-1p95ppm-ev0136-ev0339-20261225-v1"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "cfe560437067bee30c95528048de2c699e2e78bcaf1ba35b7f80e2f3c5c9f589",
-      "executableSha256": "827781aa491417c9ec853214ff04e6fb283d2fe781c9806da3be53c7054537d8",
+      "executableSha256": "062ab0d4b18bad05b10274e2c704a141027a55c7d11a9d72c4c43c2816715e63",
       "excludedItemIds": [
+        934,
         1728,
         276786
       ]
     },
     "retbulk.exe": {
       "identitySha256": "93ff8313120597b261d47cbeb040eae49f90769e39c4a444df51d7acd05e2d21",
-      "executableSha256": "4d36d75a2cf676a96c94596998b1a3442a633bf8de398cbc695382f8be5cbd6f",
+      "executableSha256": "3bdcb47993fbdaca982b7251fd2bcc2ae745c6f38786b0049ee61da29d2a0e02",
       "excludedItemIds": [
+        934,
         1728,
         276786
       ]

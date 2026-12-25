@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.127**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.128**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.144, commit `6151e2f41c3d85849bb5795e3d9aa439cd7d6bab`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.144 plus merged Stalvan rate correction, commit `9cb908d22f83f4f351e417b5a84036f649efa7d7`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -352,3 +352,6 @@ Beta126 incorporates official merged Mage Ignite self-damage fix #1818 at 6151e2
 
 
 Beta127 promotes already incorporated official source 6151e2f41c3d85849bb5795e3d9aa439cd7d6bab to stable WoWSims v1.0.144. Actual, merged and stable source pins agree. No new source, item records, stats, proc rates, rotation, combat rules or protocol changes from beta126. Rebuild and verify all three native executables are byte-identical, retaining reviewed native cache identities and both Teebu and Quel Shalla exclusions. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.
+
+
+Beta128 incorporates official merged Stalvan's Reaper rate correction #1819 at 9cb908d22f83f4f351e417b5a84036f649efa7d7 over stable WoWSims v1.0.144. Item 934 changes from measured 1.25 to 1.95 PPM after excluding hits blocked by stronger class attack-power debuffs, supported by 1,470 procs on 15,708 rolling hits. This item-level 37 one-handed axe remains outside the qualified two-handed Ret catalogue. The change updates database proc metadata; it adds no combat implementation or new items. No Ret combat rules, other stats or protocols changed. Preserve partial-model labels, assign a Stalvan item-model revision and exclude it from prior native cache identity alongside Teebu and Quel'Shalla. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install when idle; manual /reload.
