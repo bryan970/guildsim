@@ -278,3 +278,6 @@ Beta121 promotes the already incorporated database to stable WoWSims v1.0.141 an
 
 
 For SIML language-server tests, the isolated source needs its authentic official Git HEAD. The compare command reads git show HEAD for a saved rotation. An extracted archive can inherit an unrelated parent repository and fail before the stubbed simulator is reached. Fetch the exact candidate commit into the isolated checkout and set its index and HEAD without changing working files or tests. Protocol validation still uses the actual installed prior source and deployed version, never the candidate as its own baseline.
+
+
+Beta122 promotes already incorporated official source 1d3843a622ae1e580ffb50e8970e0f451e6d63bb to stable WoWSims v1.0.142. Actual, merged and stable source pins agree. No new source, item records, stats, proc rates, rotation, combat rules or protocol changes. Preserve existing bindings and reviewed native cache identities after rebuilding and verifying identical executable bytes. Keep item level 60 with retained exceptions, the full qualified Ret catalogue, equal enchants, fishing exclusions, fixed references, uncertainty labels and personal setup. Install through the idle helper; manual /reload.
