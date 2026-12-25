@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `81ff9b7f08928f05adc89a037d4101682f432475` (stable v1.0.139 plus merged proc display metadata). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `4b82871818aac47f9f29cd9bcafd3858acb97c97` (stable v1.0.139 plus merged raid-source correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 81ff9b7f08928f05adc89a037d4101682f432475. ENGINE_RELEASE_COMMIT remains 81ff9b7f08928f05adc89a037d4101682f432475, the official stable v1.0.139 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 4b82871818aac47f9f29cd9bcafd3858acb97c97. ENGINE_RELEASE_COMMIT remains 81ff9b7f08928f05adc89a037d4101682f432475, the official stable v1.0.139 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -282,3 +282,6 @@ Beta116 limits automatic Ret equipment and two-handed weapon candidates to item 
 
 
 Beta117 integrates official WoWSims v1.0.139. Includes current raid/world gear and source corrections, observed Right Tusk of Umbrinoth Demon-only 1.75 PPM model, corrected weapon proc rates and conditional item stats. Shadow Oil, Frost Oil and Dragonbreath Chili no longer scale with spell power; Oil of Immolation resets melee swings. Preset consumes and phase-one Ret gear are refreshed without changing personal talents, gear or consumables. Protocol validation uses the actual installed schema and prior deployment version. Preserve minimum item level 60, retained exceptions, equal enchants, full qualified catalogue, selected ring slots, uncertainty labels and all historical caches. Broad native changes require new comparison identities.
+
+
+Beta118 incorporates official merged raid-source correction #1811 over stable v1.0.139: Worldbreaker Belt is confirmed to drop from Umbrinoth in the Barrow Deeps. No new gear IDs, stat changes, proc changes, rotation changes or protocol changes. Preserve all personal setup and full qualified catalogue choices. Reviewed native cache compatibility retains existing results; rebuild published headers with the current source provenance. Install only when the active comparisons are idle and retain manual /reload.

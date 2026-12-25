@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.117**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.118**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -322,3 +322,6 @@ Beta116 limits automatic Ret equipment and two-handed weapon candidates to item 
 
 
 Beta117 integrates official WoWSims v1.0.139. Includes current raid/world gear and source corrections, observed Right Tusk of Umbrinoth Demon-only 1.75 PPM model, corrected weapon proc rates and conditional item stats. Shadow Oil, Frost Oil and Dragonbreath Chili no longer scale with spell power; Oil of Immolation resets melee swings. Preset consumes and phase-one Ret gear are refreshed without changing personal talents, gear or consumables. Protocol validation uses the actual installed schema and prior deployment version. Preserve minimum item level 60, retained exceptions, equal enchants, full qualified catalogue, selected ring slots, uncertainty labels and all historical caches. Broad native changes require new comparison identities.
+
+
+Beta118 incorporates official merged raid-source correction #1811 over stable v1.0.139: Worldbreaker Belt is confirmed to drop from Umbrinoth in the Barrow Deeps. No new gear IDs, stat changes, proc changes, rotation changes or protocol changes. Preserve all personal setup and full qualified catalogue choices. Reviewed native cache compatibility retains existing results; rebuild published headers with the current source provenance. Install only when the active comparisons are idle and retain manual /reload.
