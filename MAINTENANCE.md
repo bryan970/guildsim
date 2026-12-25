@@ -266,3 +266,6 @@ Beta117 integrates official WoWSims v1.0.139. Includes current raid/world gear a
 
 
 Beta118 incorporates official merged raid-source correction #1811 over stable v1.0.139: Worldbreaker Belt is confirmed to drop from Umbrinoth in the Barrow Deeps. No new gear IDs, stat changes, proc changes, rotation changes or protocol changes. Preserve all personal setup and full qualified catalogue choices. Reviewed native cache compatibility retains existing results; rebuild published headers with the current source provenance. Install only when the active comparisons are idle and retain manual /reload.
+
+
+Beta119 promotes stable WoWSims v1.0.140 and incorporates official merged Quel'Shalla model #1812. The one-handed sword now has an observed 2 PPM Avatar of Vengeance model, based on one warrior; the rate remains provisional. No new gear, item stats, protocols or Ret two-handed mechanics changed. Preserve all qualified Ret results with native runtime proof and exclude item 276786 from old cache compatibility. Keep item level 60, retained exceptions, equal enchants, fishing exclusions, reference trinkets and personal choices. Wait for active comparisons before installation; use manual /reload.
