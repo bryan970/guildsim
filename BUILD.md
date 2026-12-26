@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f` (stable v1.0.149). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `eb7412416da8d304f0883ad8951f788589572192` (stable v1.0.149 plus merged website test tooling). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f. ENGINE_RELEASE_COMMIT is a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f, the official stable v1.0.149 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are eb7412416da8d304f0883ad8951f788589572192. ENGINE_RELEASE_COMMIT is a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f, the official stable v1.0.149 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -345,3 +345,6 @@ Beta136 incorporates official merged website wrapping fix #1827 at a281b2b11af0f
 
 
 Beta137 promotes already incorporated official source a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f to stable WoWSims v1.0.149. Actual, merged and stable source pins agree. No source, item database, equipment stats, proc, Ret rotation or protocol changes from beta136. All three native engines must rebuild byte-identically. Preserve Matron helpful-cast and Rotmender Vigil-heal model revisions, all prior model limits and nine baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty, personal setup and reusable caches. Install through the idle helper; manual /reload.
+
+
+Beta138 incorporates official merged Vitest SIML cache fix #1829 at eb7412416da8d304f0883ad8951f788589572192 over stable WoWSims v1.0.149. The website Vite plugin keeps bare .siml modules out of Vitest disk caching so included gear, rotations, name tables and the Go reader are read again; raw-query imports keep normal behavior. Upstream updates its plugin test and UI verification guidance. These website build/test tools are excluded from GuildSim. No item database, equipment stats, spell store, native combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta137 byte-for-byte. Preserve every model revision, model limit and nine baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty, setup and reusable caches. Install when idle; manual /reload.

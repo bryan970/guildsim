@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-26",
-  "sourceCommit": "a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f",
-  "mergedCommit": "a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f",
+  "sourceCommit": "eb7412416da8d304f0883ad8951f788589572192",
+  "mergedCommit": "eb7412416da8d304f0883ad8951f788589572192",
   "verifiedHotfixCommit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
   "status": "Official raid source correction retained; verified PR1522 and Justice records preserved."
 }

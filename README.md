@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.137**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.138**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.149, commit `a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.149 plus merged website test tooling, commit `eb7412416da8d304f0883ad8951f788589572192`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -382,3 +382,6 @@ Beta136 incorporates official merged website wrapping fix #1827 at a281b2b11af0f
 
 
 Beta137 promotes already incorporated official source a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f to stable WoWSims v1.0.149. Actual, merged and stable source pins agree. No source, item database, equipment stats, proc, Ret rotation or protocol changes from beta136. All three native engines must rebuild byte-identically. Preserve Matron helpful-cast and Rotmender Vigil-heal model revisions, all prior model limits and nine baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty, personal setup and reusable caches. Install through the idle helper; manual /reload.
+
+
+Beta138 incorporates official merged Vitest SIML cache fix #1829 at eb7412416da8d304f0883ad8951f788589572192 over stable WoWSims v1.0.149. The website Vite plugin keeps bare .siml modules out of Vitest disk caching so included gear, rotations, name tables and the Go reader are read again; raw-query imports keep normal behavior. Upstream updates its plugin test and UI verification guidance. These website build/test tools are excluded from GuildSim. No item database, equipment stats, spell store, native combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta137 byte-for-byte. Preserve every model revision, model limit and nine baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty, setup and reusable caches. Install when idle; manual /reload.
