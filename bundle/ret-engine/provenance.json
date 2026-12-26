@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "d54bd79991c3a364ec90a885d41c40a6c35e65d1",
-  "release_tag": "v1.0.151",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.151",
-  "guildRelease": "0.2.0-beta.141",
-  "base_release_commit": "d54bd79991c3a364ec90a885d41c40a6c35e65d1",
-  "patchDescription": "Beta141 promotes already incorporated official source d54bd79991c3a364ec90a885d41c40a6c35e65d1 to stable WoWSims v1.0.151. Actual, merged and stable source pins agree. No source, database, equipment stats, proc rates, Ret combat or protocol changes from beta140. All three engines rebuild byte-identically. Preserve the reviewed beta139 movement cache identity, every item revision, nine baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and reusable caches. Install through the idle helper. Keep manual /reload and the stale-export guard.",
-  "merged_commit": "d54bd79991c3a364ec90a885d41c40a6c35e65d1",
+  "upstream_commit": "a1e3125c121fe3d5fddd543d14f9ceec33ee354f",
+  "release_tag": "v1.0.152",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.152",
+  "guildRelease": "0.2.0-beta.142",
+  "base_release_commit": "a1e3125c121fe3d5fddd543d14f9ceec33ee354f",
+  "patchDescription": "Beta142 updates to official WoWSims v1.0.152 at a1e3125c121fe3d5fddd543d14f9ceec33ee354f. Jom Gabbar 23570 follows item swaps: its spell use requires the item equipped, swapping off removes its buff, and expired buffs cancel pending stack ticks. The spell ID remains 29602. RegisterActive delegates to the same item-ID lookup for other items. Warrior Fury rotation #1831 and website late-build reload prompt #1833 are excluded from GuildSim Ret. No gear IDs, equipment stats, proc rates, Ret rotation or protocols change. Add a Jom model revision and baseline exclusion while retaining every older revision and the beta139 movement cache boundary. Prove unaffected paired equality, changed-item recalculation and repeat cache reuse. Preserve full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Never simulate stale captures.",
+  "merged_commit": "a1e3125c121fe3d5fddd543d14f9ceec33ee354f",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta140. Existing reviewed cache identities and all nine changed-item exclusions retained.",
+  "cacheCompatibilityReason": "Jom Gabbar is isolated by its model revision and baseline exclusion. Unaffected comparisons retain the reviewed beta139 movement identity after paired equality and cache proof. All older revisions and exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -30,15 +30,17 @@
     "286978": "rotmending-vigil-heal-ev0341-20261226-v3",
     "286979": "rotmending-vigil-heal-ev0341-20261226-v3",
     "286980": "rotmending-vigil-heal-ev0341-20261226-v3",
-    "278551": "matron-helpful-casts-ev0307-20261226-v2"
+    "278551": "matron-helpful-casts-ev0307-20261226-v2",
+    "23570": "jom-gabbar-item-swap-1834-20261226-v1"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "3bc07dac92d22e7a01ebeded862d37c11efd686f5fa526e5c441b5a4974feeac",
-      "executableSha256": "240d24221c94e5bdb44b2f65c0572429a5584b36dcdcc0b0ff4490354d3c4cf9",
+      "executableSha256": "eeaf7291431d6192d0705022615172eab7024cea4ec1dfe5ddd4ca3b713d0e47",
       "excludedItemIds": [
         934,
         1728,
+        23570,
         271207,
         271214,
         276786,
@@ -50,10 +52,11 @@
     },
     "retbulk.exe": {
       "identitySha256": "1223a2fec3bbd300933f5ef14d8edf18171d8811386e1086f1358f187cf2844c",
-      "executableSha256": "3f78eb24e2a8c5f79fe5ba480220dae60154ad84fee2f50e5ee2863fed5a4209",
+      "executableSha256": "50130d30d816d975555b58b411e2d6b38472720e61e722de61b9a8d3e249c6f5",
       "excludedItemIds": [
         934,
         1728,
+        23570,
         271207,
         271214,
         276786,
