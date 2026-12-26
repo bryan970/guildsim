@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "9e7c8a1057810354a2d7fe293c2bf445fa80aa47",
-  "release_tag": "v1.0.147",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.147",
-  "guildRelease": "0.2.0-beta.134",
-  "base_release_commit": "a04b1478e8bd6305b8d318d51195fcb369f7fe2c",
-  "patchDescription": "Beta134 incorporates official merged Warrior website preset update #1824 at 9e7c8a1057810354a2d7fe293c2bf445fa80aa47 over stable WoWSims v1.0.147. Fury BiS gear and EP presets change, Arms/Fury preset gloves use Superior Strength, Fury two-handed presets are hidden, and the Warrior simple rotation uses the Fury preset for a two-handed weapon. These website-only Warrior files are excluded from GuildSim Ret. No item database, gear stats, spell store, native combat implementation, Ret rotation or protocol changes. All three rebuilt native executables must match beta133 byte-for-byte. Preserve measured Matron and Rotmender healing revisions, nine baseline exclusions, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, personal setup and reusable caches. Install through the idle helper; manual /reload.",
-  "merged_commit": "9e7c8a1057810354a2d7fe293c2bf445fa80aa47",
+  "upstream_commit": "43b90280a7fbe21ea500d5dff63a9db30649f2d4",
+  "release_tag": "v1.0.148",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.148",
+  "guildRelease": "0.2.0-beta.135",
+  "base_release_commit": "480555592b2c3dab75aebea594b1788938cd30dc",
+  "patchDescription": "Beta135 incorporates official Matron helpful-spell fixes #1823 and #1826 in stable WoWSims v1.0.148, plus merged Warrior Arms website presets #1825 at 43b90280a7fbe21ea500d5dff63a9db30649f2d4. Matron 278551 remains measured 4.65 cast-time PPM but now rolls helpful non-healing spells, Holy Shock's cast and heal, and each Light's Vigil heal. Ability casts do not roll. Nature's Swiftness and Inner Focus reach cast listeners in their excluded class implementations. Light's Vigil now launches a cast result before healing, allowing healing listeners including Rotmender. Consecration/Hurricane, potions, runes and on-use item casts remain outside Matron's model; preserve those limits. No new item IDs, equipment stats, database records or protocols. Warrior Arms BiS/EP presets change outside GuildSim Ret. Revise Matron and all five Rotmender model keys, retain nine baseline exclusions, verify unchanged paired Ret damage and changed-model native cache cases. Preserve the full qualified item-level 60 catalogue, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty, setup and caches. Install when idle; manual /reload.",
+  "merged_commit": "43b90280a7fbe21ea500d5dff63a9db30649f2d4",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,23 +19,23 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Only excluded Warrior website presets change. Native executables and combat database remain byte-identical to beta133; all model revisions and nine exclusions retained.",
+  "cacheCompatibilityReason": "Matron helpful spell triggers and Rotmender Vigil healing are isolated by item revisions and nine retained baseline exclusions; exact paired Ret damage results match. Shared core and database are unchanged; other-class cooldown listener changes stay outside Ret executables.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
     "1728": "teebu-observed-1p95ppm-ev0320-20261225-v1",
     "934": "stalvan-measured-1p95ppm-ev0136-ev0339-20261225-v1",
-    "271207": "rotmending-penance-bolt-ev0341-20261226-v2",
-    "271214": "rotmending-penance-bolt-ev0341-20261226-v2",
-    "286978": "rotmending-penance-bolt-ev0341-20261226-v2",
-    "286979": "rotmending-penance-bolt-ev0341-20261226-v2",
-    "286980": "rotmending-penance-bolt-ev0341-20261226-v2",
-    "278551": "matron-measured-4p65ppm-ev0307-20261226-v1"
+    "271207": "rotmending-vigil-heal-ev0341-20261226-v3",
+    "271214": "rotmending-vigil-heal-ev0341-20261226-v3",
+    "286978": "rotmending-vigil-heal-ev0341-20261226-v3",
+    "286979": "rotmending-vigil-heal-ev0341-20261226-v3",
+    "286980": "rotmending-vigil-heal-ev0341-20261226-v3",
+    "278551": "matron-helpful-casts-ev0307-20261226-v2"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "cfe560437067bee30c95528048de2c699e2e78bcaf1ba35b7f80e2f3c5c9f589",
-      "executableSha256": "3061197a9d22876ad36d4dac7a8d3a506f4d45a70f351adad37ead8ce21368f7",
+      "executableSha256": "2b65defd1a95542d5d34e203e9805aec33a5762fc25901d5402837497a02b5a4",
       "excludedItemIds": [
         934,
         1728,
@@ -50,7 +50,7 @@
     },
     "retbulk.exe": {
       "identitySha256": "93ff8313120597b261d47cbeb040eae49f90769e39c4a444df51d7acd05e2d21",
-      "executableSha256": "6cb50970ff328f35b9ef683f1d9f43dc4f2501d12914e8ec47e7917ed484ba56",
+      "executableSha256": "1264544a320078e3508e19a636cfabe3b2f0be1888df231cf169703bfccf33e0",
       "excludedItemIds": [
         934,
         1728,

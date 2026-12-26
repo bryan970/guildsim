@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.134**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.135**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.147 plus merged Warrior website presets, commit `9e7c8a1057810354a2d7fe293c2bf445fa80aa47`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.148 plus merged Arms website presets, commit `43b90280a7fbe21ea500d5dff63a9db30649f2d4`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -373,3 +373,6 @@ Beta133 promotes already incorporated official source a04b1478e8bd6305b8d318d511
 
 
 Beta134 incorporates official merged Warrior website preset update #1824 at 9e7c8a1057810354a2d7fe293c2bf445fa80aa47 over stable WoWSims v1.0.147. Fury BiS gear and EP presets change, Arms/Fury preset gloves use Superior Strength, Fury two-handed presets are hidden, and the Warrior simple rotation uses the Fury preset for a two-handed weapon. These website-only Warrior files are excluded from GuildSim Ret. No item database, gear stats, spell store, native combat implementation, Ret rotation or protocol changes. All three rebuilt native executables must match beta133 byte-for-byte. Preserve measured Matron and Rotmender healing revisions, nine baseline exclusions, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, personal setup and reusable caches. Install through the idle helper; manual /reload.
+
+
+Beta135 incorporates official Matron helpful-spell fixes #1823 and #1826 in stable WoWSims v1.0.148, plus merged Warrior Arms website presets #1825 at 43b90280a7fbe21ea500d5dff63a9db30649f2d4. Matron 278551 remains measured 4.65 cast-time PPM but now rolls helpful non-healing spells, Holy Shock's cast and heal, and each Light's Vigil heal. Ability casts do not roll. Nature's Swiftness and Inner Focus reach cast listeners in their excluded class implementations. Light's Vigil now launches a cast result before healing, allowing healing listeners including Rotmender. Consecration/Hurricane, potions, runes and on-use item casts remain outside Matron's model; preserve those limits. No new item IDs, equipment stats, database records or protocols. Warrior Arms BiS/EP presets change outside GuildSim Ret. Revise Matron and all five Rotmender model keys, retain nine baseline exclusions, verify unchanged paired Ret damage and changed-model native cache cases. Preserve the full qualified item-level 60 catalogue, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty, setup and caches. Install when idle; manual /reload.
