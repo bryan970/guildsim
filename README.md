@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.131**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.132**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.146, commit `f93a49063371fca6ffd103c916e86085a5de4e9d`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.146 plus merged healing-proc correction, commit `a04b1478e8bd6305b8d318d51195fcb369f7fe2c`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -364,3 +364,6 @@ Beta130 incorporates official merged pet inheritance #1820 and set-bonus rates #
 
 
 Beta131 promotes already incorporated official source f93a49063371fca6ffd103c916e86085a5de4e9d to stable WoWSims v1.0.146. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, Ret combat rules or protocols from beta130. Retain the reviewed Rotmender healing implementation, Viper stun warning and excluded Hunter/Warlock pet changes. All three rebuilt native executables remain byte-identical. Preserve all model revisions and eight changed-item cache exclusions, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, reusable results and personal setup. Install through the idle helper; manual /reload.
+
+
+Beta132 incorporates official merged healing-proc correction #1822 at a04b1478e8bd6305b8d318d51195fcb369f7fe2c over stable WoWSims v1.0.146. Matron's Call changes from observed 3.75 to measured 4.65 cast-time PPM, based on 89 wearers. A heal that lands at once and over time rolls once. Penance heal bolts now expose their launch to Matron and Rotmender; its channel start rolls Matron but not Rotmender. Priest implementation remains excluded from Ret executables. Shared core changes are comments only. No new gear, equipment stats, Ret damage rules or protocols changed. Give Matron 278551 a new model revision and baseline exclusion, and advance all five Rotmender model revisions while retaining their exclusions and all previous safeguards. Verify unchanged Ret paired results and both changed-model cache cases. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, personal setup and reusable results. Install when idle; manual /reload.

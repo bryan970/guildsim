@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "f93a49063371fca6ffd103c916e86085a5de4e9d",
+  "upstream_commit": "a04b1478e8bd6305b8d318d51195fcb369f7fe2c",
   "release_tag": "v1.0.146",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.146",
-  "guildRelease": "0.2.0-beta.131",
+  "guildRelease": "0.2.0-beta.132",
   "base_release_commit": "f93a49063371fca6ffd103c916e86085a5de4e9d",
-  "patchDescription": "Beta131 promotes already incorporated official source f93a49063371fca6ffd103c916e86085a5de4e9d to stable WoWSims v1.0.146. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, Ret combat rules or protocols from beta130. Retain the reviewed Rotmender healing implementation, Viper stun warning and excluded Hunter/Warlock pet changes. All three rebuilt native executables remain byte-identical. Preserve all model revisions and eight changed-item cache exclusions, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, reusable results and personal setup. Install through the idle helper; manual /reload.",
-  "merged_commit": "f93a49063371fca6ffd103c916e86085a5de4e9d",
+  "patchDescription": "Beta132 incorporates official merged healing-proc correction #1822 at a04b1478e8bd6305b8d318d51195fcb369f7fe2c over stable WoWSims v1.0.146. Matron's Call changes from observed 3.75 to measured 4.65 cast-time PPM, based on 89 wearers. A heal that lands at once and over time rolls once. Penance heal bolts now expose their launch to Matron and Rotmender; its channel start rolls Matron but not Rotmender. Priest implementation remains excluded from Ret executables. Shared core changes are comments only. No new gear, equipment stats, Ret damage rules or protocols changed. Give Matron 278551 a new model revision and baseline exclusion, and advance all five Rotmender model revisions while retaining their exclusions and all previous safeguards. Verify unchanged Ret paired results and both changed-model cache cases. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, personal setup and reusable results. Install when idle; manual /reload.",
+  "merged_commit": "a04b1478e8bd6305b8d318d51195fcb369f7fe2c",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,28 +19,30 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta130. Existing reviewed cache identities and all eight changed-item exclusions retained.",
+  "cacheCompatibilityReason": "Matron measured healing rate and Rotmender Penance handling are isolated by item revisions and baseline exclusions; exact paired Ret damage results match. Shared core changes are comments only; Priest Penance is excluded from Ret executables.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
     "1728": "teebu-observed-1p95ppm-ev0320-20261225-v1",
     "934": "stalvan-measured-1p95ppm-ev0136-ev0339-20261225-v1",
-    "271207": "rotmending-measured-1p6ppm-ev0341-20261225-v1",
-    "271214": "rotmending-measured-1p6ppm-ev0341-20261225-v1",
-    "286978": "rotmending-measured-1p6ppm-ev0341-20261225-v1",
-    "286979": "rotmending-measured-1p6ppm-ev0341-20261225-v1",
-    "286980": "rotmending-measured-1p6ppm-ev0341-20261225-v1"
+    "271207": "rotmending-penance-bolt-ev0341-20261226-v2",
+    "271214": "rotmending-penance-bolt-ev0341-20261226-v2",
+    "286978": "rotmending-penance-bolt-ev0341-20261226-v2",
+    "286979": "rotmending-penance-bolt-ev0341-20261226-v2",
+    "286980": "rotmending-penance-bolt-ev0341-20261226-v2",
+    "278551": "matron-measured-4p65ppm-ev0307-20261226-v1"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "cfe560437067bee30c95528048de2c699e2e78bcaf1ba35b7f80e2f3c5c9f589",
-      "executableSha256": "f3faaee5c23b9dbe027ba1f678bd6bc1f8f28865e68dfa353a8d338a5c4beeba",
+      "executableSha256": "3061197a9d22876ad36d4dac7a8d3a506f4d45a70f351adad37ead8ce21368f7",
       "excludedItemIds": [
         934,
         1728,
         271207,
         271214,
         276786,
+        278551,
         286978,
         286979,
         286980
@@ -48,13 +50,14 @@
     },
     "retbulk.exe": {
       "identitySha256": "93ff8313120597b261d47cbeb040eae49f90769e39c4a444df51d7acd05e2d21",
-      "executableSha256": "ea48103d8136edc26d72e12eb95f0fe262187820ea52eaaa83d8604cfa22fbdc",
+      "executableSha256": "6cb50970ff328f35b9ef683f1d9f43dc4f2501d12914e8ec47e7917ed484ba56",
       "excludedItemIds": [
         934,
         1728,
         271207,
         271214,
         276786,
+        278551,
         286978,
         286979,
         286980

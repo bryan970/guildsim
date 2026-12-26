@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `f93a49063371fca6ffd103c916e86085a5de4e9d` (stable v1.0.146). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `a04b1478e8bd6305b8d318d51195fcb369f7fe2c` (stable v1.0.146 plus merged healing-proc correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are f93a49063371fca6ffd103c916e86085a5de4e9d. ENGINE_RELEASE_COMMIT is f93a49063371fca6ffd103c916e86085a5de4e9d, the official stable v1.0.146 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are a04b1478e8bd6305b8d318d51195fcb369f7fe2c. ENGINE_RELEASE_COMMIT is f93a49063371fca6ffd103c916e86085a5de4e9d, the official stable v1.0.146 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -327,3 +327,6 @@ Beta130 incorporates official merged pet inheritance #1820 and set-bonus rates #
 
 
 Beta131 promotes already incorporated official source f93a49063371fca6ffd103c916e86085a5de4e9d to stable WoWSims v1.0.146. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, Ret combat rules or protocols from beta130. Retain the reviewed Rotmender healing implementation, Viper stun warning and excluded Hunter/Warlock pet changes. All three rebuilt native executables remain byte-identical. Preserve all model revisions and eight changed-item cache exclusions, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, reusable results and personal setup. Install through the idle helper; manual /reload.
+
+
+Beta132 incorporates official merged healing-proc correction #1822 at a04b1478e8bd6305b8d318d51195fcb369f7fe2c over stable WoWSims v1.0.146. Matron's Call changes from observed 3.75 to measured 4.65 cast-time PPM, based on 89 wearers. A heal that lands at once and over time rolls once. Penance heal bolts now expose their launch to Matron and Rotmender; its channel start rolls Matron but not Rotmender. Priest implementation remains excluded from Ret executables. Shared core changes are comments only. No new gear, equipment stats, Ret damage rules or protocols changed. Give Matron 278551 a new model revision and baseline exclusion, and advance all five Rotmender model revisions while retaining their exclusions and all previous safeguards. Verify unchanged Ret paired results and both changed-model cache cases. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, personal setup and reusable results. Install when idle; manual /reload.
