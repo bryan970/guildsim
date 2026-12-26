@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `a1e3125c121fe3d5fddd543d14f9ceec33ee354f` (stable v1.0.152). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `64622f64e24f3505322245460b1064e8cc58c568` (stable v1.0.152 plus merged APL setup fixes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are a1e3125c121fe3d5fddd543d14f9ceec33ee354f. ENGINE_RELEASE_COMMIT is a1e3125c121fe3d5fddd543d14f9ceec33ee354f, the official stable v1.0.152 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 64622f64e24f3505322245460b1064e8cc58c568. ENGINE_RELEASE_COMMIT is a1e3125c121fe3d5fddd543d14f9ceec33ee354f, the official stable v1.0.152 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -360,3 +360,6 @@ Beta141 promotes already incorporated official source d54bd79991c3a364ec90a885d4
 
 
 Beta142 updates to official WoWSims v1.0.152 at a1e3125c121fe3d5fddd543d14f9ceec33ee354f. Jom Gabbar 23570 follows item swaps: its spell use requires the item equipped, swapping off removes its buff, and expired buffs cancel pending stack ticks. The spell ID remains 29602. RegisterActive delegates to the same item-ID lookup for other items. Warrior Fury rotation #1831 and website late-build reload prompt #1833 are excluded from GuildSim Ret. No gear IDs, equipment stats, proc rates, Ret rotation or protocols change. Add a Jom model revision and baseline exclusion while retaining every older revision and the beta139 movement cache boundary. Prove unaffected paired equality, changed-item recalculation and repeat cache reuse. Preserve full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Never simulate stale captures.
+
+
+Beta143 incorporates official merged APL setup fixes #1835 at 64622f64e24f3505322245460b1064e8cc58c568 over stable WoWSims v1.0.152. Prepull variable conditions read state at their own action time. Group references receive independent groups, nested placeholders fill inside first, cyclic references report not found, scheduled groups finalize correctly, and player rotations follow actual party slots. Warrior Arms/Fury presets #1832 stay outside Ret. No database, equipment stats, proc rates or protocols change. Shared APL changes establish a new actual native cache boundary for all qualified comparisons. Preserve historical caches, every item revision and all ten baseline exclusions. Matching requests reuse the new cache after the first recalculation. Retain full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and manual /reload. Leave the existing beta141 live run uninterrupted and stage the new signed package until idle.

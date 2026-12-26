@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "a1e3125c121fe3d5fddd543d14f9ceec33ee354f",
+  "upstream_commit": "64622f64e24f3505322245460b1064e8cc58c568",
   "release_tag": "v1.0.152",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.152",
-  "guildRelease": "0.2.0-beta.142",
+  "guildRelease": "0.2.0-beta.143",
   "base_release_commit": "a1e3125c121fe3d5fddd543d14f9ceec33ee354f",
-  "patchDescription": "Beta142 updates to official WoWSims v1.0.152 at a1e3125c121fe3d5fddd543d14f9ceec33ee354f. Jom Gabbar 23570 follows item swaps: its spell use requires the item equipped, swapping off removes its buff, and expired buffs cancel pending stack ticks. The spell ID remains 29602. RegisterActive delegates to the same item-ID lookup for other items. Warrior Fury rotation #1831 and website late-build reload prompt #1833 are excluded from GuildSim Ret. No gear IDs, equipment stats, proc rates, Ret rotation or protocols change. Add a Jom model revision and baseline exclusion while retaining every older revision and the beta139 movement cache boundary. Prove unaffected paired equality, changed-item recalculation and repeat cache reuse. Preserve full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Never simulate stale captures.",
-  "merged_commit": "a1e3125c121fe3d5fddd543d14f9ceec33ee354f",
+  "patchDescription": "Beta143 incorporates official merged APL setup fixes #1835 at 64622f64e24f3505322245460b1064e8cc58c568 over stable WoWSims v1.0.152. Prepull variable conditions read state at their own action time. Group references receive independent groups, nested placeholders fill inside first, cyclic references report not found, scheduled groups finalize correctly, and player rotations follow actual party slots. Warrior Arms/Fury presets #1832 stay outside Ret. No database, equipment stats, proc rates or protocols change. Shared APL changes establish a new actual native cache boundary for all qualified comparisons. Preserve historical caches, every item revision and all ten baseline exclusions. Matching requests reuse the new cache after the first recalculation. Retain full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and manual /reload. Leave the existing beta141 live run uninterrupted and stage the new signed package until idle.",
+  "merged_commit": "64622f64e24f3505322245460b1064e8cc58c568",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Jom Gabbar is isolated by its model revision and baseline exclusion. Unaffected comparisons retain the reviewed beta139 movement identity after paired equality and cache proof. All older revisions and exclusions remain.",
+  "cacheCompatibilityReason": "Shared APL setup changes establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and ten baseline exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -35,8 +35,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "3bc07dac92d22e7a01ebeded862d37c11efd686f5fa526e5c441b5a4974feeac",
-      "executableSha256": "eeaf7291431d6192d0705022615172eab7024cea4ec1dfe5ddd4ca3b713d0e47",
+      "identitySha256": "f92e3f873ea71aa706d4fe531ba88e14fca9b97d87282a1f34c8505eb0f042c9",
+      "executableSha256": "f92e3f873ea71aa706d4fe531ba88e14fca9b97d87282a1f34c8505eb0f042c9",
       "excludedItemIds": [
         934,
         1728,
@@ -51,8 +51,8 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "1223a2fec3bbd300933f5ef14d8edf18171d8811386e1086f1358f187cf2844c",
-      "executableSha256": "50130d30d816d975555b58b411e2d6b38472720e61e722de61b9a8d3e249c6f5",
+      "identitySha256": "fd981fbed8af7147f55900afb36ba3b3888ebcc37b7db61eb8ffecfb850fe6c2",
+      "executableSha256": "fd981fbed8af7147f55900afb36ba3b3888ebcc37b7db61eb8ffecfb850fe6c2",
       "excludedItemIds": [
         934,
         1728,
@@ -67,5 +67,5 @@
       ]
     }
   },
-  "nativeCacheBoundary": "movement-walk-identity-20261226-v1"
+  "nativeCacheBoundary": "apl-setup-state-20261226-v1"
 }

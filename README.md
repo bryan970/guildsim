@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.142**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.143**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.152, commit `a1e3125c121fe3d5fddd543d14f9ceec33ee354f`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.152 plus merged APL setup fixes, commit `64622f64e24f3505322245460b1064e8cc58c568`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -397,3 +397,6 @@ Beta141 promotes already incorporated official source d54bd79991c3a364ec90a885d4
 
 
 Beta142 updates to official WoWSims v1.0.152 at a1e3125c121fe3d5fddd543d14f9ceec33ee354f. Jom Gabbar 23570 follows item swaps: its spell use requires the item equipped, swapping off removes its buff, and expired buffs cancel pending stack ticks. The spell ID remains 29602. RegisterActive delegates to the same item-ID lookup for other items. Warrior Fury rotation #1831 and website late-build reload prompt #1833 are excluded from GuildSim Ret. No gear IDs, equipment stats, proc rates, Ret rotation or protocols change. Add a Jom model revision and baseline exclusion while retaining every older revision and the beta139 movement cache boundary. Prove unaffected paired equality, changed-item recalculation and repeat cache reuse. Preserve full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Never simulate stale captures.
+
+
+Beta143 incorporates official merged APL setup fixes #1835 at 64622f64e24f3505322245460b1064e8cc58c568 over stable WoWSims v1.0.152. Prepull variable conditions read state at their own action time. Group references receive independent groups, nested placeholders fill inside first, cyclic references report not found, scheduled groups finalize correctly, and player rotations follow actual party slots. Warrior Arms/Fury presets #1832 stay outside Ret. No database, equipment stats, proc rates or protocols change. Shared APL changes establish a new actual native cache boundary for all qualified comparisons. Preserve historical caches, every item revision and all ten baseline exclusions. Matching requests reuse the new cache after the first recalculation. Retain full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and manual /reload. Leave the existing beta141 live run uninterrupted and stage the new signed package until idle.
