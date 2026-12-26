@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `64622f64e24f3505322245460b1064e8cc58c568` (stable v1.0.152 plus merged APL setup fixes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `0f941a8969037dde3c94f05cefc078c1a060e510` (stable v1.0.153 plus merged website buff layout). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 64622f64e24f3505322245460b1064e8cc58c568. ENGINE_RELEASE_COMMIT is a1e3125c121fe3d5fddd543d14f9ceec33ee354f, the official stable v1.0.152 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 0f941a8969037dde3c94f05cefc078c1a060e510. ENGINE_RELEASE_COMMIT is 64622f64e24f3505322245460b1064e8cc58c568, the official stable v1.0.153 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -363,3 +363,6 @@ Beta142 updates to official WoWSims v1.0.152 at a1e3125c121fe3d5fddd543d14f9ceec
 
 
 Beta143 incorporates official merged APL setup fixes #1835 at 64622f64e24f3505322245460b1064e8cc58c568 over stable WoWSims v1.0.152. Prepull variable conditions read state at their own action time. Group references receive independent groups, nested placeholders fill inside first, cyclic references report not found, scheduled groups finalize correctly, and player rotations follow actual party slots. Warrior Arms/Fury presets #1832 stay outside Ret. No database, equipment stats, proc rates or protocols change. Shared APL changes establish a new actual native cache boundary for all qualified comparisons. Preserve historical caches, every item revision and all ten baseline exclusions. Matching requests reuse the new cache after the first recalculation. Retain full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and manual /reload. Leave the existing beta141 live run uninterrupted and stage the new signed package until idle.
+
+
+Beta144 promotes the incorporated APL fixes to stable WoWSims v1.0.153 and syncs merged website buff layout #1836 at 0f941a8969037dde3c94f05cefc078c1a060e510. Single buffs and exclusive groups share one grid, phone groups keep a full row, and empty grids hide. These React/CSS components are excluded from GuildSim. No database, gear stats, proc rates, native combat, Ret rotation or protocol changes from beta143. All three rebuilt engines match beta143 byte-for-byte. Preserve its APL cache boundary and actual native identities, every item revision, all ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and history. The existing beta141 run remains uninterrupted. Stage the latest signed package until idle and retain manual /reload.

@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "64622f64e24f3505322245460b1064e8cc58c568",
-  "release_tag": "v1.0.152",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.152",
-  "guildRelease": "0.2.0-beta.143",
-  "base_release_commit": "a1e3125c121fe3d5fddd543d14f9ceec33ee354f",
-  "patchDescription": "Beta143 incorporates official merged APL setup fixes #1835 at 64622f64e24f3505322245460b1064e8cc58c568 over stable WoWSims v1.0.152. Prepull variable conditions read state at their own action time. Group references receive independent groups, nested placeholders fill inside first, cyclic references report not found, scheduled groups finalize correctly, and player rotations follow actual party slots. Warrior Arms/Fury presets #1832 stay outside Ret. No database, equipment stats, proc rates or protocols change. Shared APL changes establish a new actual native cache boundary for all qualified comparisons. Preserve historical caches, every item revision and all ten baseline exclusions. Matching requests reuse the new cache after the first recalculation. Retain full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and manual /reload. Leave the existing beta141 live run uninterrupted and stage the new signed package until idle.",
-  "merged_commit": "64622f64e24f3505322245460b1064e8cc58c568",
+  "upstream_commit": "0f941a8969037dde3c94f05cefc078c1a060e510",
+  "release_tag": "v1.0.153",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.153",
+  "guildRelease": "0.2.0-beta.144",
+  "base_release_commit": "64622f64e24f3505322245460b1064e8cc58c568",
+  "patchDescription": "Beta144 promotes the incorporated APL fixes to stable WoWSims v1.0.153 and syncs merged website buff layout #1836 at 0f941a8969037dde3c94f05cefc078c1a060e510. Single buffs and exclusive groups share one grid, phone groups keep a full row, and empty grids hide. These React/CSS components are excluded from GuildSim. No database, gear stats, proc rates, native combat, Ret rotation or protocol changes from beta143. All three rebuilt engines match beta143 byte-for-byte. Preserve its APL cache boundary and actual native identities, every item revision, all ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and history. The existing beta141 run remains uninterrupted. Stage the latest signed package until idle and retain manual /reload.",
+  "merged_commit": "0f941a8969037dde3c94f05cefc078c1a060e510",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Shared APL setup changes establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and ten baseline exclusions remain.",
+  "cacheCompatibilityReason": "Excluded website layout and stable promotion only. All three native executables match beta143 byte-for-byte. Its APL cache boundary, actual identities and ten exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
