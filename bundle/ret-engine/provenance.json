@@ -1,10 +1,10 @@
 {
   "upstream_commit": "a04b1478e8bd6305b8d318d51195fcb369f7fe2c",
-  "release_tag": "v1.0.146",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.146",
-  "guildRelease": "0.2.0-beta.132",
-  "base_release_commit": "f93a49063371fca6ffd103c916e86085a5de4e9d",
-  "patchDescription": "Beta132 incorporates official merged healing-proc correction #1822 at a04b1478e8bd6305b8d318d51195fcb369f7fe2c over stable WoWSims v1.0.146. Matron's Call changes from observed 3.75 to measured 4.65 cast-time PPM, based on 89 wearers. A heal that lands at once and over time rolls once. Penance heal bolts now expose their launch to Matron and Rotmender; its channel start rolls Matron but not Rotmender. Priest implementation remains excluded from Ret executables. Shared core changes are comments only. No new gear, equipment stats, Ret damage rules or protocols changed. Give Matron 278551 a new model revision and baseline exclusion, and advance all five Rotmender model revisions while retaining their exclusions and all previous safeguards. Verify unchanged Ret paired results and both changed-model cache cases. Preserve full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, personal setup and reusable results. Install when idle; manual /reload.",
+  "release_tag": "v1.0.147",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.147",
+  "guildRelease": "0.2.0-beta.133",
+  "base_release_commit": "a04b1478e8bd6305b8d318d51195fcb369f7fe2c",
+  "patchDescription": "Beta133 promotes already incorporated official source a04b1478e8bd6305b8d318d51195fcb369f7fe2c to stable WoWSims v1.0.147. Actual, merged and stable source pins agree. No new source, gear, stats, proc rates, Ret combat rules or protocols from beta132. Retain measured Matron healing and Penance/Rotmender bolt corrections, prior warnings and all excluded class changes. All three rebuilt native executables remain byte-identical. Preserve all model revisions and nine changed-item cache exclusions, full qualified item-level 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels, reusable results and personal setup. Install through the idle helper; manual /reload.",
   "merged_commit": "a04b1478e8bd6305b8d318d51195fcb369f7fe2c",
   "verifiedProposal": {
     "number": 1582,
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Matron measured healing rate and Rotmender Penance handling are isolated by item revisions and baseline exclusions; exact paired Ret damage results match. Shared core changes are comments only; Priest Penance is excluded from Ret executables.",
+  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta132. Existing reviewed cache identities and all nine changed-item exclusions retained.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
