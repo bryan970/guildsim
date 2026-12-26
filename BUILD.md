@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `d54bd79991c3a364ec90a885d41c40a6c35e65d1` (stable v1.0.150 plus merged unused enchant cleanup). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `d54bd79991c3a364ec90a885d41c40a6c35e65d1` (stable v1.0.151). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are d54bd79991c3a364ec90a885d41c40a6c35e65d1. ENGINE_RELEASE_COMMIT is 38e7a8bce829af9cd2d1305a276b6316573d6b4b, the official stable v1.0.150 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are d54bd79991c3a364ec90a885d41c40a6c35e65d1. ENGINE_RELEASE_COMMIT is d54bd79991c3a364ec90a885d41c40a6c35e65d1, the official stable v1.0.151 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -354,3 +354,6 @@ Beta139 incorporates official core movement fix #1828 in stable WoWSims v1.0.150
 
 
 Beta140 incorporates official merged cleanup #1830 at d54bd79991c3a364ec90a885d41c40a6c35e65d1 over stable WoWSims v1.0.150. It removes eight unused TBC enchant registrations and three caster test exclusions. Felsteel Shield Spike, Mongoose, Executioner, Deathfrost, Adamantite Scope, Khorium Scope, Cats Swiftness and Boars Speed have no entries in either shipped enchant database. Current Forever enchants and Ret combat rules are unchanged. No gear, item stats, proc rates or protocols change. Preserve the beta139 movement cache boundary, all model revisions and nine exclusions. Validate paired Ret equality and cross-version cache reuse before retaining the beta139 native identity. Keep full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Do not simulate stale captures.
+
+
+Beta141 promotes already incorporated official source d54bd79991c3a364ec90a885d41c40a6c35e65d1 to stable WoWSims v1.0.151. Actual, merged and stable source pins agree. No source, database, equipment stats, proc rates, Ret combat or protocol changes from beta140. All three engines rebuild byte-identically. Preserve the reviewed beta139 movement cache identity, every item revision, nine baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and reusable caches. Install through the idle helper. Keep manual /reload and the stale-export guard.

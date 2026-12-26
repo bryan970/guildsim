@@ -1,10 +1,10 @@
 {
   "upstream_commit": "d54bd79991c3a364ec90a885d41c40a6c35e65d1",
-  "release_tag": "v1.0.150",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.150",
-  "guildRelease": "0.2.0-beta.140",
-  "base_release_commit": "38e7a8bce829af9cd2d1305a276b6316573d6b4b",
-  "patchDescription": "Beta140 incorporates official merged cleanup #1830 at d54bd79991c3a364ec90a885d41c40a6c35e65d1 over stable WoWSims v1.0.150. It removes eight unused TBC enchant registrations and three caster test exclusions. Felsteel Shield Spike, Mongoose, Executioner, Deathfrost, Adamantite Scope, Khorium Scope, Cats Swiftness and Boars Speed have no entries in either shipped enchant database. Current Forever enchants and Ret combat rules are unchanged. No gear, item stats, proc rates or protocols change. Preserve the beta139 movement cache boundary, all model revisions and nine exclusions. Validate paired Ret equality and cross-version cache reuse before retaining the beta139 native identity. Keep full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Do not simulate stale captures.",
+  "release_tag": "v1.0.151",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.151",
+  "guildRelease": "0.2.0-beta.141",
+  "base_release_commit": "d54bd79991c3a364ec90a885d41c40a6c35e65d1",
+  "patchDescription": "Beta141 promotes already incorporated official source d54bd79991c3a364ec90a885d41c40a6c35e65d1 to stable WoWSims v1.0.151. Actual, merged and stable source pins agree. No source, database, equipment stats, proc rates, Ret combat or protocol changes from beta140. All three engines rebuild byte-identically. Preserve the reviewed beta139 movement cache identity, every item revision, nine baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and reusable caches. Install through the idle helper. Keep manual /reload and the stale-export guard.",
   "merged_commit": "d54bd79991c3a364ec90a885d41c40a6c35e65d1",
   "verifiedProposal": {
     "number": 1582,
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Unused enchant cleanup retains the reviewed beta139 movement identity after database absence and paired equality checks. Every item revision and nine exclusions remain.",
+  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta140. Existing reviewed cache identities and all nine changed-item exclusions retained.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
