@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "eb7412416da8d304f0883ad8951f788589572192",
-  "release_tag": "v1.0.149",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.149",
-  "guildRelease": "0.2.0-beta.138",
-  "base_release_commit": "a281b2b11af0f9dd5a5b52751f62e46f77e3fc2f",
-  "patchDescription": "Beta138 incorporates official merged Vitest SIML cache fix #1829 at eb7412416da8d304f0883ad8951f788589572192 over stable WoWSims v1.0.149. The website Vite plugin keeps bare .siml modules out of Vitest disk caching so included gear, rotations, name tables and the Go reader are read again; raw-query imports keep normal behavior. Upstream updates its plugin test and UI verification guidance. These website build/test tools are excluded from GuildSim. No item database, equipment stats, spell store, native combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta137 byte-for-byte. Preserve every model revision, model limit and nine baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty, setup and reusable caches. Install when idle; manual /reload.",
-  "merged_commit": "eb7412416da8d304f0883ad8951f788589572192",
+  "upstream_commit": "38e7a8bce829af9cd2d1305a276b6316573d6b4b",
+  "release_tag": "v1.0.150",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.150",
+  "guildRelease": "0.2.0-beta.139",
+  "base_release_commit": "38e7a8bce829af9cd2d1305a276b6316573d6b4b",
+  "patchDescription": "Beta139 incorporates official core movement fix #1828 in stable WoWSims v1.0.150 at 38e7a8bce829af9cd2d1305a276b6316573d6b4b. A speed change updates an active walk in place so Move rechecks keep their condition/range; completed walks cannot finish the next walk, melee crossings are rescheduled, and explicit destinations prevent rounding from restarting walks. No item database, equipment stats, proc rates or protocols change. Because movement is shared core and Ret has an opening walk, establish a new native cache boundary rather than alias older-engine results, even if selected paired cases match. Preserve historical caches, every item revision and nine baseline exclusions; normal fresh requests recalculate the entire qualified catalogue at final precision once, then reuse the new engine cache. Keep full ilvl 60 qualification with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Do not simulate stale captures.",
+  "merged_commit": "38e7a8bce829af9cd2d1305a276b6316573d6b4b",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Only excluded website Vite/Vitest tooling changes. All three native engines and combat database match beta137 byte-for-byte; every model revision and nine exclusions retained.",
+  "cacheCompatibilityReason": "Core movement changes establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and nine baseline exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -34,8 +34,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "cfe560437067bee30c95528048de2c699e2e78bcaf1ba35b7f80e2f3c5c9f589",
-      "executableSha256": "2b65defd1a95542d5d34e203e9805aec33a5762fc25901d5402837497a02b5a4",
+      "identitySha256": "3bc07dac92d22e7a01ebeded862d37c11efd686f5fa526e5c441b5a4974feeac",
+      "executableSha256": "3bc07dac92d22e7a01ebeded862d37c11efd686f5fa526e5c441b5a4974feeac",
       "excludedItemIds": [
         934,
         1728,
@@ -49,8 +49,8 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "93ff8313120597b261d47cbeb040eae49f90769e39c4a444df51d7acd05e2d21",
-      "executableSha256": "1264544a320078e3508e19a636cfabe3b2f0be1888df231cf169703bfccf33e0",
+      "identitySha256": "1223a2fec3bbd300933f5ef14d8edf18171d8811386e1086f1358f187cf2844c",
+      "executableSha256": "1223a2fec3bbd300933f5ef14d8edf18171d8811386e1086f1358f187cf2844c",
       "excludedItemIds": [
         934,
         1728,
@@ -63,5 +63,6 @@
         286980
       ]
     }
-  }
+  },
+  "nativeCacheBoundary": "movement-walk-identity-20261226-v1"
 }
