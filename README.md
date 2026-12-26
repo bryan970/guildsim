@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.144**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.145**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.153 plus merged website buff layout, commit `0f941a8969037dde3c94f05cefc078c1a060e510`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.154, commit `0f941a8969037dde3c94f05cefc078c1a060e510`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -403,3 +403,6 @@ Beta143 incorporates official merged APL setup fixes #1835 at 64622f64e24f350532
 
 
 Beta144 promotes the incorporated APL fixes to stable WoWSims v1.0.153 and syncs merged website buff layout #1836 at 0f941a8969037dde3c94f05cefc078c1a060e510. Single buffs and exclusive groups share one grid, phone groups keep a full row, and empty grids hide. These React/CSS components are excluded from GuildSim. No database, gear stats, proc rates, native combat, Ret rotation or protocol changes from beta143. All three rebuilt engines match beta143 byte-for-byte. Preserve its APL cache boundary and actual native identities, every item revision, all ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and history. The existing beta141 run remains uninterrupted. Stage the latest signed package until idle and retain manual /reload.
+
+
+Beta145 promotes already incorporated official source 0f941a8969037dde3c94f05cefc078c1a060e510 to stable WoWSims v1.0.154. Actual, merged and stable pins agree. The stable release contains only website buff layout #1836 already included in beta144. No source, database, equipment stats, proc rates, native combat, Ret rotation or protocol changes. All three native engines rebuild byte-identically. Preserve the beta143 APL cache boundary and actual identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and history. Existing live sims remain uninterrupted. Stage the latest signed package until idle and retain manual /reload.

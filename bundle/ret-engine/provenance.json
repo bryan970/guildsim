@@ -1,10 +1,10 @@
 {
   "upstream_commit": "0f941a8969037dde3c94f05cefc078c1a060e510",
-  "release_tag": "v1.0.153",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.153",
-  "guildRelease": "0.2.0-beta.144",
-  "base_release_commit": "64622f64e24f3505322245460b1064e8cc58c568",
-  "patchDescription": "Beta144 promotes the incorporated APL fixes to stable WoWSims v1.0.153 and syncs merged website buff layout #1836 at 0f941a8969037dde3c94f05cefc078c1a060e510. Single buffs and exclusive groups share one grid, phone groups keep a full row, and empty grids hide. These React/CSS components are excluded from GuildSim. No database, gear stats, proc rates, native combat, Ret rotation or protocol changes from beta143. All three rebuilt engines match beta143 byte-for-byte. Preserve its APL cache boundary and actual native identities, every item revision, all ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and history. The existing beta141 run remains uninterrupted. Stage the latest signed package until idle and retain manual /reload.",
+  "release_tag": "v1.0.154",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.154",
+  "guildRelease": "0.2.0-beta.145",
+  "base_release_commit": "0f941a8969037dde3c94f05cefc078c1a060e510",
+  "patchDescription": "Beta145 promotes already incorporated official source 0f941a8969037dde3c94f05cefc078c1a060e510 to stable WoWSims v1.0.154. Actual, merged and stable pins agree. The stable release contains only website buff layout #1836 already included in beta144. No source, database, equipment stats, proc rates, native combat, Ret rotation or protocol changes. All three native engines rebuild byte-identically. Preserve the beta143 APL cache boundary and actual identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and history. Existing live sims remain uninterrupted. Stage the latest signed package until idle and retain manual /reload.",
   "merged_commit": "0f941a8969037dde3c94f05cefc078c1a060e510",
   "verifiedProposal": {
     "number": 1582,
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Excluded website layout and stable promotion only. All three native executables match beta143 byte-for-byte. Its APL cache boundary, actual identities and ten exclusions remain.",
+  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta144. Existing reviewed cache identities and all ten changed-item exclusions retained.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
