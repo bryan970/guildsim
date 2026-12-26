@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.139**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.140**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.150, commit `38e7a8bce829af9cd2d1305a276b6316573d6b4b`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.150 plus merged unused enchant cleanup, commit `d54bd79991c3a364ec90a885d41c40a6c35e65d1`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -388,3 +388,6 @@ Beta138 incorporates official merged Vitest SIML cache fix #1829 at eb7412416da8
 
 
 Beta139 incorporates official core movement fix #1828 in stable WoWSims v1.0.150 at 38e7a8bce829af9cd2d1305a276b6316573d6b4b. A speed change updates an active walk in place so Move rechecks keep their condition/range; completed walks cannot finish the next walk, melee crossings are rescheduled, and explicit destinations prevent rounding from restarting walks. No item database, equipment stats, proc rates or protocols change. Because movement is shared core and Ret has an opening walk, establish a new native cache boundary rather than alias older-engine results, even if selected paired cases match. Preserve historical caches, every item revision and nine baseline exclusions; normal fresh requests recalculate the entire qualified catalogue at final precision once, then reuse the new engine cache. Keep full ilvl 60 qualification with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Do not simulate stale captures.
+
+
+Beta140 incorporates official merged cleanup #1830 at d54bd79991c3a364ec90a885d41c40a6c35e65d1 over stable WoWSims v1.0.150. It removes eight unused TBC enchant registrations and three caster test exclusions. Felsteel Shield Spike, Mongoose, Executioner, Deathfrost, Adamantite Scope, Khorium Scope, Cats Swiftness and Boars Speed have no entries in either shipped enchant database. Current Forever enchants and Ret combat rules are unchanged. No gear, item stats, proc rates or protocols change. Preserve the beta139 movement cache boundary, all model revisions and nine exclusions. Validate paired Ret equality and cross-version cache reuse before retaining the beta139 native identity. Keep full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Do not simulate stale captures.

@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "38e7a8bce829af9cd2d1305a276b6316573d6b4b",
+  "upstream_commit": "d54bd79991c3a364ec90a885d41c40a6c35e65d1",
   "release_tag": "v1.0.150",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.150",
-  "guildRelease": "0.2.0-beta.139",
+  "guildRelease": "0.2.0-beta.140",
   "base_release_commit": "38e7a8bce829af9cd2d1305a276b6316573d6b4b",
-  "patchDescription": "Beta139 incorporates official core movement fix #1828 in stable WoWSims v1.0.150 at 38e7a8bce829af9cd2d1305a276b6316573d6b4b. A speed change updates an active walk in place so Move rechecks keep their condition/range; completed walks cannot finish the next walk, melee crossings are rescheduled, and explicit destinations prevent rounding from restarting walks. No item database, equipment stats, proc rates or protocols change. Because movement is shared core and Ret has an opening walk, establish a new native cache boundary rather than alias older-engine results, even if selected paired cases match. Preserve historical caches, every item revision and nine baseline exclusions; normal fresh requests recalculate the entire qualified catalogue at final precision once, then reuse the new engine cache. Keep full ilvl 60 qualification with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Do not simulate stale captures.",
-  "merged_commit": "38e7a8bce829af9cd2d1305a276b6316573d6b4b",
+  "patchDescription": "Beta140 incorporates official merged cleanup #1830 at d54bd79991c3a364ec90a885d41c40a6c35e65d1 over stable WoWSims v1.0.150. It removes eight unused TBC enchant registrations and three caster test exclusions. Felsteel Shield Spike, Mongoose, Executioner, Deathfrost, Adamantite Scope, Khorium Scope, Cats Swiftness and Boars Speed have no entries in either shipped enchant database. Current Forever enchants and Ret combat rules are unchanged. No gear, item stats, proc rates or protocols change. Preserve the beta139 movement cache boundary, all model revisions and nine exclusions. Validate paired Ret equality and cross-version cache reuse before retaining the beta139 native identity. Keep full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup and manual /reload. Do not simulate stale captures.",
+  "merged_commit": "d54bd79991c3a364ec90a885d41c40a6c35e65d1",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Core movement changes establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and nine baseline exclusions remain.",
+  "cacheCompatibilityReason": "Unused enchant cleanup retains the reviewed beta139 movement identity after database absence and paired equality checks. Every item revision and nine exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -35,7 +35,7 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "3bc07dac92d22e7a01ebeded862d37c11efd686f5fa526e5c441b5a4974feeac",
-      "executableSha256": "3bc07dac92d22e7a01ebeded862d37c11efd686f5fa526e5c441b5a4974feeac",
+      "executableSha256": "240d24221c94e5bdb44b2f65c0572429a5584b36dcdcc0b0ff4490354d3c4cf9",
       "excludedItemIds": [
         934,
         1728,
@@ -50,7 +50,7 @@
     },
     "retbulk.exe": {
       "identitySha256": "1223a2fec3bbd300933f5ef14d8edf18171d8811386e1086f1358f187cf2844c",
-      "executableSha256": "1223a2fec3bbd300933f5ef14d8edf18171d8811386e1086f1358f187cf2844c",
+      "executableSha256": "3f78eb24e2a8c5f79fe5ba480220dae60154ad84fee2f50e5ee2863fed5a4209",
       "excludedItemIds": [
         934,
         1728,
