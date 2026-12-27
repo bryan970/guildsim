@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "98b4a38efcd3cfe77dc5c8004c21ad26121eb413",
+  "upstream_commit": "3081201d834c24aa2f41286b41fc269ab3e1e74c",
   "release_tag": "v1.0.155",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.155",
-  "guildRelease": "0.2.0-beta.147",
+  "guildRelease": "0.2.0-beta.148",
   "base_release_commit": "98b4a38efcd3cfe77dc5c8004c21ad26121eb413",
-  "patchDescription": "Beta147 promotes already incorporated official source 98b4a38efcd3cfe77dc5c8004c21ad26121eb413 to stable WoWSims v1.0.155. Actual, merged and stable pins agree. The stable release contains the Shaman totem correction and Force Reactive Disk evidence/comment update already included in beta146. No source, database, equipment stats, proc rates, Paladin combat, Ret rotation or protocol changes from beta146. All three native engines rebuild byte-identically. Preserve the beta143 APL cache boundary, reviewed identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, model limits, personal settings and caches. Install through the idle helper and retain manual /reload.",
-  "merged_commit": "98b4a38efcd3cfe77dc5c8004c21ad26121eb413",
+  "patchDescription": "Beta148 incorporates official merged website consumables layout #1838 at 3081201d834c24aa2f41286b41fc269ab3e1e74c over stable WoWSims v1.0.155. Stones, oils and weapon imbues are grouped under Main Hand and Off Hand headings; card icons follow that order. These React, translation and documentation files are excluded from GuildSim. No database, item stats, proc rates, native combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta147 byte-for-byte. Preserve the beta143 APL boundary, reviewed cache identities, every item revision, ten baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits and personal settings. Install through the idle helper and retain manual /reload.",
+  "merged_commit": "3081201d834c24aa2f41286b41fc269ab3e1e74c",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta146. Existing reviewed cache identities and all ten changed-item exclusions retained.",
+  "cacheCompatibilityReason": "Excluded website changes only; all three engines are byte-identical to beta147 and reviewed identities and ten exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",

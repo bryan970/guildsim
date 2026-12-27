@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `98b4a38efcd3cfe77dc5c8004c21ad26121eb413` (stable v1.0.155). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `3081201d834c24aa2f41286b41fc269ab3e1e74c` (stable v1.0.155 plus merged website consumables layout). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 98b4a38efcd3cfe77dc5c8004c21ad26121eb413. ENGINE_RELEASE_COMMIT is 98b4a38efcd3cfe77dc5c8004c21ad26121eb413, the official stable v1.0.155 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 3081201d834c24aa2f41286b41fc269ab3e1e74c. ENGINE_RELEASE_COMMIT is 98b4a38efcd3cfe77dc5c8004c21ad26121eb413, the official stable v1.0.155 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -375,3 +375,6 @@ Beta146 incorporates official merged Shaman Totem of the Maelstrom correction #1
 
 
 Beta147 promotes already incorporated official source 98b4a38efcd3cfe77dc5c8004c21ad26121eb413 to stable WoWSims v1.0.155. Actual, merged and stable pins agree. The stable release contains the Shaman totem correction and Force Reactive Disk evidence/comment update already included in beta146. No source, database, equipment stats, proc rates, Paladin combat, Ret rotation or protocol changes from beta146. All three native engines rebuild byte-identically. Preserve the beta143 APL cache boundary, reviewed identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, model limits, personal settings and caches. Install through the idle helper and retain manual /reload.
+
+
+Beta148 incorporates official merged website consumables layout #1838 at 3081201d834c24aa2f41286b41fc269ab3e1e74c over stable WoWSims v1.0.155. Stones, oils and weapon imbues are grouped under Main Hand and Off Hand headings; card icons follow that order. These React, translation and documentation files are excluded from GuildSim. No database, item stats, proc rates, native combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta147 byte-for-byte. Preserve the beta143 APL boundary, reviewed cache identities, every item revision, ten baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits and personal settings. Install through the idle helper and retain manual /reload.
