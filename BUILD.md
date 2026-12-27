@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `0f941a8969037dde3c94f05cefc078c1a060e510` (stable v1.0.154). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `98b4a38efcd3cfe77dc5c8004c21ad26121eb413` (stable v1.0.154 plus merged Shaman totem correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 0f941a8969037dde3c94f05cefc078c1a060e510. ENGINE_RELEASE_COMMIT is 0f941a8969037dde3c94f05cefc078c1a060e510, the official stable v1.0.154 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 98b4a38efcd3cfe77dc5c8004c21ad26121eb413. ENGINE_RELEASE_COMMIT is 0f941a8969037dde3c94f05cefc078c1a060e510, the official stable v1.0.154 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -369,3 +369,6 @@ Beta144 promotes the incorporated APL fixes to stable WoWSims v1.0.153 and syncs
 
 
 Beta145 promotes already incorporated official source 0f941a8969037dde3c94f05cefc078c1a060e510 to stable WoWSims v1.0.154. Actual, merged and stable pins agree. The stable release contains only website buff layout #1836 already included in beta144. No source, database, equipment stats, proc rates, native combat, Ret rotation or protocol changes. All three native engines rebuild byte-identically. Preserve the beta143 APL cache boundary and actual identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and history. Existing live sims remain uninterrupted. Stage the latest signed package until idle and retain manual /reload.
+
+
+Beta146 incorporates official merged Shaman Totem of the Maelstrom correction #1837 at 98b4a38efcd3cfe77dc5c8004c21ad26121eb413 over stable WoWSims v1.0.154. Lightning Bolt rolls half the talent PPM using its own cast time, with instant casts priced at 1.5 seconds. Its cast-time records survive to impact and clear on reset. The Shaman implementation is excluded from Ret executables. Force Reactive Disk receives evidence and comment corrections only; its model remains unchanged. No item database, equipment stats, Paladin combat, Ret rotation or protocol changes. Preserve the beta143 APL cache boundary after native comparison proof, all item revisions and ten baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, personal settings and caches. Existing personal comparisons remain uninterrupted. Install when idle and retain manual /reload.

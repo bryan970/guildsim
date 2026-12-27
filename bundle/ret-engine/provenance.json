@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "0f941a8969037dde3c94f05cefc078c1a060e510",
+  "upstream_commit": "98b4a38efcd3cfe77dc5c8004c21ad26121eb413",
   "release_tag": "v1.0.154",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.154",
-  "guildRelease": "0.2.0-beta.145",
+  "guildRelease": "0.2.0-beta.146",
   "base_release_commit": "0f941a8969037dde3c94f05cefc078c1a060e510",
-  "patchDescription": "Beta145 promotes already incorporated official source 0f941a8969037dde3c94f05cefc078c1a060e510 to stable WoWSims v1.0.154. Actual, merged and stable pins agree. The stable release contains only website buff layout #1836 already included in beta144. No source, database, equipment stats, proc rates, native combat, Ret rotation or protocol changes. All three native engines rebuild byte-identically. Preserve the beta143 APL cache boundary and actual identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and history. Existing live sims remain uninterrupted. Stage the latest signed package until idle and retain manual /reload.",
-  "merged_commit": "0f941a8969037dde3c94f05cefc078c1a060e510",
+  "patchDescription": "Beta146 incorporates official merged Shaman Totem of the Maelstrom correction #1837 at 98b4a38efcd3cfe77dc5c8004c21ad26121eb413 over stable WoWSims v1.0.154. Lightning Bolt rolls half the talent PPM using its own cast time, with instant casts priced at 1.5 seconds. Its cast-time records survive to impact and clear on reset. The Shaman implementation is excluded from Ret executables. Force Reactive Disk receives evidence and comment corrections only; its model remains unchanged. No item database, equipment stats, Paladin combat, Ret rotation or protocol changes. Preserve the beta143 APL cache boundary after native comparison proof, all item revisions and ten baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, personal settings and caches. Existing personal comparisons remain uninterrupted. Install when idle and retain manual /reload.",
+  "merged_commit": "98b4a38efcd3cfe77dc5c8004c21ad26121eb413",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta144. Existing reviewed cache identities and all ten changed-item exclusions retained.",
+  "cacheCompatibilityReason": "Excluded Shaman changes and a shared item comment only. Ret paired results and cache reuse must pass before retaining beta143 APL identity and ten exclusions.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -36,7 +36,7 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "f92e3f873ea71aa706d4fe531ba88e14fca9b97d87282a1f34c8505eb0f042c9",
-      "executableSha256": "f92e3f873ea71aa706d4fe531ba88e14fca9b97d87282a1f34c8505eb0f042c9",
+      "executableSha256": "94d4cad2ef0107bcf1764d694edcc3eb5e099e309b306620b3b2bb96cefaf370",
       "excludedItemIds": [
         934,
         1728,
@@ -52,7 +52,7 @@
     },
     "retbulk.exe": {
       "identitySha256": "fd981fbed8af7147f55900afb36ba3b3888ebcc37b7db61eb8ffecfb850fe6c2",
-      "executableSha256": "fd981fbed8af7147f55900afb36ba3b3888ebcc37b7db61eb8ffecfb850fe6c2",
+      "executableSha256": "cee044e115f7ff71b1c9df7a83bbfbb7831150f3a19ca75fadc9dcd39f2ec142",
       "excludedItemIds": [
         934,
         1728,
