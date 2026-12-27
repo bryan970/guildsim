@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.146**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.147**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.154 plus merged Shaman totem correction, commit `98b4a38efcd3cfe77dc5c8004c21ad26121eb413`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.155, commit `98b4a38efcd3cfe77dc5c8004c21ad26121eb413`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -409,3 +409,6 @@ Beta145 promotes already incorporated official source 0f941a8969037dde3c94f05cef
 
 
 Beta146 incorporates official merged Shaman Totem of the Maelstrom correction #1837 at 98b4a38efcd3cfe77dc5c8004c21ad26121eb413 over stable WoWSims v1.0.154. Lightning Bolt rolls half the talent PPM using its own cast time, with instant casts priced at 1.5 seconds. Its cast-time records survive to impact and clear on reset. The Shaman implementation is excluded from Ret executables. Force Reactive Disk receives evidence and comment corrections only; its model remains unchanged. No item database, equipment stats, Paladin combat, Ret rotation or protocol changes. Preserve the beta143 APL cache boundary after native comparison proof, all item revisions and ten baseline exclusions, full qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, personal settings and caches. Existing personal comparisons remain uninterrupted. Install when idle and retain manual /reload.
+
+
+Beta147 promotes already incorporated official source 98b4a38efcd3cfe77dc5c8004c21ad26121eb413 to stable WoWSims v1.0.155. Actual, merged and stable pins agree. The stable release contains the Shaman totem correction and Force Reactive Disk evidence/comment update already included in beta146. No source, database, equipment stats, proc rates, Paladin combat, Ret rotation or protocol changes from beta146. All three native engines rebuild byte-identically. Preserve the beta143 APL cache boundary, reviewed identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, fixed references, model limits, personal settings and caches. Install through the idle helper and retain manual /reload.
