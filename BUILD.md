@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `54adffc84269a665081a2949a031dca6991acf40` (stable v1.0.157). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `1381c3e330b38222887934fd3fe9d81fc8c5ced5` (stable v1.0.157 plus merged website consumables preservation). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 54adffc84269a665081a2949a031dca6991acf40. ENGINE_RELEASE_COMMIT is 54adffc84269a665081a2949a031dca6991acf40, the official stable v1.0.157 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 1381c3e330b38222887934fd3fe9d81fc8c5ced5. ENGINE_RELEASE_COMMIT is 54adffc84269a665081a2949a031dca6991acf40, the official stable v1.0.157 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -387,3 +387,6 @@ Beta150 incorporates official merged Warrior Battle Shout correction #1839 at 54
 
 
 Beta151 promotes already incorporated official source 54adffc84269a665081a2949a031dca6991acf40 to stable WoWSims v1.0.157. Actual, merged and stable pins agree. The stable release contains the excluded Warrior Battle Shout damage-shield correction #1839 already included in beta150. No new source, database, equipment stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three native engines rebuild byte-identically to beta150. Preserve beta143 APL cache boundary, reviewed identities, every item revision, ten baseline exclusions, full qualified ilvl60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and caches. Install idle through the helper; manual /reload.
+
+
+Beta152 incorporates official merged website consumables correction #1840 at 1381c3e330b38222887934fd3fe9d81fc8c5ced5 over stable WoWSims v1.0.157. The upstream website retains a Dense stone selection while a shield or empty hand hides it, restores the matching sharp or blunt stone for the next weapon, and ignores unfit worn or swap imbues when judging saved builds and result freshness. The sole Go change is a two-line comment in sim/core/bulk/weapons.go; native adjustment code is unchanged. These website files are excluded from GuildSim. No database, item stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta151 byte-for-byte. Preserve beta143 APL boundary, reviewed identities, every item revision, ten baseline exclusions, full qualified ilvl60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and caches. Install idle through the helper; manual /reload.
