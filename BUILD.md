@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `f9b04ca8d9530e7becf244c803d5d301c684ba6a` (stable v1.0.159 plus merged website cleanup). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `f9b04ca8d9530e7becf244c803d5d301c684ba6a` (stable v1.0.160). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are f9b04ca8d9530e7becf244c803d5d301c684ba6a. ENGINE_RELEASE_COMMIT is 0e0e84e88dde33e5ce2a3aa633ea5607b7a328a0, the official stable v1.0.159 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are f9b04ca8d9530e7becf244c803d5d301c684ba6a. ENGINE_RELEASE_COMMIT is f9b04ca8d9530e7becf244c803d5d301c684ba6a, the official stable v1.0.160 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -402,3 +402,6 @@ Beta155 incorporates stable WoWSims v1.0.159 at 0e0e84e88dde33e5ce2a3aa633ea5607
 
 
 Beta156 incorporates official merged website cleanup #1846 and rotation-editor menu correction #1848 at f9b04ca8d9530e7becf244c803d5d301c684ba6a over stable WoWSims v1.0.159. The website removes unused runGearSim and unused runSim gear, raw and silent options. A new regression checks that a run result reaches the page. Multishield is offered only to healing specs, existing saved actions remain runnable, and saved rows name kinds hidden from their current menu. The VS Code panel keeps its unknown-spec action choices. All 15 changed files are website, editor or documentation files excluded from GuildSim native combat. No Go, database, item stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta155 byte-for-byte. Preserve the beta153 shared-runtime cache boundary, actual reviewed identities, all item revisions, ten exclusions and historical caches. Keep qualified ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits and personal settings. The completed current capture stays reusable. Let the existing idle helper activate the signed package and republish current provenance. Manual /reload loads completed results.
+
+
+Beta157 promotes already incorporated official source f9b04ca8d9530e7becf244c803d5d301c684ba6a to stable WoWSims v1.0.160. Actual, merged and stable pins agree. The stable release contains excluded website cleanup #1846 and healing-only Multishield menu correction #1848 already shipped in beta156. No new source, schema, database, item stats, proc rates, Paladin combat or Ret rotation changes. All three native engines rebuild byte-identically to beta156. Preserve the beta153 shared-runtime boundary, reviewed identities, every item revision and ten baseline exclusions. Keep qualified ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup, history and matching completed caches. Let the existing helper activate when idle and republish current provenance. Use manual /reload.

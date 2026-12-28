@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.156**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.157**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.159 plus merged website cleanup, commit `f9b04ca8d9530e7becf244c803d5d301c684ba6a`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.160, commit `f9b04ca8d9530e7becf244c803d5d301c684ba6a`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -439,3 +439,6 @@ Beta155 incorporates stable WoWSims v1.0.159 at 0e0e84e88dde33e5ce2a3aa633ea5607
 
 
 Beta156 incorporates official merged website cleanup #1846 and rotation-editor menu correction #1848 at f9b04ca8d9530e7becf244c803d5d301c684ba6a over stable WoWSims v1.0.159. The website removes unused runGearSim and unused runSim gear, raw and silent options. A new regression checks that a run result reaches the page. Multishield is offered only to healing specs, existing saved actions remain runnable, and saved rows name kinds hidden from their current menu. The VS Code panel keeps its unknown-spec action choices. All 15 changed files are website, editor or documentation files excluded from GuildSim native combat. No Go, database, item stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta155 byte-for-byte. Preserve the beta153 shared-runtime cache boundary, actual reviewed identities, all item revisions, ten exclusions and historical caches. Keep qualified ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits and personal settings. The completed current capture stays reusable. Let the existing idle helper activate the signed package and republish current provenance. Manual /reload loads completed results.
+
+
+Beta157 promotes already incorporated official source f9b04ca8d9530e7becf244c803d5d301c684ba6a to stable WoWSims v1.0.160. Actual, merged and stable pins agree. The stable release contains excluded website cleanup #1846 and healing-only Multishield menu correction #1848 already shipped in beta156. No new source, schema, database, item stats, proc rates, Paladin combat or Ret rotation changes. All three native engines rebuild byte-identically to beta156. Preserve the beta153 shared-runtime boundary, reviewed identities, every item revision and ten baseline exclusions. Keep qualified ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup, history and matching completed caches. Let the existing helper activate when idle and republish current provenance. Use manual /reload.
