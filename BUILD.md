@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `1381c3e330b38222887934fd3fe9d81fc8c5ced5` (stable v1.0.157 plus merged website consumables preservation). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `1d8ec18e60a43c02ee5f7c0d3cd36c3acb084c5e` (stable v1.0.157 plus merged shared-runtime refactor). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 1381c3e330b38222887934fd3fe9d81fc8c5ced5. ENGINE_RELEASE_COMMIT is 54adffc84269a665081a2949a031dca6991acf40, the official stable v1.0.157 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 1d8ec18e60a43c02ee5f7c0d3cd36c3acb084c5e. ENGINE_RELEASE_COMMIT is 54adffc84269a665081a2949a031dca6991acf40, the official stable v1.0.157 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -390,3 +390,6 @@ Beta151 promotes already incorporated official source 54adffc84269a665081a2949a0
 
 
 Beta152 incorporates official merged website consumables correction #1840 at 1381c3e330b38222887934fd3fe9d81fc8c5ced5 over stable WoWSims v1.0.157. The upstream website retains a Dense stone selection while a shield or empty hand hides it, restores the matching sharp or blunt stone for the next weapon, and ignores unfit worn or swap imbues when judging saved builds and result freshness. The sole Go change is a two-line comment in sim/core/bulk/weapons.go; native adjustment code is unchanged. These website files are excluded from GuildSim. No database, item stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta151 byte-for-byte. Preserve beta143 APL boundary, reviewed identities, every item revision, ten baseline exclusions, full qualified ilvl60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and caches. Install idle through the helper; manual /reload.
+
+
+Beta153 incorporates official merged shared-helper refactor #1841 at 1d8ec18e60a43c02ee5f7c0d3cd36c3acb084c5e over stable WoWSims v1.0.157. Exact archive comparison covers 370 changed files, beyond the GitHub compare endpoint limit. Shared proc handlers, cast effects, buffs, item registration, set slots, pending actions, aura indexes, APL values and Paladin talent registration use common helpers. Upstream adds parsed set-bonus picker names for other classes, four Rotmending SIML names, stricter generator query errors and NaN suite failure checks. No database, equipment stats, proc rates or protocol files change. Ret damage is expected unchanged, subject to local native regression and paired-input proof. This broad shared-runtime change establishes a new actual native cache boundary shared-runtime-helpers-20261228-v1. Preserve historical caches without reusing older global identities; all item revisions and ten baseline exclusions remain. The first qualified catalogue refresh recalculates once at final native precision, then matching runs reuse new entries. Preserve ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and manual /reload. Stage and activate through the existing idle helper without a second live writer.

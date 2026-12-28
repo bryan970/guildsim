@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "1381c3e330b38222887934fd3fe9d81fc8c5ced5",
+  "upstream_commit": "1d8ec18e60a43c02ee5f7c0d3cd36c3acb084c5e",
   "release_tag": "v1.0.157",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.157",
-  "guildRelease": "0.2.0-beta.152",
+  "guildRelease": "0.2.0-beta.153",
   "base_release_commit": "54adffc84269a665081a2949a031dca6991acf40",
-  "patchDescription": "Beta152 incorporates official merged website consumables correction #1840 at 1381c3e330b38222887934fd3fe9d81fc8c5ced5 over stable WoWSims v1.0.157. The upstream website retains a Dense stone selection while a shield or empty hand hides it, restores the matching sharp or blunt stone for the next weapon, and ignores unfit worn or swap imbues when judging saved builds and result freshness. The sole Go change is a two-line comment in sim/core/bulk/weapons.go; native adjustment code is unchanged. These website files are excluded from GuildSim. No database, item stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta151 byte-for-byte. Preserve beta143 APL boundary, reviewed identities, every item revision, ten baseline exclusions, full qualified ilvl60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and caches. Install idle through the helper; manual /reload.",
-  "merged_commit": "1381c3e330b38222887934fd3fe9d81fc8c5ced5",
+  "patchDescription": "Beta153 incorporates official merged shared-helper refactor #1841 at 1d8ec18e60a43c02ee5f7c0d3cd36c3acb084c5e over stable WoWSims v1.0.157. Exact archive comparison covers 370 changed files, beyond the GitHub compare endpoint limit. Shared proc handlers, cast effects, buffs, item registration, set slots, pending actions, aura indexes, APL values and Paladin talent registration use common helpers. Upstream adds parsed set-bonus picker names for other classes, four Rotmending SIML names, stricter generator query errors and NaN suite failure checks. No database, equipment stats, proc rates or protocol files change. Ret damage is expected unchanged, subject to local native regression and paired-input proof. This broad shared-runtime change establishes a new actual native cache boundary shared-runtime-helpers-20261228-v1. Preserve historical caches without reusing older global identities; all item revisions and ten baseline exclusions remain. The first qualified catalogue refresh recalculates once at final native precision, then matching runs reuse new entries. Preserve ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and manual /reload. Stage and activate through the existing idle helper without a second live writer.",
+  "merged_commit": "1d8ec18e60a43c02ee5f7c0d3cd36c3acb084c5e",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Excluded website changes and a native comment only; all three engines match beta151 bytes and reviewed identities and ten exclusions remain.",
+  "cacheCompatibilityReason": "Shared core, APL and Paladin helper refactor establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and ten baseline exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -35,8 +35,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "f92e3f873ea71aa706d4fe531ba88e14fca9b97d87282a1f34c8505eb0f042c9",
-      "executableSha256": "94d4cad2ef0107bcf1764d694edcc3eb5e099e309b306620b3b2bb96cefaf370",
+      "identitySha256": "513c84999ee3a5aa7559f51c96c84b876ab1565ec4dfd62ddb92944a0703fb10",
+      "executableSha256": "513c84999ee3a5aa7559f51c96c84b876ab1565ec4dfd62ddb92944a0703fb10",
       "excludedItemIds": [
         934,
         1728,
@@ -51,8 +51,8 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "fd981fbed8af7147f55900afb36ba3b3888ebcc37b7db61eb8ffecfb850fe6c2",
-      "executableSha256": "cee044e115f7ff71b1c9df7a83bbfbb7831150f3a19ca75fadc9dcd39f2ec142",
+      "identitySha256": "4aefc61f40816237ed79941fa41be37d001cdc4dd93b7a68347e30b3332b2079",
+      "executableSha256": "4aefc61f40816237ed79941fa41be37d001cdc4dd93b7a68347e30b3332b2079",
       "excludedItemIds": [
         934,
         1728,
@@ -67,5 +67,5 @@
       ]
     }
   },
-  "nativeCacheBoundary": "apl-setup-state-20261226-v1"
+  "nativeCacheBoundary": "shared-runtime-helpers-20261228-v1"
 }
