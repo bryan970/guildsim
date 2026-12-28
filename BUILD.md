@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `3081201d834c24aa2f41286b41fc269ab3e1e74c` (stable v1.0.156). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `54adffc84269a665081a2949a031dca6991acf40` (stable v1.0.156 plus merged Warrior shout correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 3081201d834c24aa2f41286b41fc269ab3e1e74c. ENGINE_RELEASE_COMMIT is 3081201d834c24aa2f41286b41fc269ab3e1e74c, the official stable v1.0.156 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 54adffc84269a665081a2949a031dca6991acf40. ENGINE_RELEASE_COMMIT is 3081201d834c24aa2f41286b41fc269ab3e1e74c, the official stable v1.0.156 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -381,3 +381,6 @@ Beta148 incorporates official merged website consumables layout #1838 at 3081201
 
 
 Beta149 promotes already incorporated official source 3081201d834c24aa2f41286b41fc269ab3e1e74c to stable WoWSims v1.0.156. Actual, merged and stable pins agree. The stable release contains the upstream website consumables hand-grouping change #1838 already included in beta148. No new source, database, equipment stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three native engines rebuild byte-identically to beta148. Preserve the beta143 APL cache boundary, reviewed identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and caches. Install through the idle helper and retain manual /reload.
+
+
+Beta150 incorporates official merged Warrior Battle Shout correction #1839 at 54adffc84269a665081a2949a031dca6991acf40 over stable WoWSims v1.0.156. Battle Shout no longer applies a zero-damage landed physical hit to its friendly target, preventing Thorns, Retribution Aura and Gift of Arthas reactions; its group buff still applies and the shout remains threat-free. A new official regression steps beyond the batch window to check Thorns. These Warrior implementation files are excluded from GuildSim native dependencies. No database, item stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta149 byte-for-byte. Preserve beta143 APL boundary, reviewed identities, every item revision, ten baseline exclusions, full qualified ilvl60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and caches. Install idle through the helper; manual /reload.

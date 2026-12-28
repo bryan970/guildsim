@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "3081201d834c24aa2f41286b41fc269ab3e1e74c",
+  "upstream_commit": "54adffc84269a665081a2949a031dca6991acf40",
   "release_tag": "v1.0.156",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.156",
-  "guildRelease": "0.2.0-beta.149",
+  "guildRelease": "0.2.0-beta.150",
   "base_release_commit": "3081201d834c24aa2f41286b41fc269ab3e1e74c",
-  "patchDescription": "Beta149 promotes already incorporated official source 3081201d834c24aa2f41286b41fc269ab3e1e74c to stable WoWSims v1.0.156. Actual, merged and stable pins agree. The stable release contains the upstream website consumables hand-grouping change #1838 already included in beta148. No new source, database, equipment stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three native engines rebuild byte-identically to beta148. Preserve the beta143 APL cache boundary, reviewed identities, every item revision, ten baseline exclusions, qualified ilvl 60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal settings and caches. Install through the idle helper and retain manual /reload.",
-  "merged_commit": "3081201d834c24aa2f41286b41fc269ab3e1e74c",
+  "patchDescription": "Beta150 incorporates official merged Warrior Battle Shout correction #1839 at 54adffc84269a665081a2949a031dca6991acf40 over stable WoWSims v1.0.156. Battle Shout no longer applies a zero-damage landed physical hit to its friendly target, preventing Thorns, Retribution Aura and Gift of Arthas reactions; its group buff still applies and the shout remains threat-free. A new official regression steps beyond the batch window to check Thorns. These Warrior implementation files are excluded from GuildSim native dependencies. No database, item stats, proc rates, Paladin combat, Ret rotation or protocol changes. All three rebuilt native engines must match beta149 byte-for-byte. Preserve beta143 APL boundary, reviewed identities, every item revision, ten baseline exclusions, full qualified ilvl60 coverage with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal choices and caches. Install idle through the helper; manual /reload.",
+  "merged_commit": "54adffc84269a665081a2949a031dca6991acf40",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable tag promotion only; exact source and native bytes match beta148. Existing reviewed cache identities and all ten changed-item exclusions retained.",
+  "cacheCompatibilityReason": "Excluded Warrior changes only; all three engines are byte-identical to beta149 and reviewed identities and ten exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
