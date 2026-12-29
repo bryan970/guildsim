@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.160**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.161**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.164, commit `af82f5636f70f6e505d255b19d88f8f8a6f3e776`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.164 plus merged Ret presets, commit `1f6f62f5c867a30801e1b4dbb87c8c49b48037f7`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -454,3 +454,6 @@ Ultra-BiS compares the complete zero-tier and five-piece Justice reference targe
 
 
 Beta160 promotes already incorporated source af82f5636f70f6e505d255b19d88f8f8a6f3e776 to official stable WoWSims v1.0.164. Actual, merged and stable pins agree. The cooldown correction in #1851 already shipped in beta159. No new source, protocol, database, equipment stats, proc rates or Ret rotation changes. Preserve the beta159 native cache boundary and identities, item revisions and ten exclusions. Keep the Ultra-BiS complete-set view, personal assumptions, equal slot enchants and honest guide attribution. Qualified full catalogue, fishing exclusions, fixed references, personal choices and history remain unchanged. Existing helper activates when idle and reuses matching caches. Manual /reload only.
+
+
+Beta161 includes official merged Ret preset update #1857 at 1f6f62f5c867a30801e1b4dbb87c8c49b48037f7 over stable v1.0.164. It adds P1 Realistic gear sets for Unsealed Wrath and Holy Shock. Each uses five Justice pieces, items at most ilvl72 and at most two drops per raid boss. Existing default BiS sets remain unchanged. No item records, stats, proc rates, combat Go code, rotation logic or protocols changed. Personal gear, assumptions and Ultra-BiS targets remain unchanged. Preserve the beta159 cache boundary after proving native compatibility. Keep the full qualified catalogue, equal enchants, fishing exclusions, fixed references and history. Manual /reload only.
