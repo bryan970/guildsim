@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `f9b04ca8d9530e7becf244c803d5d301c684ba6a` (stable v1.0.160). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `46742a71b2bac3092d252ede0d7c838b494cc514` (stable v1.0.163). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are f9b04ca8d9530e7becf244c803d5d301c684ba6a. ENGINE_RELEASE_COMMIT is f9b04ca8d9530e7becf244c803d5d301c684ba6a, the official stable v1.0.160 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 46742a71b2bac3092d252ede0d7c838b494cc514. ENGINE_RELEASE_COMMIT is 46742a71b2bac3092d252ede0d7c838b494cc514, the official stable v1.0.163 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -405,3 +405,6 @@ Beta156 incorporates official merged website cleanup #1846 and rotation-editor m
 
 
 Beta157 promotes already incorporated official source f9b04ca8d9530e7becf244c803d5d301c684ba6a to stable WoWSims v1.0.160. Actual, merged and stable pins agree. The stable release contains excluded website cleanup #1846 and healing-only Multishield menu correction #1848 already shipped in beta156. No new source, schema, database, item stats, proc rates, Paladin combat or Ret rotation changes. All three native engines rebuild byte-identically to beta156. Preserve the beta153 shared-runtime boundary, reviewed identities, every item revision and ten baseline exclusions. Keep qualified ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup, history and matching completed caches. Let the existing helper activate when idle and republish current provenance. Use manual /reload.
+
+
+Beta158 incorporates official stable WoWSims v1.0.163 at 46742a71b2bac3092d252ede0d7c838b494cc514. New Ret-relevant shared-core and Paladin fix #1850 directs helpful healing spells aimed at an enemy by the rotation to their caster. Higher-rank periodic checks use the resolved target. Lay on Hands mana restoration is attributed to its recipient. Swapping away from dual wield clears the old off-hand timer, and prepull swaps open at the new off-hand weapon speed. Official regressions cover Paladin heals, Lay on Hands resource ownership, periodic ranks and repeated swap iterations. Oath of Light and Vigil aimed at an enemy remain unchanged. Intervening Warrior #1847 and Rogue #1849 remain excluded from Ret-only native dependencies. No database, equipment stats, proc-rate or protocol changes. Shared healing and swap-state changes establish a new actual native cache boundary heals-offhand-runtime-20261228-v1. Preserve history without older global cache aliases, all item revisions and ten exclusions. The first qualified catalogue refresh recalculates at final native precision, then matching requests reuse new entries. Retain ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits and personal choices. Existing idle helper activates the validated signed package. Manual /reload loads completed results.

@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "f9b04ca8d9530e7becf244c803d5d301c684ba6a",
-  "release_tag": "v1.0.160",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.160",
-  "guildRelease": "0.2.0-beta.157",
-  "base_release_commit": "f9b04ca8d9530e7becf244c803d5d301c684ba6a",
-  "patchDescription": "Beta157 promotes already incorporated official source f9b04ca8d9530e7becf244c803d5d301c684ba6a to stable WoWSims v1.0.160. Actual, merged and stable pins agree. The stable release contains excluded website cleanup #1846 and healing-only Multishield menu correction #1848 already shipped in beta156. No new source, schema, database, item stats, proc rates, Paladin combat or Ret rotation changes. All three native engines rebuild byte-identically to beta156. Preserve the beta153 shared-runtime boundary, reviewed identities, every item revision and ten baseline exclusions. Keep qualified ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup, history and matching completed caches. Let the existing helper activate when idle and republish current provenance. Use manual /reload.",
-  "merged_commit": "f9b04ca8d9530e7becf244c803d5d301c684ba6a",
+  "upstream_commit": "46742a71b2bac3092d252ede0d7c838b494cc514",
+  "release_tag": "v1.0.163",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.163",
+  "guildRelease": "0.2.0-beta.158",
+  "base_release_commit": "46742a71b2bac3092d252ede0d7c838b494cc514",
+  "patchDescription": "Beta158 incorporates official stable WoWSims v1.0.163 at 46742a71b2bac3092d252ede0d7c838b494cc514. New Ret-relevant shared-core and Paladin fix #1850 directs helpful healing spells aimed at an enemy by the rotation to their caster. Higher-rank periodic checks use the resolved target. Lay on Hands mana restoration is attributed to its recipient. Swapping away from dual wield clears the old off-hand timer, and prepull swaps open at the new off-hand weapon speed. Official regressions cover Paladin heals, Lay on Hands resource ownership, periodic ranks and repeated swap iterations. Oath of Light and Vigil aimed at an enemy remain unchanged. Intervening Warrior #1847 and Rogue #1849 remain excluded from Ret-only native dependencies. No database, equipment stats, proc-rate or protocol changes. Shared healing and swap-state changes establish a new actual native cache boundary heals-offhand-runtime-20261228-v1. Preserve history without older global cache aliases, all item revisions and ten exclusions. The first qualified catalogue refresh recalculates at final native precision, then matching requests reuse new entries. Retain ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits and personal choices. Existing idle helper activates the validated signed package. Manual /reload loads completed results.",
+  "merged_commit": "46742a71b2bac3092d252ede0d7c838b494cc514",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable tag promotion only. Exact source and native bytes match beta156. Preserve beta153 reviewed runtime cache identities, every item revision and all ten exclusions.",
+  "cacheCompatibilityReason": "Shared healing-target and off-hand swap-state corrections establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and ten baseline exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -35,8 +35,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "513c84999ee3a5aa7559f51c96c84b876ab1565ec4dfd62ddb92944a0703fb10",
-      "executableSha256": "f891094dc7689f8566ba9ed92674ee6071e467cb2f88d6b67e3f57cd4a681bef",
+      "identitySha256": "09dc0974d82098e910ffda39fd05f0cdfa00db9b78807b417d68b3cdf9a386e1",
+      "executableSha256": "09dc0974d82098e910ffda39fd05f0cdfa00db9b78807b417d68b3cdf9a386e1",
       "excludedItemIds": [
         934,
         1728,
@@ -51,8 +51,8 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "4aefc61f40816237ed79941fa41be37d001cdc4dd93b7a68347e30b3332b2079",
-      "executableSha256": "fdc38517fe1714fb54eb13084864c03195bd3682888b6382140150c3323570f8",
+      "identitySha256": "c3453b2b6d20fcd96f135da6650bfa5121c09c07000fa169025c17e535dd2ea4",
+      "executableSha256": "c3453b2b6d20fcd96f135da6650bfa5121c09c07000fa169025c17e535dd2ea4",
       "excludedItemIds": [
         934,
         1728,
@@ -67,5 +67,5 @@
       ]
     }
   },
-  "nativeCacheBoundary": "shared-runtime-helpers-20261228-v1"
+  "nativeCacheBoundary": "heals-offhand-runtime-20261228-v1"
 }

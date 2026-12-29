@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.157**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.158**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.160, commit `f9b04ca8d9530e7becf244c803d5d301c684ba6a`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.163, commit `46742a71b2bac3092d252ede0d7c838b494cc514`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -442,3 +442,6 @@ Beta156 incorporates official merged website cleanup #1846 and rotation-editor m
 
 
 Beta157 promotes already incorporated official source f9b04ca8d9530e7becf244c803d5d301c684ba6a to stable WoWSims v1.0.160. Actual, merged and stable pins agree. The stable release contains excluded website cleanup #1846 and healing-only Multishield menu correction #1848 already shipped in beta156. No new source, schema, database, item stats, proc rates, Paladin combat or Ret rotation changes. All three native engines rebuild byte-identically to beta156. Preserve the beta153 shared-runtime boundary, reviewed identities, every item revision and ten baseline exclusions. Keep qualified ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits, personal setup, history and matching completed caches. Let the existing helper activate when idle and republish current provenance. Use manual /reload.
+
+
+Beta158 incorporates official stable WoWSims v1.0.163 at 46742a71b2bac3092d252ede0d7c838b494cc514. New Ret-relevant shared-core and Paladin fix #1850 directs helpful healing spells aimed at an enemy by the rotation to their caster. Higher-rank periodic checks use the resolved target. Lay on Hands mana restoration is attributed to its recipient. Swapping away from dual wield clears the old off-hand timer, and prepull swaps open at the new off-hand weapon speed. Official regressions cover Paladin heals, Lay on Hands resource ownership, periodic ranks and repeated swap iterations. Oath of Light and Vigil aimed at an enemy remain unchanged. Intervening Warrior #1847 and Rogue #1849 remain excluded from Ret-only native dependencies. No database, equipment stats, proc-rate or protocol changes. Shared healing and swap-state changes establish a new actual native cache boundary heals-offhand-runtime-20261228-v1. Preserve history without older global cache aliases, all item revisions and ten exclusions. The first qualified catalogue refresh recalculates at final native precision, then matching requests reuse new entries. Retain ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits and personal choices. Existing idle helper activates the validated signed package. Manual /reload loads completed results.
