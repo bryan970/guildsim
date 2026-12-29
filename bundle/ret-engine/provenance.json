@@ -1,10 +1,10 @@
 {
   "upstream_commit": "1f6f62f5c867a30801e1b4dbb87c8c49b48037f7",
-  "release_tag": "v1.0.164",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.164",
-  "guildRelease": "0.2.0-beta.161",
-  "base_release_commit": "af82f5636f70f6e505d255b19d88f8f8a6f3e776",
-  "patchDescription": "Beta161 includes official merged Ret preset update #1857 at 1f6f62f5c867a30801e1b4dbb87c8c49b48037f7 over stable v1.0.164. It adds P1 Realistic gear sets for Unsealed Wrath and Holy Shock. Each uses five Justice pieces, items at most ilvl72 and at most two drops per raid boss. Existing default BiS sets remain unchanged. No item records, stats, proc rates, combat Go code, rotation logic or protocols changed. Personal gear, assumptions and Ultra-BiS targets remain unchanged. Preserve the beta159 cache boundary after proving native compatibility. Keep the full qualified catalogue, equal enchants, fishing exclusions, fixed references and history. Manual /reload only.",
+  "release_tag": "v1.0.165",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.165",
+  "guildRelease": "0.2.0-beta.162",
+  "base_release_commit": "1f6f62f5c867a30801e1b4dbb87c8c49b48037f7",
+  "patchDescription": "Beta162 promotes already incorporated source 1f6f62f5c867a30801e1b4dbb87c8c49b48037f7 to official stable WoWSims v1.0.165. Actual, merged and stable pins agree. The optional P1 Realistic Ret presets in #1857 already shipped in beta161. No source, schema, database, stats, proc rates, rotation or combat mechanics changed. Preserve the beta159 native cache boundary, item revisions and ten exclusions after proving rebuilt byte equality. Keep Ultra-BiS complete targets and personal setup unchanged. Full qualified catalogue, equal enchants, fishing exclusions, fixed references and history remain intact. The existing helper activates idle and reuses matching caches. Manual /reload only.",
   "merged_commit": "1f6f62f5c867a30801e1b4dbb87c8c49b48037f7",
   "verifiedProposal": {
     "number": 1582,
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Only official Ret preset resources change. Native compatibility requires rebuilt byte equality. Preserve reviewed beta159 runtime identities, item revisions and ten exclusions.",
+  "cacheCompatibilityReason": "Stable tag promotion only. Native bytes match161. Preserve beta159 runtime boundary, item revisions and ten exclusions.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
