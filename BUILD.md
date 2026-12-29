@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `af82f5636f70f6e505d255b19d88f8f8a6f3e776` (stable v1.0.163 plus merged cooldown correction). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `af82f5636f70f6e505d255b19d88f8f8a6f3e776` (stable v1.0.164). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are af82f5636f70f6e505d255b19d88f8f8a6f3e776. ENGINE_RELEASE_COMMIT is 46742a71b2bac3092d252ede0d7c838b494cc514, the official stable v1.0.163 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are af82f5636f70f6e505d255b19d88f8f8a6f3e776. ENGINE_RELEASE_COMMIT is af82f5636f70f6e505d255b19d88f8f8a6f3e776, the official stable v1.0.164 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -414,3 +414,6 @@ Beta159 incorporates official merged cooldown correction #1851 at af82f5636f70f6
 
 
 Ultra-BiS compares the complete zero-tier and five-piece Justice reference targets from RetBiS using the current character, raid support and consumables. Both targets inherit the same equipped-slot enchants. The screen includes each target's own trinket pair and acquisition sources. These are complete-set guide targets, not an exhaustive whole-gear optimizer. The helper compares these three sets before continuing every qualified catalogue item at final precision. A current-engine, current-character result must clear its paired error before the screen says the no-tier target leads. Missing effects, provisional rates and unverified sources retain their labels. The guide's published Human results are kept separate from personal native results. No personal scenarios, fixed references or trinket pools change.
+
+
+Beta160 promotes already incorporated source af82f5636f70f6e505d255b19d88f8f8a6f3e776 to official stable WoWSims v1.0.164. Actual, merged and stable pins agree. The cooldown correction in #1851 already shipped in beta159. No new source, protocol, database, equipment stats, proc rates or Ret rotation changes. Preserve the beta159 native cache boundary and identities, item revisions and ten exclusions. Keep the Ultra-BiS complete-set view, personal assumptions, equal slot enchants and honest guide attribution. Qualified full catalogue, fishing exclusions, fixed references, personal choices and history remain unchanged. Existing helper activates when idle and reuses matching caches. Manual /reload only.

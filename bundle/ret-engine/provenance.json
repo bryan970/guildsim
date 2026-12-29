@@ -1,10 +1,10 @@
 {
   "upstream_commit": "af82f5636f70f6e505d255b19d88f8f8a6f3e776",
-  "release_tag": "v1.0.163",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.163",
-  "guildRelease": "0.2.0-beta.159",
-  "base_release_commit": "46742a71b2bac3092d252ede0d7c838b494cc514",
-  "patchDescription": "Beta159 incorporates official merged cooldown correction #1851 at af82f5636f70f6e505d255b19d88f8f8a6f3e776 over stable WoWSims v1.0.163 at 46742a71b2bac3092d252ede0d7c838b494cc514. Spells flagged Cooldown On Event start their own and shared category cooldowns when their buff ends. They cannot be cast while that buff remains active. This covers Arcanite Dragonling and Paladin Divine Favor. Arcanite Dragonling has the game-files attribute, but no uses were found in the cited reports. Its category timing remains an evidence limitation. No item database, equipment stats, proc rates or protocols change. The shared cast and spell-registration changes establish a new actual native cache boundary cooldown-on-event-20261229-v1. Preserve historical caches, item revisions, ten exclusions, equal enchants and all personal choices. The existing catalogue run finishes before activation. The first new-runtime catalogue refresh recalculates at final native precision, then matching runs reuse it. Keep the ilvl60 floor and explicit exceptions, fishing exclusions, selected slots, fixed references and uncertainty labels. Manual /reload loads completed results. Ultra-BiS compares the complete zero-tier and five-piece Justice reference targets from RetBiS using the current character, raid support and consumables. Both targets inherit the same equipped-slot enchants. The screen includes each target's own trinket pair and acquisition sources. These are complete-set guide targets, not an exhaustive whole-gear optimizer. The helper compares these three sets before continuing every qualified catalogue item at final precision. A current-engine, current-character result must clear its paired error before the screen says the no-tier target leads. Missing effects, provisional rates and unverified sources retain their labels. The guide's published Human results are kept separate from personal native results. No personal scenarios, fixed references or trinket pools change.",
+  "release_tag": "v1.0.164",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.164",
+  "guildRelease": "0.2.0-beta.160",
+  "base_release_commit": "af82f5636f70f6e505d255b19d88f8f8a6f3e776",
+  "patchDescription": "Beta160 promotes already incorporated source af82f5636f70f6e505d255b19d88f8f8a6f3e776 to official stable WoWSims v1.0.164. Actual, merged and stable pins agree. The cooldown correction in #1851 already shipped in beta159. No new source, protocol, database, equipment stats, proc rates or Ret rotation changes. Preserve the beta159 native cache boundary and identities, item revisions and ten exclusions. Keep the Ultra-BiS complete-set view, personal assumptions, equal slot enchants and honest guide attribution. Qualified full catalogue, fishing exclusions, fixed references, personal choices and history remain unchanged. Existing helper activates when idle and reuses matching caches. Manual /reload only.",
   "merged_commit": "af82f5636f70f6e505d255b19d88f8f8a6f3e776",
   "verifiedProposal": {
     "number": 1582,
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Shared cooldown-on-event changes establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and ten baseline exclusions remain.",
+  "cacheCompatibilityReason": "Stable label promotion only. Exact source and all native bytes must match beta159. Preserve beta159 native identities, every item revision and all ten exclusions.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
