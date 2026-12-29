@@ -287,7 +287,7 @@ local function showNotice()
     if not notice then
         notice=CreateFrame("Button","GuildSimBetaUpdateNotice",UIParent,"UIPanelButtonTemplate")
         notice:SetSize(310,25);notice:SetPoint("TOP",UIParent,"TOP",0,-115)
-        notice:SetText("Ret Sim: new items — Update sims")
+        notice:SetText("Ret Sim: new items â€” Update sims")
         notice:SetScript("OnClick",function()ns.ReloadSimResults(true)end)
         local close=CreateFrame("Button",nil,notice,"UIPanelCloseButton")
         close:SetSize(24,24);close:SetPoint("RIGHT",notice,"RIGHT",0,0)
@@ -330,13 +330,13 @@ local function tooltip(tip)
         if added and C_Timer then C_Timer.After(0,showNotice) end
         if ns.payload and ns.payload.guid==UnitGUID("player") then
             local full,why=ns.ItemComparison(link)
-            tip:AddLine("Ret Sim — full item comparison",0.3,0.85,1)
+            tip:AddLine("Ret Sim â€” full item comparison",0.3,0.85,1)
             if full then
                 if full.comparisonLabel then tip:AddLine(full.comparisonLabel.."; catalog DPS, not current trinket DPS.",0.7,0.85,1,true) end
                 tip:AddLine(string.format("%+.2f DPS (%+.2f%%) replacing %s",full.delta,full.percent,full.baselineName),full.delta>=0 and 0.3 or 1,full.delta>=0 and 1 or 0.4,0.5,true)
                 if full.enchantPolicy=='equipped-slot-v1' then tip:AddLine((full.comparisonEnchant or 0)>0 and "Equal enchants: equipped slot's enchant applied to both items." or "Equal enchants: neither item enchanted in this comparison.",0.7,0.85,1,true) end
-                if full.iterations then tip:AddLine(string.format("%d iterations; estimated mean DPS error ±%.2f",full.iterations,full.meanError95 or 0),0.7,0.7,0.7,true) end
-                if full.pairedError95 then tip:AddLine(string.format("WoWSims bulk: swap DPS error ±%.2f (95%%)",full.pairedError95),0.7,0.85,1,true) end
+                if full.iterations then tip:AddLine(string.format("%d iterations; estimated mean DPS error Â±%.2f",full.iterations,full.meanError95 or 0),0.7,0.7,0.7,true) end
+                if full.pairedError95 then tip:AddLine(string.format("WoWSims bulk: swap DPS error Â±%.2f (95%%)",full.pairedError95),0.7,0.85,1,true) end
                 if full.uncertain then tip:AddLine("Difference is within estimated simulation sampling error.",1,0.75,0.3,true) end
                 if full.procProvisional then tip:AddLine("Proc-rate assumption is provisional.",1,0.75,0.3,true) end
                 if full.missingEffects then tip:AddLine("Partial model; no upgrade arrow. WoWSims missing: "..full.missingEffects,1,0.75,0.3,true) end
@@ -367,7 +367,7 @@ function ns.ShowItemResults()
     if not fresh then lines[#lines+1]=why end
     if p then
         local engine=ns.payload and ns.payload.wowsims
-        if engine then lines[#lines+1]="WoWSims "..(engine.release_tag or "").." — "..string.sub(engine.upstream_commit or "",1,12) end
+        if engine then lines[#lines+1]="WoWSims "..(engine.release_tag or "").." â€” "..string.sub(engine.upstream_commit or "",1,12) end
         if p.comparisonLabel then lines[#lines+1]=p.comparisonLabel..". Catalog DPS uses this pair rather than your currently worn trinkets." end
         lines[#lines+1]=string.format("Baseline %.2f DPS; %d iterations per set; %ds; boss level %d",p.baselineDps,p.iterations,p.duration,p.targetLevel)
         lines[#lines+1]="Each comparison changes one item and applies the equipped slot's enchant to both items. Rings/trinkets test both legal slots with each slot's enchant."
@@ -609,11 +609,11 @@ local function refreshBrowser()
     if lootMode then f.title:SetText(browserSlots[f.slot][1].." loot availability") end
     local equipped=GetInventoryItemLink and GetInventoryItemLink("player",browserSlots[f.slot][2])
     local equippedName=equipped and equipped:match("|h%[([^%]]+)%]|h")
-    f.subtitle:SetText(pairMode and (profileLabel().." target · two trinkets change together; all other gear stays fixed.") or equippedName and "Equipped: "..equippedName or "Compare one upgrade at a time against your reference setup.")
+    f.subtitle:SetText(pairMode and (profileLabel().." target Â· two trinkets change together; all other gear stays fixed.") or equippedName and "Equipped: "..equippedName or "Compare one upgrade at a time against your reference setup.")
     local reference=(data and data.comparisonLabel or "No simulation setup loaded"):gsub("^Reference trinkets: ","")
-    f.setup:SetText((data and data.baselineDps and string.format("Reference: %.1f DPS   ·   ",data.baselineDps) or "")..reference)
+    f.setup:SetText((data and data.baselineDps and string.format("Reference: %.1f DPS   Â·   ",data.baselineDps) or "")..reference)
     local rows,why=browserRows(browserSlots[f.slot][3],pairMode,browserSlots[f.slot][2])
-    if why then f.setup:SetText("Saved setup · update needed   ·   "..reference) end
+    if why then f.setup:SetText("Saved setup Â· update needed   Â·   "..reference) end
     if lootMode then
         rows=ns.FutureLootRows(browserSlots[f.slot][3]);why=nil
         f.subtitle:SetText("Available, upcoming and unverified loot; select a slot to browse.")
@@ -640,17 +640,17 @@ local function refreshBrowser()
     local pages=math.max(1,math.ceil(#filtered/pageSize));f.page=math.min(f.page,pages)
     local simulated=0;for _,row in ipairs(filtered) do if row.dps then simulated=simulated+1 end end
     local stale=0;for _,row in ipairs(filtered) do if row.stale then stale=stale+1 end end
-    f.pageText:SetText(stale>0 and string.format("%d current · %d need update / %d listed · Page %d of %d",simulated,stale,#filtered,f.page,pages) or string.format("%d simulated / %d listed   ·   Page %d of %d",simulated,#filtered,f.page,pages))
+    f.pageText:SetText(stale>0 and string.format("%d current Â· %d need update / %d listed Â· Page %d of %d",simulated,stale,#filtered,f.page,pages) or string.format("%d simulated / %d listed   Â·   Page %d of %d",simulated,#filtered,f.page,pages))
     local coverage=browserSlots[f.slot][3]==13 and ns.weaponResults or p
     if not pairMode and coverage then
         f.pageText:SetText(string.format("%d shown | %d variants tested (%s) | Page %d of %d",#filtered,coverage.catalogVariants or coverage.completedVariants or 0,coverage.scope=="all" and "full catalog" or "focused",f.page,pages))
     end
     f.status:SetText(poolEdited and "Pool edited. Click Update sims to save it; load results when the helper is ready." or why or
         (not pairMode and f.upgrades:GetChecked() and procEstimates>0 and (f.includeProc:GetChecked() and "Proc estimates included: these gains depend on provisional weapon proc rates and are not confirmed upgrades." or string.format("%d simulated gains use provisional weapon proc rates. Enable Include proc estimates to inspect them.",procEstimates)) or
-        not pairMode and f.upgrades:GetChecked() and #filtered==0 and "No confirmed upgrades for this slot in the tested items. Uncheck Upgrades only for estimates and catalog entries." or "Reference DPS. ~ screening estimate   * partial model   ≈ within sampling error. Hover for item details."))
+        not pairMode and f.upgrades:GetChecked() and #filtered==0 and "No confirmed upgrades for this slot in the tested items. Uncheck Upgrades only for estimates and catalog entries." or "Reference DPS. ~ screening estimate   * partial model   â‰ˆ within sampling error. Hover for item details."))
     if pairMode and data and not poolEdited then
         local count=0;for _ in pairs(data.pool or {}) do count=count+1 end
-        local message=string.format("%d pool trinkets • %d pairs • %d slot orders. Close DPS results may be ties; * means partial model.",count,#(data.rows or {}),data.testedOrders or 0)
+        local message=string.format("%d pool trinkets â€¢ %d pairs â€¢ %d slot orders. Close DPS results may be ties; * means partial model.",count,#(data.rows or {}),data.testedOrders or 0)
         for id,reason in pairs(data.poolErrors or {}) do message=message.." Excluded "..id..": "..reason;break end
         f.status:SetText(why or message)
     end
@@ -694,12 +694,12 @@ local function refreshBrowser()
             b.item:SetText(pairMode and (row.detail.firstName.."\n"..row.detail.secondName) or row.name)
             b.item:SetHeight(pairMode and 34 or 18)
             b.item:SetTextColor(color[1],color[2],color[3])
-            b.model:SetText(row.stale and "Saved result · update needed" or not row.dps and "Not simulated" or row.provisional and (row.procEstimate and "Proc-rate estimate" or "Partial model") or row.uncertain and "Statistical tie" or row.screening and "Screening estimate" or "Simulated")
+            b.model:SetText(row.stale and "Saved result Â· update needed" or not row.dps and "Not simulated" or row.provisional and (row.procEstimate and "Proc-rate estimate" or "Partial model") or row.uncertain and "Statistical tie" or row.screening and "Screening estimate" or "Simulated")
             if lootMode then b.model:SetText((availabilityLabels[row.availability] or "Availability unverified")..(row.unrevealed and " - stats unrevealed" or "")) end
             b.model:SetShown(not pairMode)
             b.source:SetText(row.source or "Acquisition source unverified")
-            b.dps:SetText(row.dps and string.format("%.1f",row.dps) or "—")
-            b.delta:SetText(row.delta and string.format("%+.1f",row.delta) or "—")
+            b.dps:SetText(row.dps and string.format("%.1f",row.dps) or "â€”")
+            b.delta:SetText(row.delta and string.format("%+.1f",row.delta) or "â€”")
             if row.provisional then b.delta:SetTextColor(1,.77,.28)
             elseif row.uncertain then b.delta:SetTextColor(.70,.76,.86)
             elseif row.delta and row.delta>0 then b.delta:SetTextColor(.25,1,.55)
@@ -722,10 +722,11 @@ function ns.ShowGearBrowser(mode,slot,docked)
         f.gearTab=button(f,"Gear",22,-97,150,function()f.mode="gear";f.page=1;f.search:SetText("");refreshBrowser()end)
         f.pairTab=button(f,"Trinket pairs",179,-97,150,function()f.mode="pairs";f.page=1;f.search:SetText("");refreshBrowser()end)
         f.lootTab=button(f,"Loot availability",336,-97,160,function()f.mode="loot";f.page=1;f.search:SetText("");refreshBrowser()end)
+        f.ultraTab=button(f,"Ultra-BiS",504,-97,140,function()ns.ShowUltraBis()end)
         f.lootButton=button(body,"Upcoming",640,-139,230,function()f.lootFilter=f.lootFilter%#lootFilters+1;f.page=1;refreshBrowser()end)
         local sync=button(body,"Update sims",839,-22,150,function()ns.ReloadSimResults(true)end);sync:SetSelected(true)
         button(body,"Load results",996,-22,150,function()ns.ReloadSimResults(false)end)
-        f.leftTitle=text(f,"Equipped gear — select a slot",22,-140,230,"GameFontNormal")
+        f.leftTitle=text(f,"Equipped gear â€” select a slot",22,-140,230,"GameFontNormal")
         f.slots={}
         for i,slot in ipairs(browserSlots) do
             local index=i;local b=CreateFrame("Button",nil,f)
@@ -772,7 +773,7 @@ function ns.ShowGearBrowser(mode,slot,docked)
         button(f.poolEditor,"Add trinket",16,-111,170,function()if ns.EditTrinketPool(f.poolInput:GetText(),false) then f.poolInput:SetText("");refreshBrowser()end end)
         button(f.poolEditor,"Exclude trinket",198,-111,170,function()if ns.EditTrinketPool(f.poolInput:GetText(),true) then f.poolInput:SetText("");refreshBrowser()end end)
         f.poolButton=button(body,"Manage pool",991,-139,155,function()f.poolEditor:SetShown(not f.poolEditor:IsShown())end)
-        f.searchHint=text(body,"Search items or source…",282,-145,200);f.searchHint:SetTextColor(.64,.69,.77)
+        f.searchHint=text(body,"Search items or sourceâ€¦",282,-145,200);f.searchHint:SetTextColor(.64,.69,.77)
         f.search:SetScript("OnTextChanged",function()f.page=1;f.searchHint:SetShown(f.search:GetText()=="");refreshBrowser()end)
         text(body,"Item / trinket pair",333,-203,325,"GameFontNormal")
         text(body,"Source / model status",690,-203,220,"GameFontNormal")
@@ -802,7 +803,7 @@ function ns.ShowGearBrowser(mode,slot,docked)
                     local row=b.data.detail
                     GameTooltip:AddLine("Pair: "..row.firstName.." + "..row.secondName,1,.82,.35,true)
                     GameTooltip:AddLine("Slot 13: "..row.firstName.."; slot 14: "..row.secondName,.8,.8,.8,true)
-                    GameTooltip:AddLine(string.format("%d iterations; swap DPS error ±%.2f (95%%).",row.iterations,row.pairedError95),.7,.85,1,true)
+                    GameTooltip:AddLine(string.format("%d iterations; swap DPS error Â±%.2f (95%%).",row.iterations,row.pairedError95),.7,.85,1,true)
                     for _,order in ipairs(row.orders or {}) do
                         local active=pairData();local pool=active and active.pool or {}
                         local a=pool[order.first];local b=pool[order.second]
@@ -883,7 +884,7 @@ local function updateCharacterPanel()
     local p=ns.itemResults;local fresh=ns.ItemComparisonsFresh()
     panel.baseline:SetText(fresh and p and p.baselineDps and string.format("%.1f DPS",p.baselineDps) or "Needs sync")
     local current=0;for _ in pairs(p and (p.compact or p.items) or {}) do current=current+1 end
-    panel.reference:SetText(string.format("Reference setup  ·  %d / %d simulated",current,p and p.catalogVariants or current))
+    panel.reference:SetText(string.format("Reference setup  Â·  %d / %d simulated",current,p and p.catalogVariants or current))
     panel.coverage:SetText("Select a slot to compare upgrades")
     local height=panel.GetHeight and panel:GetHeight() or 600
     if (height or 600)<480 then
@@ -914,7 +915,7 @@ function ns.AttachCharacterPanel()
     local panel=CreateFrame("Frame","GuildSimBetaCharacterPanel",CharacterFrame,"BackdropTemplate");ns.characterPanel=panel
     panel:SetWidth(320);panel:SetClampedToScreen(true);panel:SetFrameStrata("DIALOG")
     surface(panel)
-    text(panel,"GuildSimBeta  ·  My gear",14,-18,270,"GameFontNormal")
+    text(panel,"GuildSimBeta  Â·  My gear",14,-18,270,"GameFontNormal")
     local close=CreateFrame("Button",nil,panel,"UIPanelCloseButton");close:SetPoint("TOPRIGHT",-4,-4)
     panel.baseline=text(panel,"",14,-43,290,"GameFontNormalLarge")
     panel.reference=text(panel,"",14,-72,290,"GameFontNormalSmall")
@@ -963,3 +964,91 @@ dockEvents:SetScript("OnEvent",function()
     if C_Timer and C_Timer.After then C_Timer.After(.15,updateCharacterPanel) else updateCharacterPanel() end
 end)
 ns.AttachCharacterPanel()
+
+local ultraWindow
+function ns.UltraBisFresh()
+    local p=ns.ultraBis
+    if not p or p.guid~=UnitGUID("player") then return false,"Complete-set results have not loaded for this character." end
+    if not p.complete then return false,p.error or "Complete-set comparisons are pending." end
+    if (p.iterations or 0)<12500 then return false,"Complete-set comparisons need final precision." end
+    if p.policy~="whole-sets-equipped-slot-enchants-v1" then return false,"Complete-set comparison rules changed. Update sims." end
+    if ns.engineCommit and p.engineCommit~=ns.engineCommit then return false,"Simulation engine updated. Update sims to refresh these sets." end
+    if time()-(p.generated or 0)>7*86400 then return false,"Complete-set results need refreshing." end
+    if not ns.LiveSimExport or not ns.SameCombatExport(ns.LiveSimExport(),p.sourceExport) then
+        return false,"Your combat gear or talents changed. Update sims to refresh these sets."
+    end
+    return true
+end
+local function refreshUltraBis()
+    local f=ultraWindow;if not f then return end
+    local p=ns.ultraBis;local fresh,why=ns.UltraBisFresh()
+    local sets=p and p.sets or {};local chosen=sets[f.setKey] or {}
+    f.ultraButton:SetSelected(f.setKey=="ultra");f.tierButton:SetSelected(f.setKey=="tier")
+    f.target:SetText(f.setKey=="ultra" and "Zero-tier target - 0 set pieces" or "Tier reference - five-piece Justice")
+    local function dps(value)return fresh and value and string.format("%.1f DPS",value) or "Pending" end
+    f.current:SetText("Your kit: "..dps(p and p.currentDps))
+    f.tier:SetText("Five-piece Justice: "..dps(sets.tier and sets.tier.dps))
+    f.ultra:SetText("No tier: "..dps(sets.ultra and sets.ultra.dps))
+    if fresh then
+        local labels={higher="No tier leads",lower="Tier leads",tie="Statistical tie",partial="Partial model"}
+        f.verdict:SetText(string.format("%s: %+.1f DPS vs tier | 95%% error +/-%.1f | %s iterations",labels[p.verdict] or "Compared",p.deltaVsTier or 0,p.pairedError95 or 0,tostring(p.iterations or 0)))
+        f.verdict:SetTextColor(p.verdict=="higher" and .25 or 1,p.verdict=="higher" and 1 or .8,.5)
+    else
+        f.verdict:SetText(why or "Update sims, then load results.");f.verdict:SetTextColor(1,.8,.35)
+    end
+    f.assumptions:SetText(p and p.assumptions or "Uses your character settings and equal equipped-slot enchants. Each target includes its own trinkets.")
+    for i,b in ipairs(f.rows) do
+        local row=chosen.rows and chosen.rows[i]
+        if row and row.id then
+            b:Show();b.link="item:"..row.id..":"..(row.enchant or 0)
+            b.slot:SetText(row.slot);b.item:SetText(row.name)
+            local color=qualityPalette[row.quality or 1] or qualityPalette[1];b.item:SetTextColor(color[1],color[2],color[3])
+            b.source:SetText((row.availability=="available" and "" or "Unverified: ")..(row.source or "Acquisition source unverified"))
+            b.icon:SetTexture((GetItemIcon and GetItemIcon(row.id)) or "Interface\\Icons\\INV_Misc_QuestionMark")
+        else b:Hide() end
+    end
+    f.empty:SetShown(not chosen.rows or #chosen.rows==0)
+    local limits=p and (next(p.missingEffects or {}) or next(p.provisionalRates or {}))
+    f.note:SetText(limits and "Some effects or proc rates remain provisional. This is a model comparison, not a confirmed upgrade." or
+        "Complete-set targets from RetBiS. Individual swaps can lose tier bonuses. Availability is shown separately from simulated DPS.")
+end
+function ns.ShowUltraBis()
+    if not ultraWindow then
+        local f=CreateFrame("Frame","GuildSimBetaUltraBis",UIParent,"BackdropTemplate");ultraWindow=f
+        f:SetSize(1000,710);f:SetPoint("CENTER");f:SetFrameStrata("DIALOG");f:SetClampedToScreen(true);surface(f)
+        f:EnableMouse(true);f:SetMovable(true);f:RegisterForDrag("LeftButton");f:SetScript("OnDragStart",f.StartMoving);f:SetScript("OnDragStop",f.StopMovingOrSizing)
+        local close=CreateFrame("Button",nil,f,"UIPanelCloseButton");close:SetPoint("TOPRIGHT",-5,-5)
+        text(f,"Ultra-BiS",22,-22,600,"GameFontNormalLarge")
+        f.ultraButton=button(f,"No-tier target",22,-54,160,function()f.setKey="ultra";refreshUltraBis()end)
+        f.tierButton=button(f,"Tier reference",190,-54,160,function()f.setKey="tier";refreshUltraBis()end)
+        button(f,"Update sims",654,-22,150,function()ns.ReloadSimResults(true)end)
+        button(f,"Load results",812,-22,150,function()ns.ReloadSimResults(false)end)
+        f.current=text(f,"",22,-100,290);f.tier=text(f,"",340,-100,300);f.ultra=text(f,"",670,-100,290)
+        f.verdict=text(f,"",22,-126,940,"GameFontNormal");f.assumptions=text(f,"",22,-152,940,"GameFontNormalSmall")
+        f.target=text(f,"",22,-180,940,"GameFontNormal")
+        f.rows={}
+        for i=1,16 do
+            local b=CreateFrame("Button",nil,f);b:SetPoint("TOPLEFT",22,-209-(i-1)*26);b:SetSize(940,25)
+            b.icon=b:CreateTexture(nil,"ARTWORK");b.icon:SetPoint("LEFT");b.icon:SetSize(22,22)
+            b.slot=text(b,"",29,-5,80,"GameFontNormalSmall");b.slot:SetTextColor(.65,.69,.75)
+            b.item=text(b,"",112,-4,330);b.source=text(b,"",454,-5,482,"GameFontNormalSmall");b.source:SetTextColor(.74,.77,.82)
+            b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
+            b:SetScript("OnEnter",function()if b.link then tooltipItem(b,b.link)end end)
+            b:SetScript("OnLeave",function()if GameTooltip then GameTooltip:Hide()end end)
+            f.rows[i]=b
+        end
+        f.empty=text(f,"Complete-set results will appear after the helper compares these targets.",22,-285,940)
+        f.note=text(f,"",22,-647,940,"GameFontNormalSmall");f.note:SetHeight(36)
+        button(f,"Gear browser",22,-675,160,function()f:Hide();ns.ShowGearBrowser("gear")end)
+        f.setKey="ultra";f:SetScript("OnShow",refreshUltraBis)
+        if UISpecialFrames then table.insert(UISpecialFrames,"GuildSimBetaUltraBis") end
+    end
+    if browser then browser:Hide() end
+    local width=UIParent.GetWidth and UIParent:GetWidth() or 1040
+    local height=UIParent.GetHeight and UIParent:GetHeight() or 750
+    ultraWindow:SetScale(math.min(1,(width-30)/1000,(height-30)/710))
+    refreshUltraBis();ultraWindow:Show()
+end
+local ultraEvents=CreateFrame("Frame")
+for _,event in ipairs({"PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE"}) do ultraEvents:RegisterEvent(event) end
+ultraEvents:SetScript("OnEvent",function()if ultraWindow and ultraWindow:IsShown() then refreshUltraBis() end end)

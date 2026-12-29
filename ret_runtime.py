@@ -12,7 +12,7 @@ import time
 
 import helper as h
 
-DATA_FILES=('Weights.lua','TargetWeights.lua','WeaponResults.lua','ItemResults.lua')
+DATA_FILES=('Weights.lua','TargetWeights.lua','WeaponResults.lua','ItemResults.lua','UltraBisResults.lua')
 
 def workspace_for(entry,state):
     return state/'ret-characters'/h.digest({'account':entry['account'],'guid':entry['character']['id']})
@@ -66,7 +66,7 @@ def publish_profiles(work,entry,base,state,addon):
             content=file.read_text(encoding='utf-8')
             # Empty release templates must not erase a valid standalone payload
             # loaded earlier by the TOC while a character's first job starts.
-            if re.search(r'\bns\.(?:payload|targetWeights|weaponResults|itemResults)\s*=\s*nil\s*$',content):continue
+            if re.search(r'\bns\.(?:payload|targetWeights|weaponResults|itemResults|ultraBis)\s*=\s*nil\s*$',content):continue
             segments.append(content)
     if not segments:return
     guid=entry['character']['id']
@@ -94,7 +94,7 @@ class RetRunner:
                     # Progress is observational: keep waiting for our worker and
                     # retain the last display rather than abandoning a live job.
                     pass
-                message=progress.get('stage','Native Ret workflow')+' · '+progress.get('detail','Starting')
+                message=progress.get('stage','Native Ret workflow')+' Â· '+progress.get('detail','Starting')
                 if message!=last:notify(message);notify(('progress',dict(progress)));last=message
                 if time.monotonic()-published>30:
                     publish_profiles(work,entry,self.base,self.state,addon);published=time.monotonic()

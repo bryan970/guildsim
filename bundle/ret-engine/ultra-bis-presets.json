@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "source": "https://thesorm.github.io/RetBiS/",
+  "sourceData": "https://github.com/TheSorm/RetBiS/blob/main/docs/retribution_t1_bis.json",
+  "sourceBlob": "96e83d270a59f2be4296430451302345b760003e",
+  "sourceDate": "2026-12-23",
+  "guideEngine": "eaf5abb481 (after v1.0.131)",
+  "scope": "RetBiS reference sets; resimulated with your character settings",
+  "sets": [
+    {
+      "key": "tier",
+      "label": "Five-piece Justice",
+      "expectedTierPieces": 5,
+      "guideDps": 1085.7,
+      "equipment": {
+        "items": [
+          {
+            "id": 278488,
+            "enchant": 2543
+          },
+          {
+            "id": 279498,
+            "enchant": 856
+          },
+          {
+            "id": 280929
+          },
+          {
+            "id": 278446,
+            "enchant": 7667
+          },
+          {
+            "id": 280928,
+            "enchant": 1891
+          },
+          {
+            "id": 278948,
+            "enchant": 7665
+          },
+          {
+            "id": 280925,
+            "enchant": 2563
+          },
+          {
+            "id": 278989
+          },
+          {
+            "id": 280927,
+            "enchant": 2543
+          },
+          {
+            "id": 280926,
+            "enchant": 1887
+          },
+          {
+            "id": 278921
+          },
+          {
+            "id": 280212
+          },
+          {
+            "id": 19289
+          },
+          {
+            "id": 22321
+          },
+          {
+            "id": 278217,
+            "enchant": 1900
+          },
+          {},
+          {
+            "id": 23203
+          }
+        ]
+      },
+      "rows": [
+        {
+          "slot": "head",
+          "id": 278488,
+          "name": "Thaloruun, Crown of the Wild King",
+          "source": "Raid: Hyjal Summit, Valdrus Blackthorne",
+          "set": null
+        },
+        {
+          "slot": "neck",
+          "id": 279498,
+          "name": "Locket of Forbidden Love",
+          "source": "Raid: The Barrow Deeps, Darlissa",
+          "set": null
+        },
+        {
+          "slot": "shoulder",
+          "id": 280929,
+          "name": "Justice Spaulders",
+          "source": "Raid: Hyjal Summit, Kathris; Sentinel token",
+          "set": "Justice Battlegear"
+        },
+        {
+          "slot": "back",
+          "id": 278446,
+          "name": "Cloak of the Verdant Conclave",
+          "source": "Raid: Hyjal Summit",
+          "set": null
+        },
+        {
+          "slot": "chest",
+          "id": 280928,
+          "name": "Justice Breastplate",
+          "source": "Raid: Hyjal Summit, Valdrus Blackthorne; Sentinel token",
+          "set": "Justice Battlegear"
+        },
+        {
+          "slot": "wrist",
+          "id": 278948,
+          "name": "Destructive Bindings",
+          "source": "Raid: The Barrow Deeps, Umbrinoth",
+          "set": null
+        },
+        {
+          "slot": "hands",
+          "id": 280925,
+          "name": "Justice Gauntlets",
+          "source": "Raid: The Barrow Deeps, Ravus; Sentinel token",
+          "set": "Justice Battlegear"
+        },
+        {
+          "slot": "waist",
+          "id": 278989,
+          "name": "Worldbreaker Belt",
+          "source": "New in 1.60.1, no source yet",
+          "set": null
+        },
+        {
+          "slot": "legs",
+          "id": 280927,
+          "name": "Justice Leggings",
+          "source": "Raid: The Barrow Deeps; Sentinel token",
+          "set": "Justice Battlegear"
+        },
+        {
+          "slot": "feet",
+          "id": 280926,
+          "name": "Justice Greaves",
+          "source": "Raid: Hyjal Summit, Tracker Stillwind; Sentinel token",
+          "set": "Justice Battlegear"
+        },
+        {
+          "slot": "finger1",
+          "id": 278921,
+          "name": "Ring of Violet Diamonds",
+          "source": "Raid: The Barrow Deeps, Amethrax",
+          "set": null
+        },
+        {
+          "slot": "finger2",
+          "id": 280212,
+          "name": "Band of Fallen Ambition",
+          "source": "Raid: Hyjal Summit, Valdrus Blackthorne",
+          "set": null
+        },
+        {
+          "slot": "trinket1",
+          "id": 19289,
+          "name": "Darkmoon Card: Maelstrom",
+          "source": "Quest: Darkmoon Elementals Deck",
+          "set": null
+        },
+        {
+          "slot": "trinket2",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
+          "source": "Dungeon: Blackrock Spire",
+          "set": null
+        },
+        {
+          "slot": "main_hand",
+          "id": 278217,
+          "name": "Wyr'raendor, the Rotcleaver",
+          "source": "Raid: Hyjal Summit, Ancient of Decay",
+          "set": null
+        },
+        {
+          "slot": "ranged",
+          "id": 23203,
+          "name": "Libram of Fervor",
+          "source": "World Drop",
+          "set": null
+        }
+      ]
+    },
+    {
+      "key": "ultra",
+      "label": "Ultra-BiS - no tier",
+      "expectedTierPieces": 0,
+      "guideDps": 1099.2,
+      "equipment": {
+        "items": [
+          {
+            "id": 278488,
+            "enchant": 2543
+          },
+          {
+            "id": 279498,
+            "enchant": 856
+          },
+          {
+            "id": 278915
+          },
+          {
+            "id": 278446,
+            "enchant": 7667
+          },
+          {
+            "id": 278452,
+            "enchant": 1891
+          },
+          {
+            "id": 278948,
+            "enchant": 7665
+          },
+          {
+            "id": 279503,
+            "enchant": 2563
+          },
+          {
+            "id": 278989
+          },
+          {
+            "id": 278932,
+            "enchant": 2543
+          },
+          {
+            "id": 278459,
+            "enchant": 1887
+          },
+          {
+            "id": 278921
+          },
+          {
+            "id": 280212
+          },
+          {
+            "id": 11815
+          },
+          {
+            "id": 22321
+          },
+          {
+            "id": 278678,
+            "enchant": 1900
+          },
+          {},
+          {
+            "id": 23203
+          }
+        ]
+      },
+      "rows": [
+        {
+          "slot": "head",
+          "id": 278488,
+          "name": "Thaloruun, Crown of the Wild King",
+          "source": "Raid: Hyjal Summit, Valdrus Blackthorne",
+          "set": null
+        },
+        {
+          "slot": "neck",
+          "id": 279498,
+          "name": "Locket of Forbidden Love",
+          "source": "Raid: The Barrow Deeps, Darlissa",
+          "set": null
+        },
+        {
+          "slot": "shoulder",
+          "id": 278915,
+          "name": "Pauldrons of Shattered Summits",
+          "source": "Raid: The Barrow Deeps, Umbrinoth",
+          "set": null
+        },
+        {
+          "slot": "back",
+          "id": 278446,
+          "name": "Cloak of the Verdant Conclave",
+          "source": "Raid: Hyjal Summit",
+          "set": null
+        },
+        {
+          "slot": "chest",
+          "id": 278452,
+          "name": "Warplate of Burden",
+          "source": "Raid: Hyjal Summit, Nythus the Dreambound",
+          "set": null
+        },
+        {
+          "slot": "wrist",
+          "id": 278948,
+          "name": "Destructive Bindings",
+          "source": "Raid: The Barrow Deeps, Umbrinoth",
+          "set": null
+        },
+        {
+          "slot": "hands",
+          "id": 279503,
+          "name": "Talons of the Iron Raven",
+          "source": "Raid: The Barrow Deeps",
+          "set": null
+        },
+        {
+          "slot": "waist",
+          "id": 278989,
+          "name": "Worldbreaker Belt",
+          "source": "New in 1.60.1, no source yet",
+          "set": null
+        },
+        {
+          "slot": "legs",
+          "id": 278932,
+          "name": "Undertow Legplates",
+          "source": "Raid: The Barrow Deeps, Well of Sorrow",
+          "set": null
+        },
+        {
+          "slot": "feet",
+          "id": 278459,
+          "name": "Direclaw Greaves",
+          "source": "Raid: Hyjal Summit",
+          "set": null
+        },
+        {
+          "slot": "finger1",
+          "id": 278921,
+          "name": "Ring of Violet Diamonds",
+          "source": "Raid: The Barrow Deeps, Amethrax",
+          "set": null
+        },
+        {
+          "slot": "finger2",
+          "id": 280212,
+          "name": "Band of Fallen Ambition",
+          "source": "Raid: Hyjal Summit, Valdrus Blackthorne",
+          "set": null
+        },
+        {
+          "slot": "trinket1",
+          "id": 11815,
+          "name": "Hand of Justice",
+          "source": "Dungeon: Blackrock Depths",
+          "set": null
+        },
+        {
+          "slot": "trinket2",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
+          "source": "Dungeon: Blackrock Spire",
+          "set": null
+        },
+        {
+          "slot": "main_hand",
+          "id": 278678,
+          "name": "Drazhuul, Harvester of Empires",
+          "source": "Raid: The Barrow Deeps, Umbrinoth",
+          "set": null
+        },
+        {
+          "slot": "ranged",
+          "id": 23203,
+          "name": "Libram of Fervor",
+          "source": "World Drop",
+          "set": null
+        }
+      ]
+    }
+  ]
+}

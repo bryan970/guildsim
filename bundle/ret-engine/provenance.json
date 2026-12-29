@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "46742a71b2bac3092d252ede0d7c838b494cc514",
+  "upstream_commit": "af82f5636f70f6e505d255b19d88f8f8a6f3e776",
   "release_tag": "v1.0.163",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.163",
-  "guildRelease": "0.2.0-beta.158",
+  "guildRelease": "0.2.0-beta.159",
   "base_release_commit": "46742a71b2bac3092d252ede0d7c838b494cc514",
-  "patchDescription": "Beta158 incorporates official stable WoWSims v1.0.163 at 46742a71b2bac3092d252ede0d7c838b494cc514. New Ret-relevant shared-core and Paladin fix #1850 directs helpful healing spells aimed at an enemy by the rotation to their caster. Higher-rank periodic checks use the resolved target. Lay on Hands mana restoration is attributed to its recipient. Swapping away from dual wield clears the old off-hand timer, and prepull swaps open at the new off-hand weapon speed. Official regressions cover Paladin heals, Lay on Hands resource ownership, periodic ranks and repeated swap iterations. Oath of Light and Vigil aimed at an enemy remain unchanged. Intervening Warrior #1847 and Rogue #1849 remain excluded from Ret-only native dependencies. No database, equipment stats, proc-rate or protocol changes. Shared healing and swap-state changes establish a new actual native cache boundary heals-offhand-runtime-20261228-v1. Preserve history without older global cache aliases, all item revisions and ten exclusions. The first qualified catalogue refresh recalculates at final native precision, then matching requests reuse new entries. Retain ilvl60 floor with explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, model limits and personal choices. Existing idle helper activates the validated signed package. Manual /reload loads completed results.",
-  "merged_commit": "46742a71b2bac3092d252ede0d7c838b494cc514",
+  "patchDescription": "Beta159 incorporates official merged cooldown correction #1851 at af82f5636f70f6e505d255b19d88f8f8a6f3e776 over stable WoWSims v1.0.163 at 46742a71b2bac3092d252ede0d7c838b494cc514. Spells flagged Cooldown On Event start their own and shared category cooldowns when their buff ends. They cannot be cast while that buff remains active. This covers Arcanite Dragonling and Paladin Divine Favor. Arcanite Dragonling has the game-files attribute, but no uses were found in the cited reports. Its category timing remains an evidence limitation. No item database, equipment stats, proc rates or protocols change. The shared cast and spell-registration changes establish a new actual native cache boundary cooldown-on-event-20261229-v1. Preserve historical caches, item revisions, ten exclusions, equal enchants and all personal choices. The existing catalogue run finishes before activation. The first new-runtime catalogue refresh recalculates at final native precision, then matching runs reuse it. Keep the ilvl60 floor and explicit exceptions, fishing exclusions, selected slots, fixed references and uncertainty labels. Manual /reload loads completed results. Ultra-BiS compares the complete zero-tier and five-piece Justice reference targets from RetBiS using the current character, raid support and consumables. Both targets inherit the same equipped-slot enchants. The screen includes each target's own trinket pair and acquisition sources. These are complete-set guide targets, not an exhaustive whole-gear optimizer. The helper compares these three sets before continuing every qualified catalogue item at final precision. A current-engine, current-character result must clear its paired error before the screen says the no-tier target leads. Missing effects, provisional rates and unverified sources retain their labels. The guide's published Human results are kept separate from personal native results. No personal scenarios, fixed references or trinket pools change.",
+  "merged_commit": "af82f5636f70f6e505d255b19d88f8f8a6f3e776",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Shared healing-target and off-hand swap-state corrections establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and ten baseline exclusions remain.",
+  "cacheCompatibilityReason": "Shared cooldown-on-event changes establish a new actual native baseline, never an older-engine alias. Old caches are preserved as history; normal fresh catalogue requests recalculate once and then reuse new-engine entries. Existing item revisions and ten baseline exclusions remain.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -35,8 +35,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "09dc0974d82098e910ffda39fd05f0cdfa00db9b78807b417d68b3cdf9a386e1",
-      "executableSha256": "09dc0974d82098e910ffda39fd05f0cdfa00db9b78807b417d68b3cdf9a386e1",
+      "identitySha256": "2517702802d8b1e0545d3f6fba504988bfabd7719376f13d7557a46c5a09c0f7",
+      "executableSha256": "2517702802d8b1e0545d3f6fba504988bfabd7719376f13d7557a46c5a09c0f7",
       "excludedItemIds": [
         934,
         1728,
@@ -51,8 +51,8 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "c3453b2b6d20fcd96f135da6650bfa5121c09c07000fa169025c17e535dd2ea4",
-      "executableSha256": "c3453b2b6d20fcd96f135da6650bfa5121c09c07000fa169025c17e535dd2ea4",
+      "identitySha256": "ccbdfcf7dc6385d34d5d6ee5778b1cdeb6ad9684c87f714fcc94c4bf49866055",
+      "executableSha256": "ccbdfcf7dc6385d34d5d6ee5778b1cdeb6ad9684c87f714fcc94c4bf49866055",
       "excludedItemIds": [
         934,
         1728,
@@ -67,5 +67,5 @@
       ]
     }
   },
-  "nativeCacheBoundary": "heals-offhand-runtime-20261228-v1"
+  "nativeCacheBoundary": "cooldown-on-event-20261229-v1"
 }
