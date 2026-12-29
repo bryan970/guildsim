@@ -1,10 +1,10 @@
 {
   "upstream_commit": "8e3e958de9c8c99d38f55f3a675ffd7822d108ec",
-  "release_tag": "v1.0.165",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.165",
-  "guildRelease": "0.2.0-beta.163",
-  "base_release_commit": "1f6f62f5c867a30801e1b4dbb87c8c49b48037f7",
-  "patchDescription": "Beta163 includes official merged Ret preset correction #1860 at 8e3e958de9c8c99d38f55f3a675ffd7822d108ec over stable v1.0.165. The optional P1 Realistic Unsealed Wrath set uses Justice Spaulders and Undertow Legplates, retaining five Justice pieces with fewer drops from Umbrinoth. Its neck and glove enchants become spell power and Holy power. No item records, stats, proc rates, combat mechanics, rotation logic or protocols changed. Personal setup, existing defaults and Ultra-BiS targets remain unchanged. Preserve the beta159 native boundary and caches after proving native byte equality. Keep the full qualified catalogue, equal enchants, fishing exclusions, fixed references and history. Manual /reload only.",
+  "release_tag": "v1.0.166",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.166",
+  "guildRelease": "0.2.0-beta.164",
+  "base_release_commit": "8e3e958de9c8c99d38f55f3a675ffd7822d108ec",
+  "patchDescription": "Beta164 promotes already incorporated official source 8e3e958de9c8c99d38f55f3a675ffd7822d108ec to stable WoWSims v1.0.166. The optional Realistic Unsealed Wrath preset correction #1860 already shipped in beta163. No source, schema, item records, stats, proc rates, combat mechanics or rotation changes. All native engines must rebuild byte-identically to beta163. Preserve the beta159 runtime boundary, every item revision and ten exclusions, personal setup and Ultra-BiS targets. Full qualified catalogue floor60 with no ceiling, explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and history remain intact. Existing helper activates idle and reuses completed caches. Manual /reload only. Later Rogue-only #1853 remains unincorporated and outside the Ret update.",
   "merged_commit": "8e3e958de9c8c99d38f55f3a675ffd7822d108ec",
   "verifiedProposal": {
     "number": 1582,
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Only official Ret preset resources change. Native compatibility requires rebuilt byte equality. Preserve reviewed beta159 runtime identities, item revisions and ten exclusions.",
+  "cacheCompatibilityReason": "Stable promotion of existing163source only. All native bytes match163. Preserve beta159 runtime boundary, item revisions and ten exclusions.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
