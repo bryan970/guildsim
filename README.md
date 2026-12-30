@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.167**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.168**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.169 plus merged harmful-spell proc changes, commit `92f35d079ec5800d225582a953ab3d0ff1fd191e`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.170, commit `92f35d079ec5800d225582a953ab3d0ff1fd191e`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -475,3 +475,6 @@ Beta166 incorporates official stable WoWSims v1.0.169 at e1c20d155a2fde6d464bc6e
 
 
 Beta167 incorporates official merged item updates #1864, #1866 and #1868 at 92f35d079ec5800d225582a953ab3d0ff1fd191e over stable v1.0.169. Harmful spell procs roll once on normal or Swift Judgement itself, independent of the seal judgement landing. Left Tusk of Umbrinoth gains a Demon-only observed 2.15 cast-time PPM model with 100ms ICD; the logs do not yet distinguish this fit from a flat chance. Mind Carver gains measured 3.1 cast-time PPM and raid bosses reject cast slows while retaining other effects. Prism of Duality 2.60 to 2.65, Spire of Hakkar 1.85 to 2.00, Farraki Kris 1.75 to 1.80, Galgann Firehammer 2.00 to 2.05 and Depleted Eye of Influence 0.90 to observed0.95 cast-time PPM. Wand shots do not roll harmful-spell procs; Prism and Spire require a damaging spell. Wrath of Cenarius and Dismantle remain upstream TODO exceptions. No new equipment records, base item stats or protocols change. Shared Judgement and target/debuff changes require new actual native boundary judgement-harmful-procs-20261230-v1, preserving all historical caches and item revisions. Existing beta165 run and staged166 remain untouched until idle. Personal setup, full floor60 catalogue, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets are preserved. Manual /reload only.
+
+
+Beta168 promotes already incorporated commit 92f35d079ec5800d225582a953ab3d0ff1fd191e to official stable WoWSims v1.0.170. The stable tag is exactly beta167 actual and merged source: no new code, schema, database, equipment, stats or proc changes. Rebuild all three native engines and require exact byte equality with beta167. Preserve judgement-harmful-procs-20261230-v1 identities, all item revisions, 21 cache exclusions, historical caches and existing personal choices. No additional cold recalculation is introduced by this stable-label promotion. The first run upgrading from active165 still needs the already announced new-model refresh. Reuse the authentic actual165-to167 protocol proof because the candidate source and schema are unchanged, never self-compare. Preserve full qualified catalogue, floor60/noceiling, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets. Existing helper waits idle and manual /reload follows completed fresh results.

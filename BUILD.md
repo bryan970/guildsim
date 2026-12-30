@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `92f35d079ec5800d225582a953ab3d0ff1fd191e` (stable v1.0.169 plus merged harmful-spell proc changes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `92f35d079ec5800d225582a953ab3d0ff1fd191e` (stable v1.0.170). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 92f35d079ec5800d225582a953ab3d0ff1fd191e. ENGINE_RELEASE_COMMIT is e1c20d155a2fde6d464bc6ec6a6201cea15168b6, the official stable v1.0.169 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 92f35d079ec5800d225582a953ab3d0ff1fd191e. ENGINE_RELEASE_COMMIT is 92f35d079ec5800d225582a953ab3d0ff1fd191e, the official stable v1.0.170 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -438,3 +438,6 @@ Beta166 incorporates official stable WoWSims v1.0.169 at e1c20d155a2fde6d464bc6e
 
 
 Beta167 incorporates official merged item updates #1864, #1866 and #1868 at 92f35d079ec5800d225582a953ab3d0ff1fd191e over stable v1.0.169. Harmful spell procs roll once on normal or Swift Judgement itself, independent of the seal judgement landing. Left Tusk of Umbrinoth gains a Demon-only observed 2.15 cast-time PPM model with 100ms ICD; the logs do not yet distinguish this fit from a flat chance. Mind Carver gains measured 3.1 cast-time PPM and raid bosses reject cast slows while retaining other effects. Prism of Duality 2.60 to 2.65, Spire of Hakkar 1.85 to 2.00, Farraki Kris 1.75 to 1.80, Galgann Firehammer 2.00 to 2.05 and Depleted Eye of Influence 0.90 to observed0.95 cast-time PPM. Wand shots do not roll harmful-spell procs; Prism and Spire require a damaging spell. Wrath of Cenarius and Dismantle remain upstream TODO exceptions. No new equipment records, base item stats or protocols change. Shared Judgement and target/debuff changes require new actual native boundary judgement-harmful-procs-20261230-v1, preserving all historical caches and item revisions. Existing beta165 run and staged166 remain untouched until idle. Personal setup, full floor60 catalogue, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets are preserved. Manual /reload only.
+
+
+Beta168 promotes already incorporated commit 92f35d079ec5800d225582a953ab3d0ff1fd191e to official stable WoWSims v1.0.170. The stable tag is exactly beta167 actual and merged source: no new code, schema, database, equipment, stats or proc changes. Rebuild all three native engines and require exact byte equality with beta167. Preserve judgement-harmful-procs-20261230-v1 identities, all item revisions, 21 cache exclusions, historical caches and existing personal choices. No additional cold recalculation is introduced by this stable-label promotion. The first run upgrading from active165 still needs the already announced new-model refresh. Reuse the authentic actual165-to167 protocol proof because the candidate source and schema are unchanged, never self-compare. Preserve full qualified catalogue, floor60/noceiling, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets. Existing helper waits idle and manual /reload follows completed fresh results.
