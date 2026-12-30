@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "e1c20d155a2fde6d464bc6ec6a6201cea15168b6",
+  "upstream_commit": "92f35d079ec5800d225582a953ab3d0ff1fd191e",
   "release_tag": "v1.0.169",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.169",
-  "guildRelease": "0.2.0-beta.166",
+  "guildRelease": "0.2.0-beta.167",
   "base_release_commit": "e1c20d155a2fde6d464bc6ec6a6201cea15168b6",
-  "patchDescription": "Beta166 incorporates official stable WoWSims v1.0.169 at e1c20d155a2fde6d464bc6ec6a6201cea15168b6. Shadow Resistance Aura adds to the stronger of Shadow Protection and Mark of the Wild. Two copies of the aura count once, including the Paladin own aura beside the raid aura. Mark and Shadow Protection still compete. Fire and Frost aura stacking remain unverified and unchanged. Shared generated buff metadata and parsing change, so use new actual native boundary shadow-resistance-buffs-20261230-v1 without prior global aliases. Warlock Demonheart Life Tap correction is excluded from Ret class dependencies. No equipment records, item stats, proc rates or protocols change. Preserve beta165 item effect models, all item revisions and thirteen cache exclusions, full qualified catalogue floor60/no ceiling with explicit exceptions, equal enchants, fishing exclusions, fixed references, personal choices and Ultra-BiS targets. Never interrupt the active beta165 run. Existing helper stages until idle. First current-model catalogue recalculates once then matching repeats reuse its entries. Manual /reload only.",
-  "merged_commit": "e1c20d155a2fde6d464bc6ec6a6201cea15168b6",
+  "patchDescription": "Beta167 incorporates official merged item updates #1864, #1866 and #1868 at 92f35d079ec5800d225582a953ab3d0ff1fd191e over stable v1.0.169. Harmful spell procs roll once on normal or Swift Judgement itself, independent of the seal judgement landing. Left Tusk of Umbrinoth gains a Demon-only observed 2.15 cast-time PPM model with 100ms ICD; the logs do not yet distinguish this fit from a flat chance. Mind Carver gains measured 3.1 cast-time PPM and raid bosses reject cast slows while retaining other effects. Prism of Duality 2.60 to 2.65, Spire of Hakkar 1.85 to 2.00, Farraki Kris 1.75 to 1.80, Galgann Firehammer 2.00 to 2.05 and Depleted Eye of Influence 0.90 to observed0.95 cast-time PPM. Wand shots do not roll harmful-spell procs; Prism and Spire require a damaging spell. Wrath of Cenarius and Dismantle remain upstream TODO exceptions. No new equipment records, base item stats or protocols change. Shared Judgement and target/debuff changes require new actual native boundary judgement-harmful-procs-20261230-v1, preserving all historical caches and item revisions. Existing beta165 run and staged166 remain untouched until idle. Personal setup, full floor60 catalogue, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets are preserved. Manual /reload only.",
+  "merged_commit": "92f35d079ec5800d225582a953ab3d0ff1fd191e",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Shadow resistance aura stacking and shared buff parsing establish new actual native identities, no prior global cache aliases. Old caches remain history. Current-model catalogue recalculates once, then matching requests reuse new entries. Prior item revisions and exclusions preserved; changed flat-cost and Divinity items have explicit revisions.",
+  "cacheCompatibilityReason": "Shared Judgement landing, harmful spell proc and target debuff changes establish new actual native identities. No prior global aliases. Preserve historical caches, prior item revisions and exclusions. First catalogue recalculates once, matching repeats reuse new entries.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -34,47 +34,71 @@
     "23570": "jom-gabbar-item-swap-1834-20261226-v1",
     "940": "item-flat-cost-divinity-1854-20261230-v1",
     "11832": "item-flat-cost-divinity-1854-20261230-v1",
-    "23201": "item-flat-cost-divinity-1854-20261230-v1"
+    "23201": "item-flat-cost-divinity-1854-20261230-v1",
+    "9419": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+    "10844": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+    "18321": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+    "18396": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+    "274647": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+    "275630": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+    "278304": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+    "278990": "harmful-judgement-procs-1864-1866-1868-20261230-v1"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "01ba055401b21192b743f1bb7b41e8348ee315f9cd8f85ac7ef8259526411702",
-      "executableSha256": "01ba055401b21192b743f1bb7b41e8348ee315f9cd8f85ac7ef8259526411702",
+      "identitySha256": "619e71ba4dce5d83856d604d082212326f52839777c9d601102a9994cfd05906",
+      "executableSha256": "619e71ba4dce5d83856d604d082212326f52839777c9d601102a9994cfd05906",
       "excludedItemIds": [
         934,
         940,
         1728,
+        9419,
+        10844,
         11832,
+        18321,
+        18396,
         23201,
         23570,
         271207,
         271214,
+        274647,
+        275630,
         276786,
+        278304,
         278551,
+        278990,
         286978,
         286979,
         286980
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "6820ab6ebc1c15269cd99f2de0de5e1b4f41c705346068aa09c057cb2fc9074f",
-      "executableSha256": "6820ab6ebc1c15269cd99f2de0de5e1b4f41c705346068aa09c057cb2fc9074f",
+      "identitySha256": "23742e1346678260adaf34af73ffbca3a18c459a6f0f8cfe6b7cd60ee0a54f6c",
+      "executableSha256": "23742e1346678260adaf34af73ffbca3a18c459a6f0f8cfe6b7cd60ee0a54f6c",
       "excludedItemIds": [
         934,
         940,
         1728,
+        9419,
+        10844,
         11832,
+        18321,
+        18396,
         23201,
         23570,
         271207,
         271214,
+        274647,
+        275630,
         276786,
+        278304,
         278551,
+        278990,
         286978,
         286979,
         286980
       ]
     }
   },
-  "nativeCacheBoundary": "shadow-resistance-buffs-20261230-v1"
+  "nativeCacheBoundary": "judgement-harmful-procs-20261230-v1"
 }
