@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "8e3e958de9c8c99d38f55f3a675ffd7822d108ec",
-  "release_tag": "v1.0.166",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.166",
-  "guildRelease": "0.2.0-beta.164",
-  "base_release_commit": "8e3e958de9c8c99d38f55f3a675ffd7822d108ec",
-  "patchDescription": "Beta164 promotes already incorporated official source 8e3e958de9c8c99d38f55f3a675ffd7822d108ec to stable WoWSims v1.0.166. The optional Realistic Unsealed Wrath preset correction #1860 already shipped in beta163. No source, schema, item records, stats, proc rates, combat mechanics or rotation changes. All native engines must rebuild byte-identically to beta163. Preserve the beta159 runtime boundary, every item revision and ten exclusions, personal setup and Ultra-BiS targets. Full qualified catalogue floor60 with no ceiling, explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and history remain intact. Existing helper activates idle and reuses completed caches. Manual /reload only. Later Rogue-only #1853 remains unincorporated and outside the Ret update.",
-  "merged_commit": "8e3e958de9c8c99d38f55f3a675ffd7822d108ec",
+  "upstream_commit": "48e9aa91adef27da4ce9eab4f0381991e1404025",
+  "release_tag": "v1.0.168",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.168",
+  "guildRelease": "0.2.0-beta.165",
+  "base_release_commit": "2b7362d203de7b4e86e521596e064b01e4a78240",
+  "patchDescription": "Beta165 incorporates official shared item and Paladin effects #1854 at 48e9aa91adef27da4ce9eab4f0381991e1404025 over stable v1.0.168 at 2b7362d203de7b4e86e521596e064b01e4a78240. Libram of Divinity now heals the party on normal Judgement landing, including a missed seal judgement, but not Swift Judgement; immune or evaded normal Judgement does not heal. Burst of Knowledge and Robes of Insight gain their flat spell-cost reduction as mana cooldowns. The parser applies flat school cost changes before percent modifiers, and White Obsidian Wand uses that parser. Enamored Water Spirit and Totem of Sustaining gain Shaman-only models. No equipment records, item stats, proc rates or protocols changed. A shared parser and on-use refactor establishes new actual native cache boundary flat-cost-item-auras-20261230-v1. Preserve historical caches without reusing prior global identities, all existing item revisions and exclusions, personal settings, qualified catalogue floor60/no ceiling with explicit exceptions, equal enchants, fishing exclusions, fixed references and uncertainty labels. Existing helper activates idle; first current-model catalogue recalculates once and matching repeats reuse it. Manual /reload only.",
+  "merged_commit": "48e9aa91adef27da4ce9eab4f0381991e1404025",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Stable promotion of existing163source only. All native bytes match163. Preserve beta159 runtime boundary, item revisions and ten exclusions.",
+  "cacheCompatibilityReason": "Shared flat-school-cost parsing and on-use item changes establish new actual native identities, no prior global cache aliases. Old caches remain history. Current-model catalogue recalculates once, then matching requests reuse new entries. Prior item revisions and exclusions preserved; changed flat-cost and Divinity items have explicit revisions.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -31,15 +31,21 @@
     "286979": "rotmending-vigil-heal-ev0341-20261226-v3",
     "286980": "rotmending-vigil-heal-ev0341-20261226-v3",
     "278551": "matron-helpful-casts-ev0307-20261226-v2",
-    "23570": "jom-gabbar-item-swap-1834-20261226-v1"
+    "23570": "jom-gabbar-item-swap-1834-20261226-v1",
+    "940": "item-flat-cost-divinity-1854-20261230-v1",
+    "11832": "item-flat-cost-divinity-1854-20261230-v1",
+    "23201": "item-flat-cost-divinity-1854-20261230-v1"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "2517702802d8b1e0545d3f6fba504988bfabd7719376f13d7557a46c5a09c0f7",
-      "executableSha256": "2517702802d8b1e0545d3f6fba504988bfabd7719376f13d7557a46c5a09c0f7",
+      "identitySha256": "8acefb57cb880746ed9ddcdb61412343d655e6eb7313af523b340d977268e503",
+      "executableSha256": "8acefb57cb880746ed9ddcdb61412343d655e6eb7313af523b340d977268e503",
       "excludedItemIds": [
         934,
+        940,
         1728,
+        11832,
+        23201,
         23570,
         271207,
         271214,
@@ -51,11 +57,14 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "ccbdfcf7dc6385d34d5d6ee5778b1cdeb6ad9684c87f714fcc94c4bf49866055",
-      "executableSha256": "ccbdfcf7dc6385d34d5d6ee5778b1cdeb6ad9684c87f714fcc94c4bf49866055",
+      "identitySha256": "16c5a2d932e52f425ed7803769c4da4f0406cfb0ea0b809f3ff1a296413616b5",
+      "executableSha256": "16c5a2d932e52f425ed7803769c4da4f0406cfb0ea0b809f3ff1a296413616b5",
       "excludedItemIds": [
         934,
+        940,
         1728,
+        11832,
+        23201,
         23570,
         271207,
         271214,
@@ -67,5 +76,5 @@
       ]
     }
   },
-  "nativeCacheBoundary": "cooldown-on-event-20261229-v1"
+  "nativeCacheBoundary": "flat-cost-item-auras-20261230-v1"
 }

@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.164**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.165**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.166, commit `8e3e958de9c8c99d38f55f3a675ffd7822d108ec`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.168 plus merged item effects, commit `48e9aa91adef27da4ce9eab4f0381991e1404025`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -466,3 +466,6 @@ Beta163 includes official merged Ret preset correction #1860 at 8e3e958de9c8c99d
 
 
 Beta164 promotes already incorporated official source 8e3e958de9c8c99d38f55f3a675ffd7822d108ec to stable WoWSims v1.0.166. The optional Realistic Unsealed Wrath preset correction #1860 already shipped in beta163. No source, schema, item records, stats, proc rates, combat mechanics or rotation changes. All native engines must rebuild byte-identically to beta163. Preserve the beta159 runtime boundary, every item revision and ten exclusions, personal setup and Ultra-BiS targets. Full qualified catalogue floor60 with no ceiling, explicit exceptions, equal enchants, fishing exclusions, fixed references, uncertainty labels and history remain intact. Existing helper activates idle and reuses completed caches. Manual /reload only. Later Rogue-only #1853 remains unincorporated and outside the Ret update.
+
+
+Beta165 incorporates official shared item and Paladin effects #1854 at 48e9aa91adef27da4ce9eab4f0381991e1404025 over stable v1.0.168 at 2b7362d203de7b4e86e521596e064b01e4a78240. Libram of Divinity now heals the party on normal Judgement landing, including a missed seal judgement, but not Swift Judgement; immune or evaded normal Judgement does not heal. Burst of Knowledge and Robes of Insight gain their flat spell-cost reduction as mana cooldowns. The parser applies flat school cost changes before percent modifiers, and White Obsidian Wand uses that parser. Enamored Water Spirit and Totem of Sustaining gain Shaman-only models. No equipment records, item stats, proc rates or protocols changed. A shared parser and on-use refactor establishes new actual native cache boundary flat-cost-item-auras-20261230-v1. Preserve historical caches without reusing prior global identities, all existing item revisions and exclusions, personal settings, qualified catalogue floor60/no ceiling with explicit exceptions, equal enchants, fishing exclusions, fixed references and uncertainty labels. Existing helper activates idle; first current-model catalogue recalculates once and matching repeats reuse it. Manual /reload only.
