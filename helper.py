@@ -26,7 +26,7 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.169'
+VERSION = '0.2.0-beta.170'
 ENGINE_VERSION = 'v1.0.170'
 ENGINE_COMMIT = '3fd705908944babc0a80ac5761bb7580ad1b6520'
 ENGINE_MERGED_COMMIT = '3fd705908944babc0a80ac5761bb7580ad1b6520'
@@ -473,13 +473,15 @@ class App:
     def poll(self):
         import updates
         updates.finish_launcher_update(STATE)
-        if not self.pending_update:
-            try:
-                marker=STATE/'pending-update.json';stamp=marker.stat().st_mtime_ns if marker.exists() else None
-                if stamp!=self.last_pending_stamp:
-                    self.last_pending_stamp=stamp;target=updates.pending_target()
-                    if target:self.events.put(('update',str(target)))
-            except Exception as exc:self.update_note.set('Staged update needs attention: '+display_text(str(exc)))
+        try:
+            marker=STATE/'pending-update.json';stamp=marker.stat().st_mtime_ns if marker.exists() else None
+            if stamp!=getattr(self,'last_pending_stamp',None):
+                self.last_pending_stamp=stamp;target=updates.pending_target()
+                if target and (not self.pending_update or updates.version_key(target.name)>=updates.version_key(self.pending_update.name)):
+                    self.events.put(('update',str(target)))
+        except Exception as exc:
+            self.update_error=display_text(str(exc));self.install_requested=False
+            self.update_note.set('Staged update needs attention: '+self.update_error)
         while not self.events.empty():
             message=self.events.get()
             if message is None:
@@ -493,7 +495,8 @@ class App:
                     else:
                         if str(self.progress['mode'])!='indeterminate':self.progress.configure(mode='indeterminate');self.progress.start(40)
                 elif kind=='update':
-                    self.pending_update=Path(data);self.downloading_update=False;self.install_requested=updates.update_approved(self.pending_update.name);self.refresh_update_ui()
+                    if self.pending_update and updates.version_key(Path(data).name)<updates.version_key(self.pending_update.name):continue
+                    self.pending_update=Path(data);self.downloading_update=False;self.update_error=None;self.install_requested=updates.update_approved(self.pending_update.name);self.refresh_update_ui()
                 elif kind=='engine':self.engine_info=data;self.refresh_update_ui()
                 elif kind=='offer':
                     if data:self.app_offer=data

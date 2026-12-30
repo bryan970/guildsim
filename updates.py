@@ -152,6 +152,10 @@ def stage(data,raw,signature,base,state,transport=fetch,healthcheck=True):
     for suffix,content in (('.json',raw),('.sig',signature)):
         path=proofs/(data['version']+suffix);temporary=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
         temporary.write_bytes(content);os.replace(temporary,path)
+    pending=h.read_json(state/'pending-update.json',{})
+    if pending.get('sequence',0)>data['sequence']:
+        newer=pending_target(base,state)
+        if newer:return newer
     h.save(state/'pending-update.json',{'version':data['version'],'sequence':data['sequence'],'created':time.time()})
     return target
 
@@ -237,6 +241,18 @@ def activation_blocker(target,root):
     return 'Close WoW for '+reason+'.' if reason else None
 
 
+def activation_target(target,state):
+    pending=h.read_json(state/'pending-update.json',{});version=str(pending.get('version',''))
+    if not VERSION.fullmatch(version) or version_key(version)<version_key(target.name):raise ValueError('Activation has no matching current staged update')
+    latest=(state/'releases'/version).resolve()
+    active_version=str(h.read_json(state/'active.json',{}).get('version',''))
+    base=state/'releases'/active_version if VERSION.fullmatch(active_version) else h.BASE
+    proofs=state/'verified-updates'
+    data=metadata((proofs/(version+'.json')).read_bytes(),(proofs/(version+'.sig')).read_bytes(),base,state)
+    if data['version']!=version or data['sequence']!=pending.get('sequence'):raise ValueError('Activation target does not match signed pending metadata')
+    verify_directory(latest,version)
+    return latest,data,pending
+
 def activate(target,parent_pid,root,state=None):
     state=state or h.STATE;target=Path(target).resolve()
     if target.parent!=(state/'releases').resolve():raise ValueError('Update is outside the installed release directory')
@@ -247,18 +263,20 @@ def activate(target,parent_pid,root,state=None):
     else:raise ValueError('Current helper is still running; update deferred')
     blocker=activation_blocker(target,root)
     if blocker:raise ValueError(blocker)
+    target,data,pending=activation_target(target,state)
+    blocker=activation_blocker(target,root)
+    if blocker:raise ValueError(blocker)
     active=h.read_json(state/'active.json',{})
     installed={'reloadRequired':False}
     if root:
         installed=h.install(root,target,details=True)
         h.save(state/'update-rollback.json',{'targetVersion':target.name,'root':str(h.game_root(root)),'addonBackup':installed['backup']})
-    pending=h.read_json(state/'pending-update.json',{})
-    h.save(state/'active.json',{'version':target.name,'previous':active.get('version',h.VERSION),'sequence':pending.get('sequence',0)})
+    h.save(state/'active.json',{'version':target.name,'previous':active.get('version',h.VERSION),'sequence':data['sequence']})
     previous=h.read_json(state/'update-state.json',{})
-    h.save(state/'update-state.json',{'highestSequence':max(previous.get('highestSequence',0),pending.get('sequence',0)),'installedVersion':target.name,'installedAt':time.time()})
+    h.save(state/'update-state.json',{'highestSequence':max(previous.get('highestSequence',0),data['sequence']),'installedVersion':target.name,'installedAt':time.time()})
     h.save(state/'last-update.json',{'version':target.name,'installedAt':time.time(),'reloadRequired':installed['reloadRequired']})
-    (state/'pending-update.json').unlink(missing_ok=True)
-    (state/'update-request.json').unlink(missing_ok=True)
+    if h.read_json(state/'pending-update.json',{})==pending:(state/'pending-update.json').unlink(missing_ok=True)
+    if h.read_json(state/'update-request.json',{}).get('version')==target.name:(state/'update-request.json').unlink(missing_ok=True)
     launcher=state/'GuildSim Launcher.exe'
     if not launcher.exists() or h.file_hash(launcher)!=h.file_hash(target/'GuildSim Launcher.exe'):
         try:

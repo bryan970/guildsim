@@ -42,7 +42,8 @@ class ReloadUpdateTests(unittest.TestCase):
         shutil.copytree(self.base,target);h.save(state/'active.json',{'version':'old'});h.save(state/'pending-update.json',{'version':h.VERSION,'sequence':42})
         h.save(state/'update-request.json',{'version':h.VERSION})
         (target/'GuildSim Launcher.exe').write_bytes(b'fixture launcher')
-        with patch('updates.verify_directory'),patch('updates.process_alive',return_value=False),patch('helper.game_running',return_value=True),patch('updates.subprocess.Popen')as launch:
+        pending=h.read_json(state/'pending-update.json')
+        with patch('updates.verify_directory'),patch('updates.activation_target',return_value=(target,{'sequence':42},pending)),patch('updates.process_alive',return_value=False),patch('helper.game_running',return_value=True),patch('updates.subprocess.Popen')as launch:
             u.activate(target,123,self.game,state)
         self.assertEqual(h.read_json(state/'active.json')['version'],h.VERSION);self.assertEqual(h.read_json(state/'active.json')['previous'],'old')
         self.assertTrue(h.read_json(state/'last-update.json')['reloadRequired']);self.assertTrue(Path(h.read_json(state/'update-rollback.json')['addonBackup']).is_dir())
