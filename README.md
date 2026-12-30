@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.170**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.171**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.170 plus merged bulk metadata, commit `3fd705908944babc0a80ac5761bb7580ad1b6520`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.171, commit `3fd705908944babc0a80ac5761bb7580ad1b6520`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -484,3 +484,6 @@ Beta169 incorporates official merged bulk metadata #1867 and evidence/docs #1869
 
 
 Beta170 fixes staged-update supersession in the desktop helper. While comparisons run, the helper refreshes a changed authenticated pending marker even when an earlier update is already queued. An older download cannot replace a newer authenticated staged release. Activation revalidates the latest signed pending target after the parent exits, records that target own signed sequence and preserves any newer pending request written during installation. This prevents an obsolete in-memory update from consuming newer queued metadata. Current active sims remain uninterrupted. Native source, regenerated bindings, all three executables, DPS cache identities/boundary, item models, full catalogue policy and personal choices remain unchanged from beta169. Manual /reload only after completed fresh results.
+
+
+Beta171 promotes already incorporated source 3fd705908944babc0a80ac5761bb7580ad1b6520 to official stable WoWSims v1.0.171. Actual, merged and stable source pins now agree. No new source, schema, database, equipment, stats, proc or rotation changes. All three native engines must rebuild byte-identically to beta170. Preserve the reviewed judgement-harmful-procs-20261230-v1 DPS identities, all item revisions, 21 baseline exclusions and historical caches. Retain the beta170 authenticated queued-update supersession fix. No additional cold calculation is introduced by this stable promotion; the first move from active166 to the newer numerical model still requires its previously announced refresh. Reuse the authentic beta169 protocol proof for this unchanged source/schema, never self-compare. Personal choices, full qualified catalogue floor60/no ceiling with explicit exceptions, equal slot enchants, fishing exclusions, fixed references and Ultra-BiS targets remain. Existing running sims stay untouched; helper activates when idle and manual /reload loads completed fresh results.

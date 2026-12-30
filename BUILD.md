@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `3fd705908944babc0a80ac5761bb7580ad1b6520` (stable v1.0.170 plus merged bulk metadata). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `3fd705908944babc0a80ac5761bb7580ad1b6520` (stable v1.0.171). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 3fd705908944babc0a80ac5761bb7580ad1b6520. ENGINE_RELEASE_COMMIT is 92f35d079ec5800d225582a953ab3d0ff1fd191e, the official stable v1.0.170 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 3fd705908944babc0a80ac5761bb7580ad1b6520. ENGINE_RELEASE_COMMIT is 3fd705908944babc0a80ac5761bb7580ad1b6520, the official stable v1.0.171 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -447,3 +447,6 @@ Beta169 incorporates official merged bulk metadata #1867 and evidence/docs #1869
 
 
 Beta170 fixes staged-update supersession in the desktop helper. While comparisons run, the helper refreshes a changed authenticated pending marker even when an earlier update is already queued. An older download cannot replace a newer authenticated staged release. Activation revalidates the latest signed pending target after the parent exits, records that target own signed sequence and preserves any newer pending request written during installation. This prevents an obsolete in-memory update from consuming newer queued metadata. Current active sims remain uninterrupted. Native source, regenerated bindings, all three executables, DPS cache identities/boundary, item models, full catalogue policy and personal choices remain unchanged from beta169. Manual /reload only after completed fresh results.
+
+
+Beta171 promotes already incorporated source 3fd705908944babc0a80ac5761bb7580ad1b6520 to official stable WoWSims v1.0.171. Actual, merged and stable source pins now agree. No new source, schema, database, equipment, stats, proc or rotation changes. All three native engines must rebuild byte-identically to beta170. Preserve the reviewed judgement-harmful-procs-20261230-v1 DPS identities, all item revisions, 21 baseline exclusions and historical caches. Retain the beta170 authenticated queued-update supersession fix. No additional cold calculation is introduced by this stable promotion; the first move from active166 to the newer numerical model still requires its previously announced refresh. Reuse the authentic beta169 protocol proof for this unchanged source/schema, never self-compare. Personal choices, full qualified catalogue floor60/no ceiling with explicit exceptions, equal slot enchants, fishing exclusions, fixed references and Ultra-BiS targets remain. Existing running sims stay untouched; helper activates when idle and manual /reload loads completed fresh results.
