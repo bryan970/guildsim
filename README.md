@@ -4,7 +4,7 @@ WoW Forever guild addon and Windows helper, distributed separately from other pr
 
 **[Download the installer](https://github.com/bryan970/guildsim/releases/latest/download/GuildSim-Setup.exe)**  |  [Release notes](https://github.com/bryan970/guildsim/releases/latest)
 
-Current release: **0.2.0-beta.168**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
+Current release: **0.2.0-beta.169**. A focused Retribution Paladin suite with native stat weights and gear comparisons. Use this installer instead of the earlier ZIPs.
 
 The gear browser's **Loot availability** tab lists current and future gear by slot. Click its availability filter to cycle Upcoming, Available, Availability unverified and All loot. Availability is separate from simulation confidence. Available means a recorded non-raid acquisition route or a listed live dungeon source; inspect the tooltip for the basis. Unknown routes stay unverified. Upcoming crafts require raid materials, and unrevealed Justice raid pieces have no invented stats or DPS. After the announced opening, upcoming entries become unverified until their acquisition is checked. The ordinary Gear tab keeps confirmed-upgrade defaults.
 
@@ -42,7 +42,7 @@ In-game guild acceptance testing is required. Native item-effect coverage is inc
 
 ## Source and credits
 
-The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.170, commit `92f35d079ec5800d225582a953ab3d0ff1fd191e`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
+The release archive includes GuildSim source and dependency notices. Native engine: [WoWSims Forever](https://github.com/wowsims/forever), pinned to stable v1.0.170 plus merged bulk metadata, commit `3fd705908944babc0a80ac5761bb7580ad1b6520`. Native entry points register Retribution and shared item effects only; upstream spell mechanics are unchanged. Exporter: [WowSimsExporter](https://github.com/wowsims/exporter). Both retain their MIT notices. GuildSim-owned code is MIT licensed. GearMatic retains its own license.
 
 Not affiliated with Blizzard, WoWSims or GearMatic.
 # Engine release checks
@@ -478,3 +478,6 @@ Beta167 incorporates official merged item updates #1864, #1866 and #1868 at 92f3
 
 
 Beta168 promotes already incorporated commit 92f35d079ec5800d225582a953ab3d0ff1fd191e to official stable WoWSims v1.0.170. The stable tag is exactly beta167 actual and merged source: no new code, schema, database, equipment, stats or proc changes. Rebuild all three native engines and require exact byte equality with beta167. Preserve judgement-harmful-procs-20261230-v1 identities, all item revisions, 21 cache exclusions, historical caches and existing personal choices. No additional cold recalculation is introduced by this stable-label promotion. The first run upgrading from active165 still needs the already announced new-model refresh. Reuse the authentic actual165-to167 protocol proof because the candidate source and schema are unchanged, never self-compare. Preserve full qualified catalogue, floor60/noceiling, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets. Existing helper waits idle and manual /reload follows completed fresh results.
+
+
+Beta169 incorporates official merged bulk metadata #1867 and evidence/docs #1869/#1870/#1871 at 3fd705908944babc0a80ac5761bb7580ad1b6520 over stable v1.0.170. Bulk results gain non-ranked HPS/TPS/DTPS/TMI distributions and paired errors, while ranked DPS values and stopping decisions keep their existing inputs. Browser Drops can hide downgrades. These browser controls are outside the desktop UI. The api/ui protobuf additions require fresh Go bindings and an authentic upgrade protocol proof. Combat implementations, random-number use, item database, stats and proc rates are unchanged. Current desktop final comparisons use the unchanged direct paired path, which does not call the modified native ranking. Retain the current DPS cache boundary and eligible reviewed identities only after static source isolation, fresh native numeric comparisons and frozen cross-version reuse validation. Preserve all item revisions, 21 baseline exclusions and history; excluded contexts keep the existing actual-binary fallback. Evidence clarifies normal versus Swift Judgement counts and Flame Buffet benefits all casters, without changing either model. No new gear or proc buff is claimed. Preserve personal choices, full floor60/noceiling catalogue, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets. Existing helper waits idle. Manual /reload only.

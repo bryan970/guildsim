@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "92f35d079ec5800d225582a953ab3d0ff1fd191e",
+  "upstream_commit": "3fd705908944babc0a80ac5761bb7580ad1b6520",
   "release_tag": "v1.0.170",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.170",
-  "guildRelease": "0.2.0-beta.168",
+  "guildRelease": "0.2.0-beta.169",
   "base_release_commit": "92f35d079ec5800d225582a953ab3d0ff1fd191e",
-  "patchDescription": "Beta168 promotes already incorporated commit 92f35d079ec5800d225582a953ab3d0ff1fd191e to official stable WoWSims v1.0.170. The stable tag is exactly beta167 actual and merged source: no new code, schema, database, equipment, stats or proc changes. Rebuild all three native engines and require exact byte equality with beta167. Preserve judgement-harmful-procs-20261230-v1 identities, all item revisions, 21 cache exclusions, historical caches and existing personal choices. No additional cold recalculation is introduced by this stable-label promotion. The first run upgrading from active165 still needs the already announced new-model refresh. Reuse the authentic actual165-to167 protocol proof because the candidate source and schema are unchanged, never self-compare. Preserve full qualified catalogue, floor60/noceiling, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets. Existing helper waits idle and manual /reload follows completed fresh results.",
-  "merged_commit": "92f35d079ec5800d225582a953ab3d0ff1fd191e",
+  "patchDescription": "Beta169 incorporates official merged bulk metadata #1867 and evidence/docs #1869/#1870/#1871 at 3fd705908944babc0a80ac5761bb7580ad1b6520 over stable v1.0.170. Bulk results gain non-ranked HPS/TPS/DTPS/TMI distributions and paired errors, while ranked DPS values and stopping decisions keep their existing inputs. Browser Drops can hide downgrades. These browser controls are outside the desktop UI. The api/ui protobuf additions require fresh Go bindings and an authentic upgrade protocol proof. Combat implementations, random-number use, item database, stats and proc rates are unchanged. Current desktop final comparisons use the unchanged direct paired path, which does not call the modified native ranking. Retain the current DPS cache boundary and eligible reviewed identities only after static source isolation, fresh native numeric comparisons and frozen cross-version reuse validation. Preserve all item revisions, 21 baseline exclusions and history; excluded contexts keep the existing actual-binary fallback. Evidence clarifies normal versus Swift Judgement counts and Flame Buffet benefits all casters, without changing either model. No new gear or proc buff is claimed. Preserve personal choices, full floor60/noceiling catalogue, equal enchants, fishing exclusions, fixed references and Ultra-BiS targets. Existing helper waits idle. Manual /reload only.",
+  "merged_commit": "3fd705908944babc0a80ac5761bb7580ad1b6520",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Shared Judgement landing, harmful spell proc and target debuff changes establish new actual native identities. No prior global aliases. Preserve historical caches, prior item revisions and exclusions. First catalogue recalculates once, matching repeats reuse new entries.",
+  "cacheCompatibilityReason": "DPS numeric compatibility with beta167/168 is established by exact official source isolation: only native bulk reporting and additive API/UI fields changed, all combat/RNG/database and desktop adapters are unchanged. Final direct-paired comparisons bypass the modified native ranking. The ranked DPS fold still uses the same values and stopping rule. Fresh 12500-iteration paired and ranked numeric comparisons pass, including complete sets and trinket orders. Keep current DPS identities and boundary, all item revisions and 21 exclusions. Excluded contexts retain actual-binary fallback. New non-ranked metric output is not claimed for historical cache entries. Frozen cross-version reuse must pass before publication.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -47,7 +47,7 @@
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "619e71ba4dce5d83856d604d082212326f52839777c9d601102a9994cfd05906",
-      "executableSha256": "619e71ba4dce5d83856d604d082212326f52839777c9d601102a9994cfd05906",
+      "executableSha256": "362459d96f4aed1372f93263a09dc653cc8bb1fe536f231a33a4a9d3a46a6779",
       "excludedItemIds": [
         934,
         940,
@@ -74,7 +74,7 @@
     },
     "retbulk.exe": {
       "identitySha256": "23742e1346678260adaf34af73ffbca3a18c459a6f0f8cfe6b7cd60ee0a54f6c",
-      "executableSha256": "23742e1346678260adaf34af73ffbca3a18c459a6f0f8cfe6b7cd60ee0a54f6c",
+      "executableSha256": "1794c2224d095fd7d70664b426a3bc6f52bfb9a57baeccc01dfd805299968e93",
       "excludedItemIds": [
         934,
         940,

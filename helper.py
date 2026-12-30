@@ -26,10 +26,10 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.168'
+VERSION = '0.2.0-beta.169'
 ENGINE_VERSION = 'v1.0.170'
-ENGINE_COMMIT = '92f35d079ec5800d225582a953ab3d0ff1fd191e'
-ENGINE_MERGED_COMMIT = '92f35d079ec5800d225582a953ab3d0ff1fd191e'
+ENGINE_COMMIT = '3fd705908944babc0a80ac5761bb7580ad1b6520'
+ENGINE_MERGED_COMMIT = '3fd705908944babc0a80ac5761bb7580ad1b6520'
 ENGINE_RELEASE_COMMIT = '92f35d079ec5800d225582a953ab3d0ff1fd191e'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
 STATE = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'GuildSimBeta'
