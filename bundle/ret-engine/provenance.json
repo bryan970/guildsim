@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "3fd705908944babc0a80ac5761bb7580ad1b6520",
-  "release_tag": "v1.0.171",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.171",
-  "guildRelease": "0.2.0-beta.171",
-  "base_release_commit": "3fd705908944babc0a80ac5761bb7580ad1b6520",
-  "patchDescription": "Beta171 promotes already incorporated source 3fd705908944babc0a80ac5761bb7580ad1b6520 to official stable WoWSims v1.0.171. Actual, merged and stable source pins now agree. No new source, schema, database, equipment, stats, proc or rotation changes. All three native engines must rebuild byte-identically to beta170. Preserve the reviewed judgement-harmful-procs-20261230-v1 DPS identities, all item revisions, 21 baseline exclusions and historical caches. Retain the beta170 authenticated queued-update supersession fix. No additional cold calculation is introduced by this stable promotion; the first move from active166 to the newer numerical model still requires its previously announced refresh. Reuse the authentic beta169 protocol proof for this unchanged source/schema, never self-compare. Personal choices, full qualified catalogue floor60/no ceiling with explicit exceptions, equal slot enchants, fishing exclusions, fixed references and Ultra-BiS targets remain. Existing running sims stay untouched; helper activates when idle and manual /reload loads completed fresh results.",
-  "merged_commit": "3fd705908944babc0a80ac5761bb7580ad1b6520",
+  "upstream_commit": "02312efdf2605f9b10e3bd3deb296630b763affa",
+  "release_tag": "v1.0.173",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.173",
+  "guildRelease": "0.2.0-beta.172",
+  "base_release_commit": "2b400f450087a9de1c7cae3321a28c63a93dcd38",
+  "patchDescription": "Beta172 incorporates official stable WoWSims v1.0.173 and merged source 02312efdf2605f9b10e3bd3deb296630b763affa. Positive resistance after Spell Piercing follows 0.75R/(5L). Negative resistance keeps its curve and one-percent cut. No-defense-type damage to the caster, including Dark and Demonic Runes, bypasses partial resistance and piercing. Sapper damage still resists. Rune rolls and shared APL changes require fresh native comparisons. Strict Sequences handle steps without casts, grouped queued casts, class casts and stat cooldowns without skipping later steps. Scheduled major cooldowns work after hardcasts. Oath of Light and Light's Vigil aimed at an enemy buff the Paladin. Explicit allied targets remain. Warlock and Shaman additions stay outside Ret class dependencies. No equipment records, item stats, proc rates or protocols change. A new actual native boundary resistance-runes-apl-20261230-v1 keeps historical caches without older global aliases. Preserve all item revisions and 21 baseline exclusions, personal choices, full qualified catalogue floor60/no ceiling, explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty labels and Ultra-BiS targets. Existing sims remain uninterrupted. Manual /reload loads completed fresh results.",
+  "merged_commit": "02312efdf2605f9b10e3bd3deb296630b763affa",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "DPS numeric compatibility with beta167/168 is established by exact official source isolation: only native bulk reporting and additive API/UI fields changed, all combat/RNG/database and desktop adapters are unchanged. Final direct-paired comparisons bypass the modified native ranking. The ranked DPS fold still uses the same values and stopping rule. Fresh 12500-iteration paired and ranked numeric comparisons pass, including complete sets and trinket orders. Keep current DPS identities and boundary, all item revisions and 21 exclusions. Excluded contexts retain actual-binary fallback. New non-ranked metric output is not claimed for historical cache entries. Frozen cross-version reuse must pass before publication.",
+  "cacheCompatibilityReason": "Shared resistance, rune RNG, APL queueing and Paladin buff targets require new actual native identities. Preserve all historical caches, item revisions and exclusions without older global aliases. Matching current-model repeats reuse new entries.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -46,8 +46,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "619e71ba4dce5d83856d604d082212326f52839777c9d601102a9994cfd05906",
-      "executableSha256": "362459d96f4aed1372f93263a09dc653cc8bb1fe536f231a33a4a9d3a46a6779",
+      "identitySha256": "cb78bb565d9619baa38544c7666d75ebb85ba2068a636edf879cea956229d8ee",
+      "executableSha256": "cb78bb565d9619baa38544c7666d75ebb85ba2068a636edf879cea956229d8ee",
       "excludedItemIds": [
         934,
         940,
@@ -73,8 +73,8 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "23742e1346678260adaf34af73ffbca3a18c459a6f0f8cfe6b7cd60ee0a54f6c",
-      "executableSha256": "1794c2224d095fd7d70664b426a3bc6f52bfb9a57baeccc01dfd805299968e93",
+      "identitySha256": "55a8a8bded39b5249ca06e0f7eebc6c62d6529bc8c061c12c5d26f11de5d510d",
+      "executableSha256": "55a8a8bded39b5249ca06e0f7eebc6c62d6529bc8c061c12c5d26f11de5d510d",
       "excludedItemIds": [
         934,
         940,
@@ -100,5 +100,5 @@
       ]
     }
   },
-  "nativeCacheBoundary": "judgement-harmful-procs-20261230-v1"
+  "nativeCacheBoundary": "resistance-runes-apl-20261230-v1"
 }
