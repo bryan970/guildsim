@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "48e9aa91adef27da4ce9eab4f0381991e1404025",
-  "release_tag": "v1.0.168",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.168",
-  "guildRelease": "0.2.0-beta.165",
-  "base_release_commit": "2b7362d203de7b4e86e521596e064b01e4a78240",
-  "patchDescription": "Beta165 incorporates official shared item and Paladin effects #1854 at 48e9aa91adef27da4ce9eab4f0381991e1404025 over stable v1.0.168 at 2b7362d203de7b4e86e521596e064b01e4a78240. Libram of Divinity now heals the party on normal Judgement landing, including a missed seal judgement, but not Swift Judgement; immune or evaded normal Judgement does not heal. Burst of Knowledge and Robes of Insight gain their flat spell-cost reduction as mana cooldowns. The parser applies flat school cost changes before percent modifiers, and White Obsidian Wand uses that parser. Enamored Water Spirit and Totem of Sustaining gain Shaman-only models. No equipment records, item stats, proc rates or protocols changed. A shared parser and on-use refactor establishes new actual native cache boundary flat-cost-item-auras-20261230-v1. Preserve historical caches without reusing prior global identities, all existing item revisions and exclusions, personal settings, qualified catalogue floor60/no ceiling with explicit exceptions, equal enchants, fishing exclusions, fixed references and uncertainty labels. Existing helper activates idle; first current-model catalogue recalculates once and matching repeats reuse it. Manual /reload only.",
-  "merged_commit": "48e9aa91adef27da4ce9eab4f0381991e1404025",
+  "upstream_commit": "e1c20d155a2fde6d464bc6ec6a6201cea15168b6",
+  "release_tag": "v1.0.169",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.169",
+  "guildRelease": "0.2.0-beta.166",
+  "base_release_commit": "e1c20d155a2fde6d464bc6ec6a6201cea15168b6",
+  "patchDescription": "Beta166 incorporates official stable WoWSims v1.0.169 at e1c20d155a2fde6d464bc6ec6a6201cea15168b6. Shadow Resistance Aura adds to the stronger of Shadow Protection and Mark of the Wild. Two copies of the aura count once, including the Paladin own aura beside the raid aura. Mark and Shadow Protection still compete. Fire and Frost aura stacking remain unverified and unchanged. Shared generated buff metadata and parsing change, so use new actual native boundary shadow-resistance-buffs-20261230-v1 without prior global aliases. Warlock Demonheart Life Tap correction is excluded from Ret class dependencies. No equipment records, item stats, proc rates or protocols change. Preserve beta165 item effect models, all item revisions and thirteen cache exclusions, full qualified catalogue floor60/no ceiling with explicit exceptions, equal enchants, fishing exclusions, fixed references, personal choices and Ultra-BiS targets. Never interrupt the active beta165 run. Existing helper stages until idle. First current-model catalogue recalculates once then matching repeats reuse its entries. Manual /reload only.",
+  "merged_commit": "e1c20d155a2fde6d464bc6ec6a6201cea15168b6",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Shared flat-school-cost parsing and on-use item changes establish new actual native identities, no prior global cache aliases. Old caches remain history. Current-model catalogue recalculates once, then matching requests reuse new entries. Prior item revisions and exclusions preserved; changed flat-cost and Divinity items have explicit revisions.",
+  "cacheCompatibilityReason": "Shadow resistance aura stacking and shared buff parsing establish new actual native identities, no prior global cache aliases. Old caches remain history. Current-model catalogue recalculates once, then matching requests reuse new entries. Prior item revisions and exclusions preserved; changed flat-cost and Divinity items have explicit revisions.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -38,8 +38,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "8acefb57cb880746ed9ddcdb61412343d655e6eb7313af523b340d977268e503",
-      "executableSha256": "8acefb57cb880746ed9ddcdb61412343d655e6eb7313af523b340d977268e503",
+      "identitySha256": "01ba055401b21192b743f1bb7b41e8348ee315f9cd8f85ac7ef8259526411702",
+      "executableSha256": "01ba055401b21192b743f1bb7b41e8348ee315f9cd8f85ac7ef8259526411702",
       "excludedItemIds": [
         934,
         940,
@@ -57,8 +57,8 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "16c5a2d932e52f425ed7803769c4da4f0406cfb0ea0b809f3ff1a296413616b5",
-      "executableSha256": "16c5a2d932e52f425ed7803769c4da4f0406cfb0ea0b809f3ff1a296413616b5",
+      "identitySha256": "6820ab6ebc1c15269cd99f2de0de5e1b4f41c705346068aa09c057cb2fc9074f",
+      "executableSha256": "6820ab6ebc1c15269cd99f2de0de5e1b4f41c705346068aa09c057cb2fc9074f",
       "excludedItemIds": [
         934,
         940,
@@ -76,5 +76,5 @@
       ]
     }
   },
-  "nativeCacheBoundary": "flat-cost-item-auras-20261230-v1"
+  "nativeCacheBoundary": "shadow-resistance-buffs-20261230-v1"
 }
