@@ -26,10 +26,16 @@ def native_bytes(path):
     path=Path(path);actual=path.read_bytes()
     provenance=path.parent/'provenance.json'
     if not provenance.exists():return actual
-    entry=json.loads(provenance.read_text(encoding='utf-8')).get('nativeCacheCompatibility',{}).get(path.name,{})
+    metadata=json.loads(provenance.read_text(encoding='utf-8'))
+    entry=metadata.get('nativeCacheCompatibility',{}).get(path.name,{})
     previous=entry.get('identitySha256','')
     if not re_full_hash(previous) or entry.get('executableSha256')!=digest(actual):return actual
     excluded={str(i) for i in entry.get('excludedItemIds',[])}
+    reviewed=entry.get('identityItemModelRevisions',{})
+    revisions=metadata.get('itemModelRevisions',{})
+    if isinstance(reviewed,dict) and isinstance(revisions,dict):
+        # The reviewed identity can already contain an excluded item's current fix.
+        excluded={i for i in excluded if not (isinstance(revisions.get(i),str) and revisions[i] and reviewed.get(i)==revisions[i])}
     if entry.get('requiresUnspecifiedAreas') or excluded:
         def changed_context(value):
             if isinstance(value,dict):

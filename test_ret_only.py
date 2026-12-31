@@ -48,3 +48,44 @@ class RetOnlyTests(unittest.TestCase):
             self.assertEqual(config['refresh_scope'],'all')
             self.assertFalse(config['auto_full_catalog'])
         finally:case.tearDown()
+
+    def test_reviewed_item_revision_keeps_current_cache_but_invalidates_future_changes(self):
+        import hashlib,tempfile,sys
+        sys.path.insert(0,str(Path(__file__).parent/'pipeline'))
+        import run
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);engine=root/'retbulk.exe';engine.write_bytes(b'current executable')
+            prior=b'reviewed executable with fixed item';key=hashlib.sha256(prior).hexdigest()
+            (root/'cache-identities').mkdir();(root/'cache-identities'/(key+'.bin')).write_bytes(prior)
+            review={'identitySha256':key,'executableSha256':hashlib.sha256(engine.read_bytes()).hexdigest(),'excludedItemIds':[278915],'identityItemModelRevisions':{'278915':'fixed-v1'}}
+            metadata={'itemModelRevisions':{'278915':'fixed-v1'},'nativeCacheCompatibility':{'retbulk.exe':review}}
+            provenance=root/'provenance.json';provenance.write_text(json.dumps(metadata))
+            for relative,value in [('config.json',{'trinket_pool_ids':[278915]}),('scenario.json',{'target_gear':{'items':[{'id':278915}]}}),('output/result.json',{'export':{'gear':{'items':[{'id':278915}]}}})]:
+                with self.subTest(source=relative):
+                    target=root/relative;target.parent.mkdir(exist_ok=True);target.write_text(json.dumps(value))
+                    self.assertEqual(run.native_bytes(engine),prior);target.write_text('{}')
+            capture=root/'capture.lua';capture.write_text('items={{id=278915}}')
+            (root/'config.json').write_text(json.dumps({'saved_variables':str(capture)}))
+            self.assertEqual(run.native_bytes(engine),prior)
+            for current,known in [({'278915':'fixed-v2'},{'278915':'fixed-v1'}),({'278915':'fixed-v1'},{'278915':'other'}),({}, {'278915':'fixed-v1'}),({'278915':'fixed-v1'},{}),({'278915':''},{'278915':''})]:
+                with self.subTest(current=current,known=known):
+                    metadata['itemModelRevisions']=current;review['identityItemModelRevisions']=known
+                    provenance.write_text(json.dumps(metadata));self.assertEqual(run.native_bytes(engine),b'current executable')
+
+    def test_revision_review_does_not_bypass_hash_area_or_context_guards(self):
+        import hashlib,tempfile,sys
+        sys.path.insert(0,str(Path(__file__).parent/'pipeline'))
+        import run
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);engine=root/'retlocal.exe';engine.write_bytes(b'current executable')
+            prior=b'reviewed executable with fixed item';key=hashlib.sha256(prior).hexdigest()
+            cache=root/'cache-identities';cache.mkdir();identity=cache/(key+'.bin');identity.write_bytes(prior)
+            review={'identitySha256':key,'executableSha256':hashlib.sha256(engine.read_bytes()).hexdigest(),'excludedItemIds':[278915],'identityItemModelRevisions':{'278915':'fixed-v1'},'requiresUnspecifiedAreas':True}
+            (root/'provenance.json').write_text(json.dumps({'itemModelRevisions':{'278915':'fixed-v1'},'nativeCacheCompatibility':{'retlocal.exe':review}}))
+            config=root/'config.json';config.write_text(json.dumps({'catalog_reference_trinkets':[{'id':278915}]}))
+            self.assertEqual(run.native_bytes(engine),prior)
+            scenario=root/'scenario.json';scenario.write_text(json.dumps({'encounter':{'areaTypes':[2]}}))
+            self.assertEqual(run.native_bytes(engine),b'current executable');scenario.write_text('{}')
+            config.write_text('{');self.assertEqual(run.native_bytes(engine),b'current executable');config.write_text('{}')
+            engine.write_bytes(b'unreviewed executable');self.assertEqual(run.native_bytes(engine),b'unreviewed executable')
+            engine.write_bytes(b'current executable');identity.write_bytes(b'corrupt identity');self.assertEqual(run.native_bytes(engine),b'current executable')

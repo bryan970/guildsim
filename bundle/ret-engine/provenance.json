@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb",
+  "upstream_commit": "6a44b862d3792ef5f397a59abf2602e91886da7b",
   "release_tag": "v1.0.177",
   "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.177",
-  "guildRelease": "0.2.0-beta.177",
+  "guildRelease": "0.2.0-beta.178",
   "base_release_commit": "e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb",
-  "patchDescription": "Beta177 promotes source e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb already incorporated in beta176 to official stable WoWSims v1.0.177. Actual, merged and release pins agree. No new source, protocol, equipment, stats, proc rates, rotation or mechanics changes. All three rebuilt native engines must be byte-identical to beta176. Preserve dragonling-raid-debuff-20261231-v1 actual identities, all item revisions, 21 baseline exclusions and historical caches. No additional cold recalculation follows this stable promotion. The existing beta174 catalogue continues uninterrupted; beta176 introduced the upcoming native boundary. Reuse the authentic beta176 installed174sourcee87/deployed5 to candidatee8b/deployed5 protocol proof for unchanged source and schema. No self-comparison. Preserve floor60/no ceiling qualification, explicit exceptions, equal slot enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS. The helper activates when idle. Manual /reload loads completed current results.",
-  "merged_commit": "e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb",
+  "patchDescription": "Beta178 incorporates official merged source 6a44b862d3792ef5f397a59abf2602e91886da7b over stable WoWSims v1.0.177. Item damage-over-time auras have item-specific labels so Brimstone and Magic Candle do not collide with a mage Fireball; invalid iteration and precision requests retain a leading user-error marker. Upstream browser storage, build refresh and error-report grouping fixes are outside this desktop UI. No new equipment, item stats, proc rates or rotation formulas. All four equipment database files and protocols are unchanged. Regenerate bindings and validate the authentic installed177sourcee8b/deployed5 to candidate6a44/deployed5 boundary. Preserve the dragonling-raid-debuff-20261231-v1 numerical boundary only after exact old/new native comparisons. A reviewed native identity records the fixed item revisions it already contains; all 21 exclusion IDs remain recorded and reactivate if any reviewed revision changes. Binary and identity hashes, area restrictions, unknown revisions and malformed contexts still force safe recalculation. No pre176 global aliases are restored. Keep full floor60/no ceiling qualification, equal enchants, fishing exclusions, selected slots, fixed references, Ultra-BiS, all personal choices and historical caches. Active comparisons remain untouched; the helper activates when idle. Use manual /reload after completed fresh results.",
+  "merged_commit": "6a44b862d3792ef5f397a59abf2602e91886da7b",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Additive raid Dragonling support and the shared worn Flame Buffet aura require new actual native identities. Preserve all historical caches, item revisions and exclusions without older global aliases. Matching current-model repeats reuse new entries.",
+  "cacheCompatibilityReason": "Only consumable DoT labels and invalid-request messages change shared native paths. Exact paired Ret results with the fixed baseline Libram match at final precision in ordinary and labeled-RNG Undead contexts. Reuse only the current176 numerical identity; all prior exclusions remain, and its exact fixed-item revisions are reviewed. Changed or unknown revisions, hash/area/context failures still reject aliases. MagicCandle1399, Brimstone1402 and DragonfirePotion250953 contexts use actual new engines; no aliases for their changed aura labels.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -42,15 +42,20 @@
     "274647": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
     "275630": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
     "278304": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
-    "278990": "harmful-judgement-procs-1864-1866-1868-20261230-v1"
+    "278990": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+    "1399": "consumable-dot-labels-1889-20261231-v1",
+    "1402": "consumable-dot-labels-1889-20261231-v1",
+    "250953": "consumable-dot-labels-1889-20261231-v1"
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
       "identitySha256": "17d0a164720d09c379d7e1da31bdee04b3439201a4afabf770a98a885f354e60",
-      "executableSha256": "17d0a164720d09c379d7e1da31bdee04b3439201a4afabf770a98a885f354e60",
+      "executableSha256": "a158f2e04f804215687c2a0aee9d90b70f9a6cdb73a85fc294d9fc3cfb2f7806",
       "excludedItemIds": [
         934,
         940,
+        1399,
+        1402,
         1728,
         9419,
         10844,
@@ -59,6 +64,7 @@
         18396,
         23201,
         23570,
+        250953,
         271207,
         271214,
         274647,
@@ -70,14 +76,39 @@
         286978,
         286979,
         286980
-      ]
+      ],
+      "identityItemModelRevisions": {
+        "934": "stalvan-measured-1p95ppm-ev0136-ev0339-20261225-v1",
+        "940": "item-flat-cost-divinity-1854-20261230-v1",
+        "1728": "teebu-observed-1p95ppm-ev0320-20261225-v1",
+        "9419": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "10844": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "11832": "item-flat-cost-divinity-1854-20261230-v1",
+        "18321": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "18396": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "23201": "item-flat-cost-divinity-1854-20261230-v1",
+        "23570": "jom-gabbar-item-swap-1834-20261226-v1",
+        "271207": "rotmending-vigil-heal-ev0341-20261226-v3",
+        "271214": "rotmending-vigil-heal-ev0341-20261226-v3",
+        "274647": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "275630": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "276786": "quelshalla-observed-2ppm-ev0338-v1",
+        "278304": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "278551": "matron-helpful-casts-ev0307-20261226-v2",
+        "278990": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "286978": "rotmending-vigil-heal-ev0341-20261226-v3",
+        "286979": "rotmending-vigil-heal-ev0341-20261226-v3",
+        "286980": "rotmending-vigil-heal-ev0341-20261226-v3"
+      }
     },
     "retbulk.exe": {
       "identitySha256": "26889572e2170ca8efb147ffb91767a23d99540dd833e0f69dfdcedbe8f5e927",
-      "executableSha256": "26889572e2170ca8efb147ffb91767a23d99540dd833e0f69dfdcedbe8f5e927",
+      "executableSha256": "d67ce468e2cfdd58f66e48367f6dbc35b65735b407fa0e0fd449a4fd97b0bfef",
       "excludedItemIds": [
         934,
         940,
+        1399,
+        1402,
         1728,
         9419,
         10844,
@@ -86,6 +117,7 @@
         18396,
         23201,
         23570,
+        250953,
         271207,
         271214,
         274647,
@@ -97,7 +129,30 @@
         286978,
         286979,
         286980
-      ]
+      ],
+      "identityItemModelRevisions": {
+        "934": "stalvan-measured-1p95ppm-ev0136-ev0339-20261225-v1",
+        "940": "item-flat-cost-divinity-1854-20261230-v1",
+        "1728": "teebu-observed-1p95ppm-ev0320-20261225-v1",
+        "9419": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "10844": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "11832": "item-flat-cost-divinity-1854-20261230-v1",
+        "18321": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "18396": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "23201": "item-flat-cost-divinity-1854-20261230-v1",
+        "23570": "jom-gabbar-item-swap-1834-20261226-v1",
+        "271207": "rotmending-vigil-heal-ev0341-20261226-v3",
+        "271214": "rotmending-vigil-heal-ev0341-20261226-v3",
+        "274647": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "275630": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "276786": "quelshalla-observed-2ppm-ev0338-v1",
+        "278304": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "278551": "matron-helpful-casts-ev0307-20261226-v2",
+        "278990": "harmful-judgement-procs-1864-1866-1868-20261230-v1",
+        "286978": "rotmending-vigil-heal-ev0341-20261226-v3",
+        "286979": "rotmending-vigil-heal-ev0341-20261226-v3",
+        "286980": "rotmending-vigil-heal-ev0341-20261226-v3"
+      }
     }
   },
   "nativeCacheBoundary": "dragonling-raid-debuff-20261231-v1"
