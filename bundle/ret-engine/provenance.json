@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "6a44b862d3792ef5f397a59abf2602e91886da7b",
-  "release_tag": "v1.0.178",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.178",
-  "guildRelease": "0.2.0-beta.179",
-  "base_release_commit": "6a44b862d3792ef5f397a59abf2602e91886da7b",
-  "patchDescription": "Beta179 promotes already incorporated source 6a44b862d3792ef5f397a59abf2602e91886da7b to official stable WoWSims v1.0.178. Actual, merged and release pins agree. No new source, protocols, equipment, stats, proc rates, rotation or numerical mechanics. All three native executables rebuild byte-identically to beta178. Keep the dragonling-raid-debuff-20261231-v1 numerical identity, exact fixed-item revision reviews, all 24 exclusions including Magic Candle, Brimstone and Dragonfire Potion, all older item revisions and historical caches. No extra native recalculation for this stable promotion. Reuse the authentic beta178 installed177sourcee8b/deployed5 to candidate6a44/deployed5 protocol proof; no self-comparison. The additional master change1890 touches only Warrior files and documentation, outside Ret imports, and is not incorporated. Preserve full floor60/no ceiling qualification, explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS. Current comparisons remain uninterrupted, the helper activates when idle, and completed current results load with manual /reload.",
-  "merged_commit": "6a44b862d3792ef5f397a59abf2602e91886da7b",
+  "upstream_commit": "0e4a40e457a54fb265a3231090600cde9b6ea12f",
+  "release_tag": "v1.0.181",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.181",
+  "guildRelease": "0.2.0-beta.180",
+  "base_release_commit": "e67361d1ee7054ff0e209159235c35558df73241",
+  "patchDescription": "Beta180 incorporates official stable WoWSims v1.0.181 and merged source 0e4a40e457a54fb265a3231090600cde9b6ea12f. Seal of the Crusader reduces equipment, set and talent PPM aura rolls on white swings by its weapon-speed factor; specials retain their full chance. Chance-on-hit weapons and weapon enchants retain full chance. Vindication uses the plain aura manager and Echo of Command follows the white-swing rule. Juju Flurry applies the same rule by shared aura behavior; direct measurement is still on the seal, and other specials and Windfury interactions remain to be measured. Imbue Striking evidence is expanded without a new rate or database change. Earlier Warrior, Hunter and Warlock fixes are included without adding other class engines. All four item databases and protocols are unchanged; no new gear or item stats. Fresh authentic installed179 source6a44/deployed5 to distinct candidate0e4a/deployed5 protocol validation and regenerated bindings are required. Use new actual native identities and the white-swing-aura-ppm-1895-20261231-v1 boundary; preserve all24 exclusions, item revisions, personal choices and historical caches. Keep floor60 catalogue, equal enchants, fishing exclusions and Ultra-BiS. Activation waits for idle comparisons. Load fresh completed results with manual /reload.",
+  "merged_commit": "0e4a40e457a54fb265a3231090600cde9b6ea12f",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Only consumable DoT labels and invalid-request messages change shared native paths. Exact paired Ret results with the fixed baseline Libram match at final precision in ordinary and labeled-RNG Undead contexts. Reuse only the current176 numerical identity; all prior exclusions remain, and its exact fixed-item revisions are reviewed. Changed or unknown revisions, hash/area/context failures still reject aliases. MagicCandle1399, Brimstone1402 and DragonfirePotion250953 contexts use actual new engines; no aliases for their changed aura labels.",
+  "cacheCompatibilityReason": "White-swing aura PPM and Vindication/Echo changes require new actual native identities. Preserve all historical caches, item revisions and exclusions without older global aliases. Matching current-model repeats reuse new entries.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -49,8 +49,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "17d0a164720d09c379d7e1da31bdee04b3439201a4afabf770a98a885f354e60",
-      "executableSha256": "a158f2e04f804215687c2a0aee9d90b70f9a6cdb73a85fc294d9fc3cfb2f7806",
+      "identitySha256": "f60294877fef69789957ffc1640f80472657bc0f58048789577a3e1c82986814",
+      "executableSha256": "f60294877fef69789957ffc1640f80472657bc0f58048789577a3e1c82986814",
       "excludedItemIds": [
         934,
         940,
@@ -102,8 +102,8 @@
       }
     },
     "retbulk.exe": {
-      "identitySha256": "26889572e2170ca8efb147ffb91767a23d99540dd833e0f69dfdcedbe8f5e927",
-      "executableSha256": "d67ce468e2cfdd58f66e48367f6dbc35b65735b407fa0e0fd449a4fd97b0bfef",
+      "identitySha256": "3af12229ccec428ba43b182aa4f4f1ca142331b44ecca318efe2789eb1dc3927",
+      "executableSha256": "3af12229ccec428ba43b182aa4f4f1ca142331b44ecca318efe2789eb1dc3927",
       "excludedItemIds": [
         934,
         940,
@@ -155,5 +155,5 @@
       }
     }
   },
-  "nativeCacheBoundary": "dragonling-raid-debuff-20261231-v1"
+  "nativeCacheBoundary": "white-swing-aura-ppm-1895-20261231-v1"
 }
