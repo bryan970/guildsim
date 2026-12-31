@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `02312efdf2605f9b10e3bd3deb296630b763affa` (stable v1.0.174). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `e87ddf4a210c94ee92212144595b6eccff74e112` (stable v1.0.175 plus merged level-derived effects). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 02312efdf2605f9b10e3bd3deb296630b763affa. ENGINE_RELEASE_COMMIT is 02312efdf2605f9b10e3bd3deb296630b763affa, the official stable v1.0.174 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are e87ddf4a210c94ee92212144595b6eccff74e112. ENGINE_RELEASE_COMMIT is b13a5478e90c198e34aeef3825163dc8da5a7397, the official stable v1.0.175 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -456,3 +456,6 @@ Beta172 incorporates official stable WoWSims v1.0.173 and merged source 02312efd
 
 
 Beta173 promotes already incorporated source 02312efdf2605f9b10e3bd3deb296630b763affa to official stable WoWSims v1.0.174. Actual, merged and stable source pins agree. No new source, schema, database, equipment, stats, proc rates or rotation changes. All three native engines must rebuild byte-identically to beta172. Preserve resistance-runes-apl-20261230-v1 identities, all item revisions, 21 baseline exclusions and historical caches. No additional cold pass follows this stable promotion. The first beta172 current-model catalogue keeps running. Reuse the authentic beta172 installed3fd-to-candidate023 protocol proof for unchanged source and schema. Never self-compare. Keep personal choices, full qualified floor60 catalogue with no ceiling, explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS targets. The existing helper activates when idle. Manual /reload loads completed fresh results.
+
+
+Beta174 incorporates official stable WoWSims v1.0.175 and merged source e87ddf4a210c94ee92212144595b6eccff74e112. Shared leech heals and damage-derived shields/copies now apply the source target level health factor: 1 at level60, about0.971/0.943/0.916 at61/62/63. Undead Touch of the Grave damage is unchanged; its healing is reduced against higher-level raid targets. Seal of Fury shield applies the factor; direct seal damage does not. Multi-target leech heals are processed per target. Vampiric Embrace and Death Mark keep their full share. Other class copies/burns and preset changes are preserved outside Ret dependencies. No equipment database, stats, proc rates or protocol changes. Dungeon base levels and below60 derived scaling remain unmodeled; no claim of a universal8.4percent DPS nerf. A fresh actual native boundary derived-hit-level-20261231-v1 preserves historical caches and all prior item revisions/exclusions without global older aliases. Retain floor60/no ceiling catalogue, explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty and Ultra-BiS. No active sims are interrupted. Manual /reload loads completed fresh results.

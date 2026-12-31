@@ -1,11 +1,11 @@
 {
-  "upstream_commit": "02312efdf2605f9b10e3bd3deb296630b763affa",
-  "release_tag": "v1.0.174",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.174",
-  "guildRelease": "0.2.0-beta.173",
-  "base_release_commit": "02312efdf2605f9b10e3bd3deb296630b763affa",
-  "patchDescription": "Beta173 promotes already incorporated source 02312efdf2605f9b10e3bd3deb296630b763affa to official stable WoWSims v1.0.174. Actual, merged and stable source pins agree. No new source, schema, database, equipment, stats, proc rates or rotation changes. All three native engines must rebuild byte-identically to beta172. Preserve resistance-runes-apl-20261230-v1 identities, all item revisions, 21 baseline exclusions and historical caches. No additional cold pass follows this stable promotion. The first beta172 current-model catalogue keeps running. Reuse the authentic beta172 installed3fd-to-candidate023 protocol proof for unchanged source and schema. Never self-compare. Keep personal choices, full qualified floor60 catalogue with no ceiling, explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS targets. The existing helper activates when idle. Manual /reload loads completed fresh results.",
-  "merged_commit": "02312efdf2605f9b10e3bd3deb296630b763affa",
+  "upstream_commit": "e87ddf4a210c94ee92212144595b6eccff74e112",
+  "release_tag": "v1.0.175",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.175",
+  "guildRelease": "0.2.0-beta.174",
+  "base_release_commit": "b13a5478e90c198e34aeef3825163dc8da5a7397",
+  "patchDescription": "Beta174 incorporates official stable WoWSims v1.0.175 and merged source e87ddf4a210c94ee92212144595b6eccff74e112. Shared leech heals and damage-derived shields/copies now apply the source target level health factor: 1 at level60, about0.971/0.943/0.916 at61/62/63. Undead Touch of the Grave damage is unchanged; its healing is reduced against higher-level raid targets. Seal of Fury shield applies the factor; direct seal damage does not. Multi-target leech heals are processed per target. Vampiric Embrace and Death Mark keep their full share. Other class copies/burns and preset changes are preserved outside Ret dependencies. No equipment database, stats, proc rates or protocol changes. Dungeon base levels and below60 derived scaling remain unmodeled; no claim of a universal8.4percent DPS nerf. A fresh actual native boundary derived-hit-level-20261231-v1 preserves historical caches and all prior item revisions/exclusions without global older aliases. Retain floor60/no ceiling catalogue, explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references, uncertainty and Ultra-BiS. No active sims are interrupted. Manual /reload loads completed fresh results.",
+  "merged_commit": "e87ddf4a210c94ee92212144595b6eccff74e112",
   "verifiedProposal": {
     "number": 1582,
     "commit": "ec42bd7a3d745f0c1d15307345b7112d498dc1e3",
@@ -19,7 +19,7 @@
     "status": "Merged upstream",
     "mergedCommit": "6d9c40f1fc9f80a1026e50802c36fd90845c4d2f"
   },
-  "cacheCompatibilityReason": "Shared resistance, rune RNG, APL queueing and Paladin buff targets require new actual native identities. Preserve all historical caches, item revisions and exclusions without older global aliases. Matching current-model repeats reuse new entries.",
+  "cacheCompatibilityReason": "Shared per-target leech heals, Undead racial healing and Seal of Fury shields require new actual native identities. Preserve all historical caches, item revisions and exclusions without older global aliases. Matching current-model repeats reuse new entries.",
   "itemModelRevisions": {
     "12592": "shahram-picks-34-25-11-10-10-10-v1",
     "276786": "quelshalla-observed-2ppm-ev0338-v1",
@@ -46,8 +46,8 @@
   },
   "nativeCacheCompatibility": {
     "retlocal.exe": {
-      "identitySha256": "cb78bb565d9619baa38544c7666d75ebb85ba2068a636edf879cea956229d8ee",
-      "executableSha256": "cb78bb565d9619baa38544c7666d75ebb85ba2068a636edf879cea956229d8ee",
+      "identitySha256": "db4cb66768037d2941ebf707f5ae9c0a1906020ed44df96164415bcecadf87f4",
+      "executableSha256": "db4cb66768037d2941ebf707f5ae9c0a1906020ed44df96164415bcecadf87f4",
       "excludedItemIds": [
         934,
         940,
@@ -73,8 +73,8 @@
       ]
     },
     "retbulk.exe": {
-      "identitySha256": "55a8a8bded39b5249ca06e0f7eebc6c62d6529bc8c061c12c5d26f11de5d510d",
-      "executableSha256": "55a8a8bded39b5249ca06e0f7eebc6c62d6529bc8c061c12c5d26f11de5d510d",
+      "identitySha256": "9ca3195ba709f30fb3f1506bf1d0b532487ef7e37cff1d9f20aab72d436938dd",
+      "executableSha256": "9ca3195ba709f30fb3f1506bf1d0b532487ef7e37cff1d9f20aab72d436938dd",
       "excludedItemIds": [
         934,
         940,
@@ -100,5 +100,5 @@
       ]
     }
   },
-  "nativeCacheBoundary": "resistance-runes-apl-20261230-v1"
+  "nativeCacheBoundary": "derived-hit-level-20261231-v1"
 }
