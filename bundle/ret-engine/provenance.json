@@ -1,10 +1,10 @@
 {
   "upstream_commit": "6a44b862d3792ef5f397a59abf2602e91886da7b",
-  "release_tag": "v1.0.177",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.177",
-  "guildRelease": "0.2.0-beta.178",
-  "base_release_commit": "e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb",
-  "patchDescription": "Beta178 incorporates official merged source 6a44b862d3792ef5f397a59abf2602e91886da7b over stable WoWSims v1.0.177. Item damage-over-time auras have item-specific labels so Brimstone and Magic Candle do not collide with a mage Fireball; invalid iteration and precision requests retain a leading user-error marker. Upstream browser storage, build refresh and error-report grouping fixes are outside this desktop UI. No new equipment, item stats, proc rates or rotation formulas. All four equipment database files and protocols are unchanged. Regenerate bindings and validate the authentic installed177sourcee8b/deployed5 to candidate6a44/deployed5 boundary. Preserve the dragonling-raid-debuff-20261231-v1 numerical boundary only after exact old/new native comparisons. A reviewed native identity records the fixed item revisions it already contains; all 21 exclusion IDs remain recorded and reactivate if any reviewed revision changes. Binary and identity hashes, area restrictions, unknown revisions and malformed contexts still force safe recalculation. No pre176 global aliases are restored. Keep full floor60/no ceiling qualification, equal enchants, fishing exclusions, selected slots, fixed references, Ultra-BiS, all personal choices and historical caches. Active comparisons remain untouched; the helper activates when idle. Use manual /reload after completed fresh results.",
+  "release_tag": "v1.0.178",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.178",
+  "guildRelease": "0.2.0-beta.179",
+  "base_release_commit": "6a44b862d3792ef5f397a59abf2602e91886da7b",
+  "patchDescription": "Beta179 promotes already incorporated source 6a44b862d3792ef5f397a59abf2602e91886da7b to official stable WoWSims v1.0.178. Actual, merged and release pins agree. No new source, protocols, equipment, stats, proc rates, rotation or numerical mechanics. All three native executables rebuild byte-identically to beta178. Keep the dragonling-raid-debuff-20261231-v1 numerical identity, exact fixed-item revision reviews, all 24 exclusions including Magic Candle, Brimstone and Dragonfire Potion, all older item revisions and historical caches. No extra native recalculation for this stable promotion. Reuse the authentic beta178 installed177sourcee8b/deployed5 to candidate6a44/deployed5 protocol proof; no self-comparison. The additional master change1890 touches only Warrior files and documentation, outside Ret imports, and is not incorporated. Preserve full floor60/no ceiling qualification, explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS. Current comparisons remain uninterrupted, the helper activates when idle, and completed current results load with manual /reload.",
   "merged_commit": "6a44b862d3792ef5f397a59abf2602e91886da7b",
   "verifiedProposal": {
     "number": 1582,

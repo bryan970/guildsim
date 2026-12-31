@@ -26,11 +26,11 @@ import uuid
 from lua_data import loads, saved_characters
 from pipeline.gear_policy import is_fishing_gear
 
-VERSION = '0.2.0-beta.178'
-ENGINE_VERSION = 'v1.0.177'
+VERSION = '0.2.0-beta.179'
+ENGINE_VERSION = 'v1.0.178'
 ENGINE_COMMIT = '6a44b862d3792ef5f397a59abf2602e91886da7b'
 ENGINE_MERGED_COMMIT = '6a44b862d3792ef5f397a59abf2602e91886da7b'
-ENGINE_RELEASE_COMMIT = 'e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb'
+ENGINE_RELEASE_COMMIT = '6a44b862d3792ef5f397a59abf2602e91886da7b'
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent / 'bundle'
 STATE = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'GuildSimBeta'
 PROFILES = {'ret': 'Retribution Paladin - native DPS'}

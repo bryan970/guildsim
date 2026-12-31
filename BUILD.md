@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `6a44b862d3792ef5f397a59abf2602e91886da7b` (stable v1.0.177 plus merged consumable and error fixes). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `6a44b862d3792ef5f397a59abf2602e91886da7b` (stable v1.0.178). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 6a44b862d3792ef5f397a59abf2602e91886da7b. ENGINE_RELEASE_COMMIT is e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb, the official stable v1.0.177 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 6a44b862d3792ef5f397a59abf2602e91886da7b. ENGINE_RELEASE_COMMIT is 6a44b862d3792ef5f397a59abf2602e91886da7b, the official stable v1.0.178 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -474,3 +474,6 @@ Beta178 incorporates official merged source 6a44b862d3792ef5f397a59abf2602e91886
 
 
 A reviewed native cache identity can declare identityItemModelRevisions for excluded items whose exact fixes it already contains. Keep every excludedItemIds entry; a missing or changed revision reactivates that exclusion. Both executable hashes and all area/context guards still apply. The beta178 source review reuses only the current176 numerical identity, never a pre176 global alias. The complete changed-consumable inventory is Magic Candle1399, Brimstone1402 and Dragonfire Potion250953; those contexts always use actual new native bytes. A numerical mechanics update requires a fresh actual identity or a separately proven narrower review.
+
+
+Beta179 promotes already incorporated source 6a44b862d3792ef5f397a59abf2602e91886da7b to official stable WoWSims v1.0.178. Actual, merged and release pins agree. No new source, protocols, equipment, stats, proc rates, rotation or numerical mechanics. All three native executables rebuild byte-identically to beta178. Keep the dragonling-raid-debuff-20261231-v1 numerical identity, exact fixed-item revision reviews, all 24 exclusions including Magic Candle, Brimstone and Dragonfire Potion, all older item revisions and historical caches. No extra native recalculation for this stable promotion. Reuse the authentic beta178 installed177sourcee8b/deployed5 to candidate6a44/deployed5 protocol proof; no self-comparison. The additional master change1890 touches only Warrior files and documentation, outside Ret imports, and is not incorporated. Preserve full floor60/no ceiling qualification, explicit exceptions, equal enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS. Current comparisons remain uninterrupted, the helper activates when idle, and completed current results load with manual /reload.
