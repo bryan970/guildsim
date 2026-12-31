@@ -1,10 +1,10 @@
 {
   "upstream_commit": "e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb",
-  "release_tag": "v1.0.176",
-  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.176",
-  "guildRelease": "0.2.0-beta.176",
-  "base_release_commit": "e87ddf4a210c94ee92212144595b6eccff74e112",
-  "patchDescription": "Beta176 incorporates official merged WoWSims source e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb over stable v1.0.176. The optional arcaniteDragonlings raid debuff counts zero to five OTHER raiders summoning at the pull on the raid starting target; their Flame Buffet shares one aura with the worn item, using level60 caster hit and the item timers. Only their debuff is credited, never their damage. Personal raid support remains unchanged at zero; no assumption of extra guild dragonlings. The worn item keeps its cast timers and damage. Additive Debuffs field24 requires regenerated bindings and authentic installed174sourcee87/deployed5 to candidatee8b/deployed5 validation. The earlier Mage staff imbue additions remain class restricted and add no Ret equipment. Equipment stats, set and item proc rates, rotation and uncertainty are unchanged. Use new actual native cache boundary dragonling-raid-debuff-20261231-v1 with all prior item revisions, exclusions and historical caches preserved. Keep floor60/no ceiling catalogue, equal enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS. Active comparisons are left running; activation waits idle. Load completed results by manual /reload.",
+  "release_tag": "v1.0.177",
+  "release_url": "https://github.com/wowsims/forever/releases/tag/v1.0.177",
+  "guildRelease": "0.2.0-beta.177",
+  "base_release_commit": "e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb",
+  "patchDescription": "Beta177 promotes source e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb already incorporated in beta176 to official stable WoWSims v1.0.177. Actual, merged and release pins agree. No new source, protocol, equipment, stats, proc rates, rotation or mechanics changes. All three rebuilt native engines must be byte-identical to beta176. Preserve dragonling-raid-debuff-20261231-v1 actual identities, all item revisions, 21 baseline exclusions and historical caches. No additional cold recalculation follows this stable promotion. The existing beta174 catalogue continues uninterrupted; beta176 introduced the upcoming native boundary. Reuse the authentic beta176 installed174sourcee87/deployed5 to candidatee8b/deployed5 protocol proof for unchanged source and schema. No self-comparison. Preserve floor60/no ceiling qualification, explicit exceptions, equal slot enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS. The helper activates when idle. Manual /reload loads completed current results.",
   "merged_commit": "e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb",
   "verifiedProposal": {
     "number": 1582,

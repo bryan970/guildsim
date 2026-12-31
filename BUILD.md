@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb` (stable v1.0.176 plus merged raid Dragonling support). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb` (stable v1.0.177). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb. ENGINE_RELEASE_COMMIT is e87ddf4a210c94ee92212144595b6eccff74e112, the official stable v1.0.176 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT and ENGINE_MERGED_COMMIT are e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb. ENGINE_RELEASE_COMMIT is e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb, the official stable v1.0.177 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -465,3 +465,6 @@ Beta175 promotes already incorporated source e87ddf4a210c94ee92212144595b6eccff7
 
 
 Beta176 incorporates official merged WoWSims source e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb over stable v1.0.176. The optional arcaniteDragonlings raid debuff counts zero to five OTHER raiders summoning at the pull on the raid starting target; their Flame Buffet shares one aura with the worn item, using level60 caster hit and the item timers. Only their debuff is credited, never their damage. Personal raid support remains unchanged at zero; no assumption of extra guild dragonlings. The worn item keeps its cast timers and damage. Additive Debuffs field24 requires regenerated bindings and authentic installed174sourcee87/deployed5 to candidatee8b/deployed5 validation. The earlier Mage staff imbue additions remain class restricted and add no Ret equipment. Equipment stats, set and item proc rates, rotation and uncertainty are unchanged. Use new actual native cache boundary dragonling-raid-debuff-20261231-v1 with all prior item revisions, exclusions and historical caches preserved. Keep floor60/no ceiling catalogue, equal enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS. Active comparisons are left running; activation waits idle. Load completed results by manual /reload.
+
+
+Beta177 promotes source e8b256906e33bcbfd9bc4af3ee9dc34d1b2371fb already incorporated in beta176 to official stable WoWSims v1.0.177. Actual, merged and release pins agree. No new source, protocol, equipment, stats, proc rates, rotation or mechanics changes. All three rebuilt native engines must be byte-identical to beta176. Preserve dragonling-raid-debuff-20261231-v1 actual identities, all item revisions, 21 baseline exclusions and historical caches. No additional cold recalculation follows this stable promotion. The existing beta174 catalogue continues uninterrupted; beta176 introduced the upcoming native boundary. Reuse the authentic beta176 installed174sourcee87/deployed5 to candidatee8b/deployed5 protocol proof for unchanged source and schema. No self-comparison. Preserve floor60/no ceiling qualification, explicit exceptions, equal slot enchants, fishing exclusions, selected slots, fixed references and Ultra-BiS. The helper activates when idle. Manual /reload loads completed current results.
