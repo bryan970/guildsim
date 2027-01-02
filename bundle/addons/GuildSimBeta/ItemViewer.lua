@@ -332,7 +332,7 @@ local function tooltip(tip)
             local full,why=ns.ItemComparison(link)
             tip:AddLine("Ret Sim â€” full item comparison",0.3,0.85,1)
             if full then
-                if full.comparisonLabel then tip:AddLine(full.comparisonLabel.."; catalog DPS, not current trinket DPS.",0.7,0.85,1,true) end
+                if full.comparisonLabel and full.comparisonLabel~="Current combat gear" then tip:AddLine(full.comparisonLabel.."; catalog DPS, not current trinket DPS.",0.7,0.85,1,true) end
                 tip:AddLine(string.format("%+.2f DPS (%+.2f%%) replacing %s",full.delta,full.percent,full.baselineName),full.delta>=0 and 0.3 or 1,full.delta>=0 and 1 or 0.4,0.5,true)
                 if full.enchantPolicy=='equipped-slot-v1' then tip:AddLine((full.comparisonEnchant or 0)>0 and "Equal enchants: equipped slot's enchant applied to both items." or "Equal enchants: neither item enchanted in this comparison.",0.7,0.85,1,true) end
                 if full.iterations then tip:AddLine(string.format("%d iterations; estimated mean DPS error Â±%.2f",full.iterations,full.meanError95 or 0),0.7,0.7,0.7,true) end
@@ -368,7 +368,7 @@ function ns.ShowItemResults()
     if p then
         local engine=ns.payload and ns.payload.wowsims
         if engine then lines[#lines+1]="WoWSims "..(engine.release_tag or "").." â€” "..string.sub(engine.upstream_commit or "",1,12) end
-        if p.comparisonLabel then lines[#lines+1]=p.comparisonLabel..". Catalog DPS uses this pair rather than your currently worn trinkets." end
+        if p.comparisonLabel and p.referencePolicy~="current-combat-v1" then lines[#lines+1]=p.comparisonLabel..". Catalog DPS uses this pair rather than your currently worn trinkets." end
         lines[#lines+1]=string.format("Baseline %.2f DPS; %d iterations per set; %ds; boss level %d",p.baselineDps,p.iterations,p.duration,p.targetLevel)
         lines[#lines+1]="Each comparison changes one item and applies the equipped slot's enchant to both items. Rings/trinkets test both legal slots with each slot's enchant."
         lines[#lines+1]="Close results may be statistical ties. Combined swaps need a new capture."

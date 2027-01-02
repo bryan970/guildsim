@@ -198,14 +198,18 @@ class ExhaustiveCatalogTests(unittest.TestCase):
         import guild_task,tempfile,sys,json
         from unittest.mock import Mock
         modules={n:Mock() for n in ('run','sim_progress','weapon_sims','item_sims','trinket_pairs','target_weights','refresh_scope','addon_maintenance','ultra_bis')}
+        import refresh_scope
+        modules['refresh_scope'].catalog_config.side_effect=refresh_scope.catalog_config
         with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp);(root/'config.json').write_text(json.dumps({'character_race':'Human','refresh_scope':'quick'}))
+            root=Path(temp);(root/'config.json').write_text(json.dumps({'character_race':'Human','refresh_scope':'quick','catalog_reference_trinkets':[{'id':13965},{'id':272437}],'_catalog_reference':True}))
             import os
             with patch.dict(sys.modules,modules),patch.dict(os.environ,{}):
                 self.assertEqual(guild_task.execute(root,full=False),0)
             for name in ('weapon_sims','item_sims','trinket_pairs','ultra_bis'):
                 modules[name].refresh.assert_called_once()
                 self.assertEqual(modules[name].refresh.call_args.args[0]['refresh_scope'],'all')
+                self.assertNotIn('catalog_reference_trinkets',modules[name].refresh.call_args.args[0])
+                self.assertNotIn('_catalog_reference',modules[name].refresh.call_args.args[0])
 
 
 class EqualEnchantTests(unittest.TestCase):

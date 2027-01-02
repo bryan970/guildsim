@@ -41,15 +41,15 @@ class RuntimeTests(unittest.TestCase):
         self.assertNotEqual(a,b)
     def test_bootstrap_uses_selected_character_not_personal_paths(self):
         work=r.bootstrap(self.entry,self.settings,h.BASE,self.state);config=h.read_json(work/'config.json')
-        self.assertEqual(config['character_guid'],self.char['id']);self.assertEqual(config['character_race'],'Human');self.assertEqual(config['catalog_reference_trinkets'][1]['id'],19812)
+        self.assertEqual(config['character_guid'],self.char['id']);self.assertEqual(config['character_race'],'Human');self.assertNotIn('catalog_reference_trinkets',config);self.assertEqual(config['catalog_reference_policy'],'current-combat-v1')
         self.assertTrue(Path(config['combat_trinket_cache']).is_relative_to(self.state));self.assertEqual(config['saved_variables'],str(self.sv))
         self.assertFalse(config['wowsims_updates']['enabled'])
-    def test_personal_farming_target_and_fixed_pair_preserved_on_upgrade(self):
+    def test_personal_farming_target_preserved_and_stale_pair_removed_on_upgrade(self):
         work=r.bootstrap(self.entry,self.settings,h.BASE,self.state);h.save(work/'prebis-targets.json',{'name':'My target','items':[]})
         config=h.read_json(work/'config.json');config['catalog_reference_trinkets']=[{'id':22321},{'id':13965}];h.save(work/'config.json',config)
         h.save(work/'runtime-version.json',{'version':'older'})
         r.bootstrap(self.entry,self.settings,h.BASE,self.state)
-        self.assertEqual(h.read_json(work/'prebis-targets.json')['name'],'My target');self.assertEqual(h.read_json(work/'config.json')['catalog_reference_trinkets'][0]['id'],22321)
+        self.assertEqual(h.read_json(work/'prebis-targets.json')['name'],'My target');self.assertNotIn('catalog_reference_trinkets',h.read_json(work/'config.json'))
     def test_migration_preserves_source_and_copies_library_with_sqlite_backup(self):
         old=self.root/'legacy';(old/'output').mkdir(parents=True)
         h.save(old/'config.json',{'character_name':self.char['name'],'catalog_reference_trinkets':[{'id':13965},{'id':22321}]})

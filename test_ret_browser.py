@@ -10,6 +10,18 @@ from lupa.lua51 import LuaRuntime
 
 
 class GearBrowserTests(unittest.TestCase):
+    def test_current_combat_reference_invalidates_when_trinkets_change(self):
+        lua,ns=self.fixture()
+        items=[{} for _ in range(17)];items[12]={'id':19289};items[13]={'id':22321}
+        before=json.dumps({'gear':{'items':items}})
+        items[13]={'id':272437};after=json.dumps({'gear':{'items':items}})
+        fixed=lua.table_from({'referenceTrinkets':[{'id':13965},{'id':272437}],'comparisonLabel':'Reference trinkets: fixed'},recursive=True)
+        current=lua.table_from({'referenceTrinkets':[{'id':19289},{'id':22321}],'comparisonLabel':'Current combat gear'},recursive=True)
+        self.assertTrue(ns.SameCatalogExport(before,after,fixed))
+        self.assertFalse(ns.SameCatalogExport(before,after,current))
+        self.assertTrue(ns.SameCatalogExport(before,before,current))
+
+
     def test_future_loot_filters_keep_availability_separate_from_dps(self):
         lua,ns=self.fixture()
         ns.lootCatalog=lua.table_from({'raidOpensAt':200,'names':{1:'Live helm',2:'Future helm',3:'Unknown helm',4:'Unrevealed raid piece'},'items':{

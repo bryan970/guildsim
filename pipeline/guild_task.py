@@ -11,6 +11,7 @@ def execute(workspace,full=False,target=False):
     os.environ['GUILDSIM_RACE']=config['character_race']
     import run,sim_progress,weapon_sims,item_sims,trinket_pairs,target_weights,refresh_scope
     import addon_maintenance,ultra_bis
+    config=refresh_scope.catalog_config(config)
     addon_maintenance.reconcile(config)
     sim_progress.update('Checking character','Loading saved capture and native caches')
     run.run(config)

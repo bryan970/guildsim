@@ -82,7 +82,7 @@ function ns.SameCombatExport(a,b)
 end
 function ns.CatalogExport(text,payload)
     if type(text)~="string" then return nil end
-    if payload and payload.referenceTrinkets then
+    if payload and payload.referenceTrinkets and payload.comparisonLabel~="Current combat gear" then
         for _,slot in ipairs({14,13}) do
             local first,last=gearElement(text,slot)
             if not first then return nil end
@@ -356,7 +356,7 @@ function ns.WeaponSummary(context,result)
         text[#text+1] = "\nNot simulated:"
         for _, error in ipairs(context.errors) do text[#text+1] = tostring(error.id) .. ": " .. error.reason end
     end
-    if context.key=="equipped" and result.comparisonLabel then text[#text+1]=result.comparisonLabel..". Catalog DPS uses this pair rather than your currently worn trinkets." end
+    if context.key=="equipped" and result.comparisonLabel and result.referencePolicy~="current-combat-v1" then text[#text+1]=result.comparisonLabel..". Catalog DPS uses this pair rather than your currently worn trinkets." end
     text[#text+1] = "\nRaid assumptions:"
     for group, names in pairs(result.raidAssumptions or {}) do text[#text+1] = group .. ": " .. table.concat(names, ", ") end
     text[#text+1] = result.catalogMode and "\nThe full compatible level-60 two-handed catalog refreshes automatically for changed gear, talents, raid settings or engine data. Unchanged combat inputs reuse cached results. No per-weapon capture is needed. Catalog presence does not verify a live acquisition source."
@@ -418,7 +418,7 @@ local function tooltip(tip)
         return
     end
     tip:AddLine("Full weapon sim â€” level 60",0.3,0.85,1)
-    if result.comparisonLabel then tip:AddLine(result.comparisonLabel.."; reference catalog DPS.",0.7,0.85,1,true) end
+    if result.comparisonLabel and result.referencePolicy~="current-combat-v1" then tip:AddLine(result.comparisonLabel.."; reference catalog DPS.",0.7,0.85,1,true) end
     tip:AddLine(string.format("%+.2f DPS (%+.2f%%) vs %s",row.delta,row.percent,context.baselineName),0.7,0.9,1,true)
     tip:AddLine(context.key=="target" and "Final planning set" or (result.exportedLevel<60 and "Exported gear projected to 60" or "Exported level-60 gear"),0.8,0.8,0.8,true)
     if row.provisionalProc then tip:AddLine("Weapon proc rate is provisional.",1,0.75,0.3,true) end

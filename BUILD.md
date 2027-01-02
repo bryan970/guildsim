@@ -4,7 +4,7 @@ Run `python validate_protocol.py --prior-root <installed-source> --candidate-roo
 
 Guildmates use the installer. These tools are only needed to build a release.
 
-Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `0e4a40e457a54fb265a3231090600cde9b6ea12f` (stable v1.0.181 plus merged proc evidence). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
+Use Windows x64, Python 3.13, PyInstaller 6.22.3 and Go 1.27.4. The engine source is pinned to WoWSims Forever `0c3ca286baa28afb46f39cffe33737c085c2e5b0` (stable v1.0.188). Place its checkout at `engine/upstream`, and the official WowSimsExporter package at `bundle/addons/WowSimsExporter`. Keep their licenses. The three native entry points register Retribution and shared item effects only. Upstream spell implementations are unchanged.
 
 Regenerate Go protobuf bindings in `engine/upstream` before building this release. `proto/ui.proto` adds ProcRate ICD, spell and factor fields. Use protoc and protoc-gen-go for every `proto/*.proto` with `--go_out=./sim/core` and `--go_opt=Mgoogle/protobuf/descriptor.proto=google.golang.org/protobuf/types/descriptorpb`. Include `./proto` and protoc's standard include directory. Regeneration must precede database encoding so the new fields are preserved.
 
@@ -47,7 +47,7 @@ For tests, install Lupa (or set `GUILDSIM_QA_LIBS`) and run `python -m unittest 
 
 GuildSim overlays: all verified Justice and PR1522 records are supplied by official upstream. The overlay file is empty. All three native entry points retain the overlay import, and engine/overlaydb keeps both public database formats consistent if an overlay is needed later.
 
-ENGINE_COMMIT and ENGINE_MERGED_COMMIT are 0e4a40e457a54fb265a3231090600cde9b6ea12f. ENGINE_RELEASE_COMMIT is 6a44b862d3792ef5f397a59abf2602e91886da7b, the official stable v1.0.178 source. Official merged #1582 supplies the verified raid hotfix data.
+ENGINE_COMMIT, ENGINE_MERGED_COMMIT and ENGINE_RELEASE_COMMIT are 0c3ca286baa28afb46f39cffe33737c085c2e5b0, the official stable v1.0.188 source. Official merged #1582 supplies the verified raid hotfix data.
 
 
 
@@ -480,3 +480,6 @@ Beta179 promotes already incorporated source 6a44b862d3792ef5f397a59abf2602e9188
 
 
 Beta180 incorporates official stable WoWSims v1.0.181 and merged source 0e4a40e457a54fb265a3231090600cde9b6ea12f. Seal of the Crusader reduces equipment, set and talent PPM aura rolls on white swings by its weapon-speed factor; specials retain their full chance. Chance-on-hit weapons and weapon enchants retain full chance. Vindication uses the plain aura manager and Echo of Command follows the white-swing rule. Juju Flurry applies the same rule by shared aura behavior; direct measurement is still on the seal, and other specials and Windfury interactions remain to be measured. Imbue Striking evidence is expanded without a new rate or database change. Earlier Warrior, Hunter and Warlock fixes are included without adding other class engines. All four item databases and protocols are unchanged; no new gear or item stats. Fresh authentic installed179 source6a44/deployed5 to distinct candidate0e4a/deployed5 protocol validation and regenerated bindings are required. Use new actual native identities and the white-swing-aura-ppm-1895-20261231-v1 boundary; preserve all24 exclusions, item revisions, personal choices and historical caches. Keep floor60 catalogue, equal enchants, fishing exclusions and Ultra-BiS. Activation waits for idle comparisons. Load fresh completed results with manual /reload.
+
+
+Beta181 uses official WoWSims stable v1.0.188 and source 0c3ca286baa28afb46f39cffe33737c085c2e5b0. Casting, channeling or stunned defenders cannot dodge, parry or block; wand shots do not suppress avoidance. Movement and sequence priority now respect hardcast completion. Umbrinoth uses six default Slash soakers and standard tank-heal cadence. Questie and AllTheThings refresh raid acquisition sources and phase metadata for 109 items; no new equipment IDs, equipment stats, enchants or Ret proc rates. Mage Imbue Striking targeting and Warrior Weaponmaster ICD corrections are included without other class engines. Every personal comparison now follows the latest captured combat gear, including current combat trinkets, instead of a fixed catalogue pair; changing those trinkets invalidates freshness. Preserve riding-trinket memory, fishing exclusions, floor60, equal enchants, full native precision and UltraBiS. Shared mechanics use new actual native identities; all historical caches, item revisions and exclusions remain. Authentic installed180-to-distinct181 protocol test passed with unchanged official test and regenerated bindings. Manual /reload only.

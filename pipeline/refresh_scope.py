@@ -13,13 +13,15 @@ BASE=runtime_root()
 
 
 def catalog_config(config):
-    return dict(config,_catalog_reference=True) if config.get('catalog_reference_trinkets') else config
+    """Every catalogue follows the latest captured combat loadout."""
+    current=dict(config)
+    for key in ('_catalog_reference','catalog_reference_trinkets','catalog_reference_label'):
+        current.pop(key,None)
+    return current
 
 
 def reference_metadata(config):
-    if not config.get('_catalog_reference'):return {}
-    return {'referenceTrinkets':config['catalog_reference_trinkets'],
-            'comparisonLabel':'Reference trinkets: '+config.get('catalog_reference_label','fixed catalog pair')}
+    return {'referencePolicy':'current-combat-v1','comparisonLabel':'Current combat gear'}
 
 
 def is_quick(config):

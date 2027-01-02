@@ -47,10 +47,10 @@ def bootstrap(entry,settings,base,state):
     (work/'output').mkdir(exist_ok=True)
     char=entry['character'];config=h.read_json(work/'config.json',{})
     config.update(saved_variables=entry['path'],bridge_directory=str(Path(settings['root'])/'Interface/AddOns/GuildSimBeta'),character_guid=char['id'],character_name=char['name'],character_race=char['race'],iterations=settings.get('iterations',12500),max_export_age_hours=24,mode='auto',leveling_weights='equipped',mount_trinket_ids=[11122,12846],combat_trinket_cache=str(work/'output/combat-trinkets.json'),item_catalog_mode='all',comparison_backend='wowsims-bulk',smart_concurrency=True,refresh_scope='all',auto_full_catalog=False,catalog_settle_seconds=120,enable_flb_integration=False,wowsims_updates={'enabled':False})
-    if not config.get('catalog_reference_trinkets'):
-        refs=copy.deepcopy((char['gear']['items']+[{}]*17)[12:14])
-        if any(not it or not it.get('id') or it.get('id') in h.UTILITY for it in refs):raise ValueError('Equip two combat trinkets for the first reference capture. They stay fixed after that.')
-        config['catalog_reference_trinkets']=refs;config['catalog_reference_label']='Fixed reference pair'
+    # Legacy fixed references are archived by upgrades, never used for personal comparisons.
+    for key in ('catalog_reference_trinkets','catalog_reference_label','_catalog_reference'):
+        config.pop(key,None)
+    config['catalog_reference_policy']='current-combat-v1'
     config.setdefault('catalog_min_item_level',60)
     config['item_priority_zone_ids']=sorted(set(config.get('item_priority_zone_ids',[]))|{2159,16597,16871})
     config.setdefault('trinket_pool_ids',[19812]);config.setdefault('fight_profiles_enabled',['undead'])
@@ -134,7 +134,7 @@ def migrate_personal(source,entry,settings,base=None,state=None):
         from contextlib import closing
         with closing(sqlite3.connect(library.as_uri()+'?mode=ro',uri=True)) as old_db,closing(sqlite3.connect(work/'output/fight-library.sqlite')) as new_db:
             old_db.backup(new_db)
-    wanted=('catalog_reference_trinkets','catalog_reference_label','trinket_pool_ids','fight_profiles_enabled','fight_profiles','item_priority_zone_ids','combat_trinket_fallback')
+    wanted=('trinket_pool_ids','fight_profiles_enabled','fight_profiles','item_priority_zone_ids','combat_trinket_fallback')
     target=h.read_json(work/'config.json');target.update({key:config[key] for key in wanted if key in config});h.save(work/'config.json',target)
     old_sv=Path(entry['path']).with_name('RetSimBridge.lua')
     if old_sv.exists():
